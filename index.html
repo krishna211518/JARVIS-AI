@@ -41,25 +41,37 @@ const history = [];
 const speechSynthesis = window.speechSynthesis;
 let voiceOutput = false;
 function speak(text){
-  if(!voiceOutput || !speechSynthesis || !text) return;
-  speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-IN';
-  const voices = speechSynthesis.getVoices();
-  utterance.voice = voices.find(v => /en-IN/i.test(v.lang)) || voices.find(v => /en/i.test(v.lang)) || null;
-  utterance.rate = 1;
-  utterance.pitch = 1;
-  speechSynthesis.speak(utterance);
+  if(!voiceOutput || !window.speechSynthesis || !('SpeechSynthesisUtterance' in window)){
+    $('#voiceState').textContent = '● Speech unavailable';
+    return;
+  }
+  try{
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(String(text));
+    utterance.lang = 'hi-IN';
+    utterance.rate = 0.95;
+    utterance.pitch = 1;
+    utterance.onstart = () => { $('#voiceState').textContent = '● Speaking'; };
+    utterance.onend = () => { $('#voiceState').textContent = '● Voice replies ON'; };
+    utterance.onerror = (event) => {
+      $('#voiceState').textContent = '● Audio error: ' + (event.error || 'blocked');
+    };
+    const voices = window.speechSynthesis.getVoices();
+    utterance.voice = voices.find(v => /^hi(-|_)?in$/i.test(v.lang)) || voices.find(v => /^en(-|_)?in$/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
+    window.speechSynthesis.speak(utterance);
+  }catch(error){
+    $('#voiceState').textContent = '● Audio error';
+  }
 }
 $('#speakToggle').addEventListener('click',()=>{
   voiceOutput = !voiceOutput;
   $('#speakToggle').textContent = voiceOutput ? '🔊 VOICE ON' : '🔊 VOICE OFF';
   $('#speakToggle').setAttribute('aria-pressed',String(voiceOutput));
   if(voiceOutput){
-    $('#voiceState').textContent = '● Voice replies ON';
-    speak('Voice replies enabled. I am listening.');
+    $('#voiceState').textContent = '● Testing speaker…';
+    speak('JARVIS voice system is now active.');
   }else{
-    if(speechSynthesis) speechSynthesis.cancel();
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
     $('#voiceState').textContent = SR ? '● Input available' : '● Output off';
   }
 });
