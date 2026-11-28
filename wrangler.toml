@@ -1,0 +1,6 @@
+name = "jarvis-ai-gateway"
+main = "worker.js"
+compatibility_date = "2026-11-28"
+
+[vars]
+AI_MODEL = "gpt-4.1-mini"
