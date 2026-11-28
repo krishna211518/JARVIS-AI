@@ -75,9 +75,14 @@ function speak(text){
     speechSynthesis.resume();
     const utterance = new SpeechSynthesisUtterance(String(text));
     const voices = availableVoices.length ? availableVoices : speechSynthesis.getVoices();
-    const voice = voices.find(v => /^hi(-|_)?in/i.test(v.lang))
-      || voices.find(v => /^en(-|_)?in/i.test(v.lang))
-      || voices.find(v => /^en/i.test(v.lang))
+    // Prefer a masculine-sounding English voice for the JARVIS-style assistant.
+    // Browser voice names vary; use a language-matched fallback if no likely match exists.
+    const masculineHint = /male|man|david|mark|daniel|james|guy|alex|fred|aaron|george|thomas|rishi|andrew|oliver/i;
+    const englishVoices = voices.filter(v => /^en(-|_)?/i.test(v.lang));
+    const voice = englishVoices.find(v => masculineHint.test(v.name))
+      || voices.find(v => /^en(-|_)?in/i.test(v.lang) && masculineHint.test(v.name))
+      || englishVoices[0]
+      || voices.find(v => /^hi(-|_)?in/i.test(v.lang))
       || voices[0]
       || null;
     if(voice){
