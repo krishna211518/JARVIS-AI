@@ -45,13 +45,19 @@ if(speechSynthesis){
   speechSynthesis.onvoiceschanged = () => { availableVoices = speechSynthesis.getVoices(); };
 }
 let continuousListening = false;
+let assistantSpeaking = false;
 let restartTimer = null;
+function pauseListeningForSpeech(){
+  assistantSpeaking = true;
+  clearTimeout(restartTimer);
+  if(recognition){ try{ recognition.stop(); }catch(error){} }
+}
 function resumeListening(){
-  if(!continuousListening || !recognition) return;
+  if(!continuousListening || !recognition || assistantSpeaking) return;
   clearTimeout(restartTimer);
   restartTimer = setTimeout(()=>{
-    if(!continuousListening || !recognition) return;
-    if(window.speechSynthesis && window.speechSynthesis.speaking){
+    if(!continuousListening || !recognition || assistantSpeaking) return;
+    if(window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)){
       resumeListening();
       return;
     }
@@ -83,10 +89,13 @@ function speak(text){
     utterance.rate = 0.92;
     utterance.pitch = 1;
     utterance.volume = 1;
-    utterance.onstart = () => { $('#voiceState').textContent = '● Speaking'; };
-    utterance.onend = () => { $('#voiceState').textContent = '● Voice replies ON'; resumeListening(); };
+    utterance.onstart = () => { pauseListeningForSpeech(); $('#voiceState').textContent = '● Speaking — mic paused'; };
+    utterance.onend = () => { assistantSpeaking = false; $('#voiceState').textContent = '● Voice replies ON'; resumeListening(); };
+    utterance.onpause = () => { if(!speechSynthesis.speaking){ assistantSpeaking = false; resumeListening(); } };
     utterance.onerror = (event) => {
+      assistantSpeaking = false;
       $('#voiceState').textContent = '● Speech error: ' + (event.error || 'check browser audio');
+      resumeListening();
     };
     speechSynthesis.speak(utterance);
     setTimeout(() => {
@@ -115,6 +124,13 @@ async function sendMessage(q){add(q,'user');history.push({role:'user',content:q}
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=$('#prompt').value.trim();if(!v)return;$('#prompt').value='';sendMessage(v)});
 document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.cmd)));
 function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString();$('#day').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});$('#date').textContent=d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}).toUpperCase()}tick();setInterval(tick,1000);
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recognition=null;if(SR){recognition=new SR();recognition.lang='hi-IN';recognition.interimResults=false;recognition.continuous=false;recognition.onstart=()=>{$('#voiceState').textContent='● Listening';$('#mic').textContent='⏹ STOP LISTENING';$('#mainPanel').classList.add('listening')};recognition.onend=()=>{$('#mainPanel').classList.remove('listening');if(!continuousListening){$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent=voiceOutput?'● Voice replies ON':'● Ready'}};recognition.onresult=e=>{const spoken=e.results[e.results.length-1][0].transcript;$('#prompt').value=spoken;$('#form').requestSubmit()};recognition.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){continuousListening=false;$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent='● Microphone permission needed'}else if(e.error!=='no-speech')$('#voiceState').textContent='● Mic: '+e.error}}else $('#voiceState').textContent='● Unsupported';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recognition=null;if(SR){recognition=new SR();recognition.lang='hi-IN';recognition.interimResults=false;recognition.continuous=false;recognition.onstart=()=>{$('#voiceState').textContent='● Listening';$('#mic').textContent='⏹ STOP LISTENING';$('#mainPanel').classList.add('listening')};recognition.onend=()=>{$('#mainPanel').classList.remove('listening');if(!continuousListening){$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent=voiceOutput?'● Voice replies ON':'● Ready'}};recognition.onresult=e=>{
+  // Ignore any recognition result captured while JARVIS is speaking (speaker echo).
+  if(assistantSpeaking || (speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending))) return;
+  const spoken=e.results[e.results.length-1][0].transcript.trim();
+  if(!spoken) return;
+  $('#prompt').value=spoken;
+  $('#form').requestSubmit();
+};recognition.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){continuousListening=false;$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent='● Microphone permission needed'}else if(e.error!=='no-speech')$('#voiceState').textContent='● Mic: '+e.error}}else $('#voiceState').textContent='● Unsupported';
 $('#mic').addEventListener('click',()=>{if(!recognition){add('Voice input is not supported in this Opera version. Try updating Opera or using a supported browser.');return}if(continuousListening){continuousListening=false;clearTimeout(restartTimer);try{recognition.stop()}catch(e){}$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent='● Listening stopped';return}continuousListening=true;try{recognition.start()}catch(e){continuousListening=false;$('#voiceState').textContent='● Could not start microphone'}});if(SR)$('#voiceState').textContent='● Input + output ready';else if(speechSynthesis)$('#voiceState').textContent='● Output available';
 </script></body></html>
