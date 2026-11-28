@@ -191,6 +191,76 @@ body{background-image:radial-gradient(ellipse at 50% 30%,#102c45 0,#06111e 48%,#
 @media(max-width:430px){.app{padding:10px!important}.layout{gap:12px!important}.android-stage{height:290px!important;min-height:280px!important}.android-art{max-height:275px!important}.hero h2{letter-spacing:4px!important}}
 @media(prefers-reduced-motion:reduce){.android-art{animation:none!important}}
 
+
+/* JARVIS REDESIGN — AURORA COMMAND STUDIO */
+:root{color-scheme:dark;--bg:#070b16;--panel:#10182a;--line:rgba(137,160,255,.16);--cyan:#8ce8ff;--blue:#718cff;--muted:#8795b4;--text:#f0f4ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;background:#070b16;background-image:radial-gradient(ellipse at 52% 0%,#1a2850 0,transparent 42%),radial-gradient(ellipse at 100% 80%,#122b42 0,transparent 36%);background-attachment:fixed}
+.app{max-width:1540px!important;padding:24px 30px!important}
+.top{border:0!important;padding:4px 2px 22px!important;display:flex;align-items:center}
+.brand{gap:14px!important}
+.brandmark{width:46px!important;height:46px!important;border-radius:14px!important;border:1px solid #83e8ff55!important;background:linear-gradient(145deg,#183a58,#10152a)!important;color:#a9f1ff!important;box-shadow:0 0 28px #54cfff26!important;font-size:18px!important}
+.brand h1{font-size:18px!important;letter-spacing:5px!important;font-weight:750!important}
+.brand small{font-size:10px!important;letter-spacing:1.6px!important;text-transform:uppercase;color:#7184a7!important}
+.status{font-size:10px!important;letter-spacing:1.8px!important;color:#8df0c5!important}
+.layout{display:grid!important;grid-template-columns:225px minmax(0,1fr) 260px!important;gap:16px!important;margin-top:4px!important;align-items:stretch}
+.panel{border:1px solid #9ab5ff18!important;border-radius:20px!important;background:linear-gradient(160deg,rgba(18,27,47,.94),rgba(10,16,30,.97))!important;box-shadow:0 24px 70px #0005,inset 0 1px #ffffff08!important;backdrop-filter:blur(18px)}
+.left,.side{padding:15px!important;gap:12px!important;position:relative;overflow:hidden}
+.left:before,.side:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#8c9fff08,transparent 45%,#56dcff05)}
+.tile{position:relative!important;padding:15px!important;border:1px solid #9ab5ff15!important;border-radius:14px!important;background:linear-gradient(145deg,#17223a,#111a2c)!important;box-shadow:inset 0 1px #ffffff07!important}
+.tile h3{font-size:10px!important;letter-spacing:1.7px!important;color:#a9b9dc!important;font-weight:700!important;margin-bottom:10px!important}
+.tile h3:before{background:#82e8ff!important;box-shadow:0 0 10px #82e8ff!important}
+.globe{height:125px!important;border-radius:12px!important;border-color:#91b7ff24!important;background:radial-gradient(circle at 50% 45%,#315e91,#182746 48%,#111a2b 75%)!important;box-shadow:inset 0 0 35px #4c9bff22!important}
+.globe:before{border-color:#9adfff66!important;box-shadow:0 0 28px #58cfff44!important}
+.globe:after{border-color:#a6caff88!important}
+.globe span{font-size:8px!important;letter-spacing:2px!important}
+.tiny-readout{font-size:8px!important;color:#8098bd!important;letter-spacing:1.2px!important}
+.waveform{height:48px!important}
+.waveform i{background:linear-gradient(0deg,#687cff,#8ce8ff)!important;box-shadow:0 0 8px #79dfff55!important}
+.command{padding:10px 8px!important;border:0!important;border-radius:9px!important;color:#bdc9e2!important;font-size:10px!important;letter-spacing:.8px!important;transition:background .2s,color .2s,transform .2s}
+.command span{color:#8ce8ff!important}
+.command:hover{background:#243957!important;color:#fff!important;transform:translateX(3px)}
+.main{min-width:0!important;min-height:740px!important;padding:25px 30px 20px!important;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#1b3150 0,transparent 43%),linear-gradient(160deg,#121d32,#0b1323)!important}
+.main:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#7adfff06,transparent 38%,#9b8cff05)}
+.hero{position:relative;z-index:1;padding:12px 0 0!important}
+.eyebrow{display:inline-flex!important;padding:6px 11px!important;border-radius:99px!important;border:1px solid #8ce8ff25!important;background:#162b43!important;color:#9eeaff!important;font-size:9px!important;letter-spacing:2px!important}
+.hero h2{font-size:clamp(28px,3.4vw,42px)!important;letter-spacing:5px!important;font-weight:650!important;margin:14px 0 5px!important;color:#f2f6ff!important;text-shadow:0 0 30px #8b9dff2b!important}
+.hero p{font-size:13px!important;color:#9aaaca!important;letter-spacing:.2px}
+.android-stage{height:310px!important;min-height:280px!important;margin:6px auto 8px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 55%,#315e8c38 0,transparent 48%)!important}
+.android-stage:before{content:"";position:absolute!important;width:245px!important;height:245px!important;border-radius:50%!important;border:1px solid #92cfff45!important;box-shadow:0 0 0 14px #83caff08,0 0 0 34px #83caff06,0 0 55px #57caff25,inset 0 0 45px #65dfff12!important;animation:reactorSpin 24s linear infinite}
+.android-stage:after{content:"";position:absolute!important;width:310px!important;height:110px!important;bottom:38px!important;border:1px solid #8edfff50!important;border-radius:50%!important;transform:perspective(260px) rotateX(68deg)!important;box-shadow:0 0 24px #6bdcff26!important}
+.android-art{display:none!important}
+.android-stage .android-caption{position:relative!important;z-index:2!important;bottom:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;width:190px!important;height:190px!important;border-radius:50%!important;padding:0!important;background:radial-gradient(circle at 35% 30%,#b5f5ff 0,#62caff 4%,#226b9e 12%,#172e50 35%,#101a30 62%,#0a1222 72%)!important;border:1px solid #a3edff!important;box-shadow:0 0 22px #57dfffaa,0 0 70px #4b9dff55,inset 0 0 32px #a1efff77!important;animation:reactorFloat 4.5s ease-in-out infinite!important}
+.android-caption:before{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid #d5faff99;box-shadow:inset 0 0 18px #8ce8ff66}
+.android-caption strong{font-size:20px!important;letter-spacing:5px!important;color:#f4fdff!important;text-shadow:0 0 15px #8ce8ff!important}
+.android-caption span{position:absolute!important;top:calc(100% + 54px)!important;white-space:nowrap!important;font-size:8px!important;letter-spacing:3px!important;color:#a7c9e9!important}
+@keyframes reactorSpin{to{transform:rotate(360deg)}}
+@keyframes reactorFloat{0%,100%{transform:translateY(2px);filter:brightness(.96)}50%{transform:translateY(-6px);filter:brightness(1.16)}}
+.chat{position:relative;z-index:1;min-height:140px!important;max-height:240px!important;padding:15px 8px!important;border-top:1px solid #9ab5ff1b!important;background:linear-gradient(180deg,#0a142366,transparent)!important}
+.msg{border-radius:13px!important;padding:12px 15px!important;font-size:13px!important;line-height:1.6!important;box-shadow:0 8px 24px #0002!important}
+.bot{background:linear-gradient(130deg,#1a2a45,#142039)!important;border:1px solid #8faeff20!important}
+.user{background:linear-gradient(130deg,#164365,#1b3151)!important;border:1px solid #72dfff35!important}
+.who{font-size:9px!important;letter-spacing:1.8px!important;color:#8ce8ff!important}
+.composer{position:relative;z-index:1;display:flex!important;align-items:center!important;gap:8px!important;padding:7px!important;margin-top:10px!important;border:1px solid #91baff2a!important;border-radius:15px!important;background:#0a1324!important;box-shadow:0 8px 28px #0003!important}
+.composer input{background:transparent!important;border:0!important;padding:12px!important;color:#f1f6ff!important;font-size:13px!important}
+.composer input::placeholder{color:#7183a4!important}
+.composer input:focus{border:0!important;box-shadow:none!important}
+.btn{border:1px solid #8bb8e52a!important;border-radius:10px!important;background:linear-gradient(145deg,#1c2c47,#14213a)!important;color:#eaf5ff!important;padding:10px 13px!important;transition:all .18s ease!important}
+.btn:hover{transform:translateY(-1px)!important;border-color:#8ce8ff88!important;box-shadow:0 6px 20px #55cfff18!important}
+.btn.primary{background:linear-gradient(135deg,#2378a8,#4a67bd)!important;border-color:#8ce8ff55!important;box-shadow:0 5px 18px #438dcb35!important}
+.toolbar{position:relative;z-index:1;margin-top:9px!important}
+.toolbar .btn{font-size:10px!important}
+.notice{position:relative;z-index:1;margin-top:8px!important;padding:9px 12px!important;border-left:2px solid #7bcfff!important;border-radius:0 8px 8px 0!important;background:#101d31!important;color:#8297b8!important;font-size:10px!important}
+.time{font-size:27px!important;color:#f0f6ff!important;font-weight:650!important;letter-spacing:1px!important}
+.value{font-size:11px!important;color:#a9b8d3!important;line-height:2!important}
+.quick{gap:7px!important}
+.quick .btn{font-size:10px!important;padding:9px 6px!important}
+.footer{padding:18px 0 4px!important;color:#617695!important;font-size:9px!important;letter-spacing:2px!important}
+@media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr)!important}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .tile:last-child{grid-column:auto}}
+@media(max-width:700px){.app{padding:14px!important}.layout{grid-template-columns:1fr!important}.main{grid-row:1;min-height:unset!important;padding:20px 17px!important}.left{grid-row:2;display:grid;grid-template-columns:1fr 1fr}.command-tile{grid-column:1/-1}.side{grid-row:3;display:grid;grid-template-columns:1fr 1fr}.android-stage{height:280px!important}.android-stage:before{width:210px!important;height:210px!important}.android-caption{width:160px!important;height:160px!important}}
+@media(max-width:430px){.app{padding:10px!important}.top{padding-bottom:14px!important}.brand h1{font-size:15px!important;letter-spacing:3px!important}.brandmark{width:39px!important;height:39px!important}.status{font-size:8px!important}.left,.side{grid-template-columns:1fr}.command-tile,.side .tile:last-child{grid-column:auto}.main{padding:17px 13px!important}.hero h2{font-size:25px!important;letter-spacing:3px!important}.android-stage{height:245px!important;min-height:230px!important}.android-stage:before{width:180px!important;height:180px!important}.android-caption{width:140px!important;height:140px!important}.android-caption strong{font-size:16px!important}.android-caption span{top:calc(100% + 42px)!important}.composer{flex-wrap:wrap!important}.composer input{flex-basis:100%!important}.composer .btn{flex:1!important}.side{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){.android-stage:before,.android-caption{animation:none!important}}
+
 </style>
 </head>
 <body><div class="app">
