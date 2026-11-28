@@ -44,6 +44,20 @@ let availableVoices = speechSynthesis ? speechSynthesis.getVoices() : [];
 if(speechSynthesis){
   speechSynthesis.onvoiceschanged = () => { availableVoices = speechSynthesis.getVoices(); };
 }
+let continuousListening = false;
+let restartTimer = null;
+function resumeListening(){
+  if(!continuousListening || !recognition) return;
+  clearTimeout(restartTimer);
+  restartTimer = setTimeout(()=>{
+    if(!continuousListening || !recognition) return;
+    if(window.speechSynthesis && window.speechSynthesis.speaking){
+      resumeListening();
+      return;
+    }
+    try{ recognition.start(); }catch(error){}
+  }, 900);
+}
 function speak(text){
   if(!voiceOutput) return;
   if(!speechSynthesis || !('SpeechSynthesisUtterance' in window)){
@@ -70,7 +84,7 @@ function speak(text){
     utterance.pitch = 1;
     utterance.volume = 1;
     utterance.onstart = () => { $('#voiceState').textContent = '● Speaking'; };
-    utterance.onend = () => { $('#voiceState').textContent = '● Voice replies ON'; };
+    utterance.onend = () => { $('#voiceState').textContent = '● Voice replies ON'; resumeListening(); };
     utterance.onerror = (event) => {
       $('#voiceState').textContent = '● Speech error: ' + (event.error || 'check browser audio');
     };
@@ -97,10 +111,10 @@ $('#speakToggle').addEventListener('click',()=>{
   }
 });
 function reply(q){const s=q.toLowerCase();if(s.includes('time'))return 'The local time is '+new Date().toLocaleTimeString()+'.';if(s.includes('date'))return 'Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'.';if(s.includes('who are you')||s.includes('introduce'))return 'I am JARVIS — your personal assistant project. The secure AI gateway is prepared; it will answer freely after the backend is deployed and configured.';if(s.includes('status'))return 'Interface: online. AI backend: '+(API_BASE?'configured endpoint':'not deployed yet')+'. Voice input: '+(recognition?'available in this browser':'not detected')+'.';if(s.includes('capabilities')||s.includes('what can you do'))return 'This prototype has chat, live clock, quick commands and browser voice input. A secure AI gateway is prepared; memory and device integrations are separate future steps.';if(s.includes('hello')||s.includes('hi'))return 'Hello! I am ready. What shall we work on?';return 'Demo mode is active. Deploy the secure backend and set API_BASE to enable real AI replies.'}
-async function sendMessage(q){add(q,'user');history.push({role:'user',content:q});if(!API_BASE){setTimeout(()=>add(reply(q)),180);return}const pending=document.createElement('div');pending.className='msg bot';pending.textContent='JARVIS is thinking…';chat.append(pending);chat.scrollTop=chat.scrollHeight;try{const r=await fetch(API_BASE.replace(/\/$/,'')+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Backend request failed');const answer=data.reply||'I did not receive a response.';history.push({role:'assistant',content:answer});pending.remove();add(answer);speak(answer)}catch(err){pending.remove();add('Connection issue: '+err.message+' — demo mode is still available.')}} 
+async function sendMessage(q){add(q,'user');history.push({role:'user',content:q});if(!API_BASE){setTimeout(()=>add(reply(q)),180);return}const pending=document.createElement('div');pending.className='msg bot';pending.textContent='JARVIS is thinking…';chat.append(pending);chat.scrollTop=chat.scrollHeight;try{const r=await fetch(API_BASE.replace(/\/$/,'')+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Backend request failed');const answer=data.reply||'I did not receive a response.';history.push({role:'assistant',content:answer});pending.remove();add(answer);if(voiceOutput)speak(answer);else resumeListening()}catch(err){pending.remove();add('Connection issue: '+err.message+' — demo mode is still available.');resumeListening()}} 
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=$('#prompt').value.trim();if(!v)return;$('#prompt').value='';sendMessage(v)});
 document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.cmd)));
 function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString();$('#day').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});$('#date').textContent=d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}).toUpperCase()}tick();setInterval(tick,1000);
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recognition=null;if(SR){recognition=new SR();recognition.lang='hi-IN';recognition.interimResults=false;recognition.onstart=()=>{$('#voiceState').textContent='● Listening';$('#mainPanel').classList.add('listening')};recognition.onend=()=>{$('#voiceState').textContent=voiceOutput?'● Voice replies ON':'● Input available';$('#mainPanel').classList.remove('listening')};recognition.onresult=e=>{$('#prompt').value=e.results[0][0].transcript;$('#form').requestSubmit()};recognition.onerror=()=>{$('#voiceState').textContent='● Permission needed'}}else $('#voiceState').textContent='● Unsupported';
-$('#mic').addEventListener('click',()=>{if(!recognition){add('Voice input is not supported in this browser. Try a current Chrome browser.');return}try{recognition.start()}catch(e){add('Voice input is already starting.')}});if(SR)$('#voiceState').textContent='● Input + output ready';else if(speechSynthesis)$('#voiceState').textContent='● Output available';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recognition=null;if(SR){recognition=new SR();recognition.lang='hi-IN';recognition.interimResults=false;recognition.continuous=false;recognition.onstart=()=>{$('#voiceState').textContent='● Listening';$('#mic').textContent='⏹ STOP LISTENING';$('#mainPanel').classList.add('listening')};recognition.onend=()=>{$('#mainPanel').classList.remove('listening');if(!continuousListening){$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent=voiceOutput?'● Voice replies ON':'● Ready'}};recognition.onresult=e=>{const spoken=e.results[e.results.length-1][0].transcript;$('#prompt').value=spoken;$('#form').requestSubmit()};recognition.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){continuousListening=false;$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent='● Microphone permission needed'}else if(e.error!=='no-speech')$('#voiceState').textContent='● Mic: '+e.error}}else $('#voiceState').textContent='● Unsupported';
+$('#mic').addEventListener('click',()=>{if(!recognition){add('Voice input is not supported in this Opera version. Try updating Opera or using a supported browser.');return}if(continuousListening){continuousListening=false;clearTimeout(restartTimer);try{recognition.stop()}catch(e){}$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent='● Listening stopped';return}continuousListening=true;try{recognition.start()}catch(e){continuousListening=false;$('#voiceState').textContent='● Could not start microphone'}});if(SR)$('#voiceState').textContent='● Input + output ready';else if(speechSynthesis)$('#voiceState').textContent='● Output available';
 </script></body></html>
