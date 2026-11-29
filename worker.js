@@ -1,5 +1,6 @@
 const ALLOWED_ORIGINS = new Set([
   "https://krishna211518.github.io",
+  "https://kr-x-blue.vercel.app",
   "http://localhost:8000",
   "http://127.0.0.1:8000"
 ]);
@@ -46,6 +47,7 @@ export default {
       if (!answer) return Response.json({ error: "The AI model returned an empty response." }, { status: 502, headers });
       return Response.json({ reply: answer }, { headers });
     } catch (error) {
+      console.error("JARVIS AI request failed:", error);
       return Response.json({ error: "AI request failed. Check Workers AI availability and account limits." }, { status: 502, headers });
     }
   }
