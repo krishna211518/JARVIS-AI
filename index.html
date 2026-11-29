@@ -409,6 +409,59 @@ body{
 }
 @media(prefers-reduced-motion:reduce){.waveform i{animation:none!important}}
 
+
+/* CLEAN FUTURISTIC PASS */
+:root{--cyan:#78ddff;--line:rgba(105,205,255,.16);--muted:#91a9bb;--text:#edf8ff}
+body{background:radial-gradient(ellipse at 50% 0%,#10283c 0,#07111d 42%,#03070d 100%);background-attachment:fixed}
+.app{max-width:1320px;padding:20px 24px}
+.top{padding:5px 2px 16px;border-color:rgba(120,221,255,.18)}
+.top:after{width:110px;opacity:.7}
+.brandmark{width:42px;height:42px;border-radius:13px;background:#0b1c2b;box-shadow:0 0 18px #36bdf522;font-size:19px}
+.brand h1{font-size:18px;letter-spacing:4px;text-shadow:none}
+.status{font-size:10px;letter-spacing:1.4px}
+.layout{grid-template-columns:minmax(0,1fr) 248px!important;gap:14px;margin-top:16px}
+.left{display:none!important}
+.panel{border:1px solid rgba(105,205,255,.15);border-radius:16px;background:linear-gradient(145deg,rgba(11,26,41,.97),rgba(5,13,23,.98));box-shadow:0 12px 42px #0005;backdrop-filter:blur(12px)}
+.main{min-height:calc(100vh - 125px)!important;padding:20px 24px!important;overflow:hidden}
+.main:before,.side:before{display:none}
+.hero{padding:5px 0 0}
+.hero .eyebrow{padding:5px 10px;font-size:9px;letter-spacing:1.8px;background:#0a2030;border-color:#78ddff22}
+.hero h2{font-size:clamp(23px,3vw,36px)!important;letter-spacing:4px!important;text-shadow:0 0 20px #48cfff25;margin:10px 0 4px!important}
+.hero p{font-size:12px;color:#8faabd}
+.android-stage{height:clamp(280px,40vh,390px);min-height:270px;background:radial-gradient(ellipse at 50% 58%,#0b54842e 0,transparent 48%);margin-top:4px}
+.android-stage:before{width:min(66%,390px);border-color:#45cfff20;box-shadow:0 0 22px #1aaaff12}
+.android-stage:after{bottom:9px;width:58%;opacity:.65}
+.android-art{max-height:100%;filter:saturate(.82)}
+.android-caption{margin-top:-8px;gap:3px}
+.android-caption strong{font-size:12px;letter-spacing:5px}
+.android-caption span{font-size:8px;letter-spacing:2px;color:#789db4}
+.chat{min-height:145px;max-height:220px;padding:12px 5px;border-top-color:#54c8f522;background:transparent}
+.msg{max-width:min(82%,680px);padding:11px 14px;border-radius:12px;box-shadow:none;font-size:13px}
+.bot{background:#0c2031;border-color:#3aa6d033}
+.user{background:#10334d;border-color:#3bafff44}
+.composer{gap:7px;padding:7px;border:1px solid #55cfff25;border-radius:13px;background:#040d17}
+.composer input{padding:11px 9px;font-size:13px}
+.btn{padding:10px 13px;border-radius:9px;border-color:#3b9bc744;background:#0b2031;transition:border-color .15s,background .15s}
+.btn:hover{transform:none;box-shadow:none;background:#102b40;border-color:#78ddff88}
+.btn.primary{background:#12618b;border-color:#238db8;box-shadow:none}
+.toolbar{margin-top:8px}
+.toolbar .btn{font-size:10px;padding:7px 10px}
+.notice,.footer{display:none!important}
+.side{padding:12px;gap:10px}
+.tile{padding:13px;background:#081725;border-color:#4bbde622;border-radius:11px;box-shadow:none}
+.tile h3{font-size:10px;letter-spacing:1.7px}
+.tile h3:before{width:4px;height:4px;box-shadow:0 0 6px var(--cyan)}
+.time{font-size:25px;text-shadow:none}
+.value{font-size:12px;line-height:1.8}
+.quick{gap:6px}
+.quick button{font-size:11px;padding:8px 6px;background:#0a1c2b}
+.side .tile:last-child{display:none}
+.waveform i{animation:none}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 220px!important}}
+@media(max-width:700px){.app{padding:12px}.layout{grid-template-columns:1fr!important;gap:10px}.main{grid-row:1;min-height:0!important;padding:15px!important}.side{grid-row:2;display:grid;grid-template-columns:1fr 1fr}.side .tile:last-child{display:none}.android-stage{height:290px;min-height:250px}.chat{min-height:130px;max-height:190px}.composer{flex-wrap:wrap}.composer input{flex-basis:100%}.composer .btn{flex:1}.top{align-items:center}.brand h1{font-size:16px}.status{font-size:9px}}
+@media(max-width:420px){.side{grid-template-columns:1fr}.hero h2{letter-spacing:3px!important}.android-stage{height:260px}.android-art{width:100%}.msg{max-width:95%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body><div class="app">
