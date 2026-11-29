@@ -488,6 +488,27 @@ body{background:radial-gradient(ellipse at 50% 0%,#10283c 0,#07111d 42%,#03070d 
 @media(max-width:700px){.android-stage{margin-top:0}.android-stage:before{width:min(82%,330px)}}
 @media(prefers-reduced-motion:reduce){.android-stage:before,.android-art,.msg{animation:none!important}}
 
+
+/* JARVIS NEXT-GEN COMMAND LAYER */
+:root{--cyan:#65efff;--blue:#398cff;--line:rgba(101,239,255,.25);--muted:#91a9bf;--text:#f1fbff}
+body{background-image:linear-gradient(rgba(101,239,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(101,239,255,.035) 1px,transparent 1px),radial-gradient(ellipse at 50% 10%,#102d45 0,#050d18 48%,#02050b 100%);background-size:32px 32px,32px 32px,auto;background-attachment:fixed}
+.panel{border-color:rgba(101,239,255,.26);box-shadow:0 18px 65px #0009,inset 0 1px rgba(255,255,255,.04)}
+.brandmark{background:linear-gradient(145deg,#123b58,#06111e);border-radius:15px 50% 50% 50%;box-shadow:0 0 25px #32c9ff55,inset 0 0 14px #5cdbff22}
+.main{position:relative}
+.main:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;background:linear-gradient(90deg,transparent 49.8%,#54dfff12 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#54dfff10 50%,transparent 50.2%);background-size:72px 72px}
+.main>*{position:relative;z-index:1}
+.core{filter:drop-shadow(0 0 14px #28dfff66)}
+.core:before,.core:after{animation:jarvisOrbit 14s linear infinite}
+.core:after{animation-direction:reverse;animation-duration:19s}
+@keyframes jarvisOrbit{to{transform:rotateX(66deg) rotateZ(342deg)}}
+.btn:focus-visible,.composer input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#voiceState,#aiState,#memoryState{font-size:11px}
+.jarvis-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;pointer-events:none;z-index:99;padding:11px 16px;border:1px solid #65efff66;border-radius:12px;background:#061625f2;color:#e9fbff;box-shadow:0 8px 35px #0009;transition:.22s;font-size:13px;max-width:90vw;text-align:center}
+.jarvis-toast.show{opacity:1;transform:translate(-50%,0)}
+.jarvis-tool-card{margin:10px 0;padding:12px 14px;border:1px solid #65efff44;border-radius:12px;background:linear-gradient(120deg,#0c2940,#071523);color:#dff8ff;font-size:13px}
+.jarvis-tool-card strong{display:block;color:#65efff;font-size:10px;letter-spacing:1.6px;margin-bottom:5px}
+@media(max-width:700px){.app{padding:10px}.main{min-height:650px}.android-art{max-width:100%;height:auto}.jarvis-toast{bottom:12px}}
+
 </style>
 </head>
 <body><div class="app">
@@ -836,5 +857,118 @@ oldMicButton.addEventListener('click',()=>{
     if(!continuousListening) oldMicButton.textContent='🎙 START VOICE';
   },0);
 });
+
+
+/* JARVIS NEXT-GEN LOCAL SKILLS — safe browser-side actions */
+(()=>{
+  const $ = q => document.querySelector(q);
+  const NOTES_KEY='jarvis_notes_v1';
+  let activeTimer=null;
+  let toastTimer=null;
+  function toast(message){
+    let el=$('#jarvisToast');
+    if(!el){el=document.createElement('div');el.id='jarvisToast';el.className='jarvis-toast';document.body.appendChild(el)}
+    el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>el.classList.remove('show'),2800);
+  }
+  function notes(){try{return JSON.parse(localStorage.getItem(NOTES_KEY)||'[]')}catch(e){return []}}
+  function saveNotes(items){try{localStorage.setItem(NOTES_KEY,JSON.stringify(items.slice(-50)));return true}catch(e){return false}}
+  function openSite(name){
+    const sites={google:'https://www.google.com',youtube:'https://www.youtube.com',wikipedia:'https://www.wikipedia.org',github:'https://github.com',chatgpt:'https://chatgpt.com',spotify:'https://open.spotify.com',vercel:'https://vercel.com',cloudflare:'https://dash.cloudflare.com'};
+    const key=name.toLowerCase().replace(/\s+/g,'').replace(/\.com$/,'');
+    const url=sites[key]||(/^https:\/\/[a-z0-9.-]+(?:\/[^\s]*)?$/i.test(name)?name:null);
+    if(!url)return {handled:true,text:'I can open Google, YouTube, Wikipedia, GitHub, Spotify, Vercel or Cloudflare. For another site, provide its full HTTPS address.'};
+    const win=window.open(url,'_blank','noopener,noreferrer');
+    return {handled:true,text:win?'Opening '+name+'.':'Your browser blocked the new tab. Allow pop-ups for this site and try again.'};
+  }
+  function localSkill(raw){
+    const q=raw.trim(), l=q.toLowerCase();
+    if(/^(help|commands|what can you do|show commands)(\??)?$/.test(l)){
+      return {handled:true,text:'My active skills: open a website, search the web, tell time/date, save and show notes, set/stop a timer, and report browser/device status. For general questions, I use the connected AI model.'};
+    }
+    if(/^(time|what time is it|current time)(\??)?$/.test(l)){
+      return {handled:true,text:'Local time: '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})+'.'};
+    }
+    if(/^(date|what is the date|today's date|what day is it)(\??)?$/.test(l)){
+      return {handled:true,text:'Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.'};
+    }
+    if(/^(system status|status report|run diagnostics|diagnostics)$/.test(l)){
+      const report=['JARVIS interface: online','Network: '+(navigator.onLine?'connected':'offline'),'Browser: '+navigator.userAgent.match(/(Edg|OPR|Opera|Chrome|Firefox|Safari)\/?[\d.]*/)?.[0]||'unknown','Display: '+screen.width+' × '+screen.height,'Microphone API: '+((window.SpeechRecognition||window.webkitSpeechRecognition)?'available':'not detected'),'Speech output: '+(window.speechSynthesis?'available':'not detected'),'AI gateway: connected status shown in the right panel'].join('\n');
+      return {handled:true,text:report};
+    }
+    const openMatch=l.match(/^(?:open|launch|go to)\s+(.+)$/);
+    if(openMatch)return openSite(openMatch[1].trim().replace(/^https?:\/\//,'').replace(/\/$/,''));
+    const searchMatch=l.match(/^(?:search(?: the web)? for|google|look up)\s+(.+)$/);
+    if(searchMatch){
+      const term=searchMatch[1].trim();
+      const win=window.open('https://www.google.com/search?q='+encodeURIComponent(term),'_blank','noopener,noreferrer');
+      return {handled:true,text:win?'Searching the web for: '+term+'.':'Pop-up blocked. Allow pop-ups and try again.'};
+    }
+    const noteMatch=q.match(/^(?:remember|save note|note)\s*[:,-]?\s+(.+)$/i);
+    if(noteMatch){
+      const items=notes();items.push({text:noteMatch[1].trim(),at:new Date().toISOString()});
+      return {handled:true,text:saveNotes(items)?'Note saved on this device: “'+noteMatch[1].trim()+'”.':'I could not save the note. Check browser storage settings.'};
+    }
+    if(/^(show|read|list) notes$/.test(l)){
+      const items=notes();
+      return {handled:true,text:items.length?'Your saved notes:\n'+items.map((n,i)=>(i+1)+'. '+n.text).join('\n'):'You have no saved notes yet. Say “remember …” to save one.'};
+    }
+    if(/^(clear|delete) notes$/.test(l)){
+      if(!confirm('Clear all JARVIS notes saved in this browser?'))return {handled:true,text:'Okay, I kept your notes.'};
+      localStorage.removeItem(NOTES_KEY);return {handled:true,text:'All local notes cleared.'};
+    }
+    const timerMatch=l.match(/^(?:set )?timer(?: for)?\s+(\d+)\s*(seconds?|secs?|minutes?|mins?)$/);
+    if(timerMatch){
+      const n=Math.min(Number(timerMatch[1]),120)* (timerMatch[2].startsWith('m')?60:1);
+      if(!n)return {handled:true,text:'Please choose a timer longer than zero seconds.'};
+      clearTimeout(activeTimer);
+      activeTimer=setTimeout(()=>{
+        if(window.speechSynthesis&&window.__jarvisVoiceOutput){const u=new SpeechSynthesisUtterance('Your JARVIS timer is complete.');speechSynthesis.speak(u)}
+        toast('⏱ JARVIS TIMER COMPLETE');
+        if('Notification' in window&&Notification.permission==='granted')new Notification('JARVIS',{body:'Your timer is complete.'});
+      },n*1000);
+      return {handled:true,text:'Timer set for '+timerMatch[1]+' '+timerMatch[2]+'. Keep this page open for the alert.'};
+    }
+    if(/^(stop|cancel) timer$/.test(l)){clearTimeout(activeTimer);activeTimer=null;return {handled:true,text:'Timer cancelled.'}}
+    return {handled:false};
+  }
+  const originalSend=window.sendMessage;
+  // Function declarations in the original script are global bindings; preserve its AI fallback.
+  if(typeof originalSend==='function'){
+    window.sendMessage=async function(q){
+      const result=localSkill(String(q||''));
+      if(result.handled){
+        if(typeof add==='function')add(String(q),'user');
+        if(typeof add==='function')add(result.text,'bot');
+        if(typeof history!=='undefined'){history.push({role:'user',content:String(q)});history.push({role:'assistant',content:result.text});if(typeof saveMemory==='function')saveMemory()}
+        return;
+      }
+      return originalSend(q);
+    };
+  }
+  window.__jarvisVoiceOutput=false;
+  const voiceButton=$('#speakToggle');
+  if(voiceButton)voiceButton.addEventListener('click',()=>{setTimeout(()=>{window.__jarvisVoiceOutput=voiceButton.getAttribute('aria-pressed')==='true'},0)});
+  const oldSubtitle=$('.hero p');
+  if(oldSubtitle)oldSubtitle.textContent='AI core ready. Say “help” to explore my active skills.';
+  const leftTitle=document.querySelector('.globe-tile h3');
+  if(leftTitle)leftTitle.textContent='NETWORK INTERFACE';
+  const globeText=document.querySelector('.globe span');
+  if(globeText)globeText.textContent='JARVIS CORE';
+  const globeStatus=document.querySelector('.globe-tile .tiny-readout');
+  if(globeStatus)globeStatus.textContent='● BROWSER LINK · READY';
+  const waveStatus=document.querySelector('.wave-tile .tiny-readout');
+  if(waveStatus)waveStatus.textContent='VOICE CHANNEL · STANDBY';
+  const commands=document.querySelector('.command-tile h3');
+  if(commands)commands.textContent='ACTIVE SKILLS';
+  const footer=document.querySelector('.footer');
+  if(footer)footer.textContent='JARVIS AI · BROWSER SKILLS + CLOUD AI · DEVICE CONTROL REQUIRES EXPLICIT INTEGRATION';
+  const notice=document.querySelector('.notice');
+  if(notice)notice.textContent='Try: “help”, “open YouTube”, “search for space news”, “remember my project idea”, “show notes”, or “set timer for 2 minutes”.';
+  if('Notification' in window&&Notification.permission==='default'){
+    // Ask only after a direct timer command; no permission prompt on page load.
+    document.addEventListener('click',()=>{}, {once:true});
+  }
+})();
 
 </script></body></html>
