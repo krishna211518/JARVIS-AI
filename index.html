@@ -462,6 +462,32 @@ body{background:radial-gradient(ellipse at 50% 0%,#10283c 0,#07111d 42%,#03070d 
 @media(max-width:420px){.side{grid-template-columns:1fr}.hero h2{letter-spacing:3px!important}.android-stage{height:260px}.android-art{width:100%}.msg{max-width:95%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
+
+/* JARVIS 2.0 — cinematic core + live interaction states */
+.top{min-height:62px}
+.status{transition:color .2s,text-shadow .2s}
+.main{isolation:isolate}
+.android-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.android-stage:before{content:"";position:absolute;width:min(76%,480px);aspect-ratio:1;border:1px solid #58dfff25;border-radius:50%;box-shadow:0 0 45px #1abaff12,inset 0 0 45px #1abaff0c;animation:coreOrbit 18s linear infinite}
+.android-stage:after{content:"";position:absolute;width:68%;height:1px;bottom:17px;background:linear-gradient(90deg,transparent,#5bdfff88,transparent);box-shadow:0 0 15px #45cfff55}
+.android-art{position:relative;z-index:1;transform-origin:50% 70%;animation:androidFloat 5s ease-in-out infinite;filter:drop-shadow(0 0 18px #1baaff24)}
+.android-caption{position:relative;z-index:2}
+.android-caption strong{text-shadow:0 0 16px #4bdfff66}
+@keyframes coreOrbit{to{transform:rotate(360deg)}}
+@keyframes androidFloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
+#mainPanel.listening .android-art{filter:drop-shadow(0 0 28px #31d9ff77);animation:androidFloat 2s ease-in-out infinite}
+#mainPanel.listening .android-stage:before{border-color:#62e7ff88;box-shadow:0 0 60px #1abaff35,inset 0 0 60px #1abaff20}
+#mainPanel.thinking .android-stage:before{border-style:dashed;animation-duration:5s;border-color:#4c9fff88}
+#mainPanel.speaking .android-art{filter:drop-shadow(0 0 32px #5ceaff88)}
+#voiceModeHint{font-size:10px;letter-spacing:1.3px;color:#7faac1;text-align:center;margin:5px 0 0}
+#mic[aria-pressed="true"]{border-color:#6ce7ff;background:#0c4561;box-shadow:0 0 18px #36cfff33}
+#speakToggle[aria-pressed="true"]{border-color:#70dcb4;color:#b8ffe0}
+#chat{scroll-behavior:smooth}
+.msg{animation:messageIn .22s ease-out}
+@keyframes messageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.android-stage{margin-top:0}.android-stage:before{width:min(82%,330px)}}
+@media(prefers-reduced-motion:reduce){.android-stage:before,.android-art,.msg{animation:none!important}}
+
 </style>
 </head>
 <body><div class="app">
@@ -668,7 +694,53 @@ $('#speakToggle').addEventListener('click',()=>{
   }
 });
 function reply(q){const s=q.toLowerCase();if(s.includes('time'))return 'The local time is '+new Date().toLocaleTimeString()+'.';if(s.includes('date'))return 'Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'.';if(s.includes('who are you')||s.includes('introduce'))return 'I am JARVIS — your personal assistant project. The secure AI gateway is prepared; it will answer freely after the backend is deployed and configured.';if(s.includes('status'))return 'Interface: online. AI backend: '+(API_BASE?'configured endpoint':'not deployed yet')+'. Voice input: '+(recognition?'available in this browser':'not detected')+'.';if(s.includes('capabilities')||s.includes('what can you do'))return 'This prototype has chat, live clock, quick commands and browser voice input. A secure AI gateway is prepared; memory and device integrations are separate future steps.';if(s.includes('hello')||s.includes('hi'))return 'Hello! I am ready. What shall we work on?';return 'Demo mode is active. Deploy the secure backend and set API_BASE to enable real AI replies.'}
-async function sendMessage(q){add(q,'user');history.push({role:'user',content:q});saveMemory();if(!API_BASE){setTimeout(()=>add(reply(q)),180);return}const pending=document.createElement('div');pending.className='msg bot';pending.textContent='JARVIS is thinking…';chat.append(pending);chat.scrollTop=chat.scrollHeight;try{const r=await fetch(API_BASE.replace(/\/$/,'')+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Backend request failed');const answer=data.reply||'I did not receive a response.';history.push({role:'assistant',content:answer});saveMemory();pending.remove();add(answer);if(voiceOutput)speak(answer);else resumeListening()}catch(err){pending.remove();add('Connection issue: '+err.message+' — demo mode is still available.');resumeListening()}} 
+let processingReply = false;
+async function sendMessage(q){
+  if(!q || !q.trim()) return;
+  processingReply = true;
+  $('#mainPanel').classList.add('thinking');
+  add(q,'user');
+  history.push({role:'user',content:q});
+  saveMemory();
+  if(!API_BASE){
+    setTimeout(()=>{
+      add(reply(q));
+      processingReply=false;
+      $('#mainPanel').classList.remove('thinking');
+      resumeListening();
+    },180);
+    return;
+  }
+  const pending=document.createElement('div');
+  pending.className='msg bot';
+  pending.textContent='JARVIS is processing your request…';
+  chat.append(pending);
+  chat.scrollTop=chat.scrollHeight;
+  try{
+    const r=await fetch(API_BASE.replace(/\/$/,'')+'/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:history.slice(-12)})
+    });
+    const data=await r.json();
+    if(!r.ok) throw new Error(data.error||'Backend request failed');
+    const answer=data.reply||'I did not receive a response.';
+    history.push({role:'assistant',content:answer});
+    saveMemory();
+    pending.remove();
+    add(answer);
+    processingReply=false;
+    $('#mainPanel').classList.remove('thinking');
+    if(voiceOutput) speak(answer);
+    else resumeListening();
+  }catch(err){
+    pending.remove();
+    add('Connection issue: '+err.message+'. Please check the AI gateway connection.');
+    processingReply=false;
+    $('#mainPanel').classList.remove('thinking');
+    resumeListening();
+  }
+} 
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=$('#prompt').value.trim();if(!v)return;$('#prompt').value='';sendMessage(v)});
 document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.cmd)));
 function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString();$('#day').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});$('#date').textContent=d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}).toUpperCase()}tick();setInterval(tick,1000);
@@ -681,4 +753,88 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recognitio
   $('#form').requestSubmit();
 };recognition.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){continuousListening=false;$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent='● Microphone permission needed'}else if(e.error!=='no-speech')$('#voiceState').textContent='● Mic: '+e.error}}else $('#voiceState').textContent='● Unsupported';
 $('#mic').addEventListener('click',()=>{if(!recognition){add('Voice input is not supported in this Opera version. Try updating Opera or using a supported browser.');return}if(continuousListening){continuousListening=false;clearTimeout(restartTimer);try{recognition.stop()}catch(e){}$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent='● Listening stopped';return}continuousListening=true;try{recognition.start()}catch(e){continuousListening=false;$('#voiceState').textContent='● Could not start microphone'}});if(SR)$('#voiceState').textContent='● Input + output ready';else if(speechSynthesis)$('#voiceState').textContent='● Output available';
+
+/* Runtime state polish and reliable hands-free listening loop */
+const systemStatus = document.querySelector('.status');
+const heroSubtitle = document.querySelector('.hero p');
+const originalHeroSubtitle = heroSubtitle ? heroSubtitle.textContent : '';
+function setJarvisMode(mode){
+  const panel=$('#mainPanel');
+  panel.classList.remove('listening','thinking','speaking');
+  if(mode==='listening'){
+    panel.classList.add('listening');
+    if(heroSubtitle) heroSubtitle.textContent='Listening. I am ready for your command.';
+  }else if(mode==='thinking'){
+    panel.classList.add('thinking');
+    if(heroSubtitle) heroSubtitle.textContent='Processing your request through the secure AI gateway.';
+  }else if(mode==='speaking'){
+    panel.classList.add('speaking');
+    if(heroSubtitle) heroSubtitle.textContent='Response ready. JARVIS is speaking.';
+  }else if(heroSubtitle){
+    heroSubtitle.textContent=originalHeroSubtitle;
+  }
+}
+const backendHealthText = aiState.textContent;
+if(systemStatus){
+  systemStatus.textContent='● INITIALIZING SYSTEM';
+  systemStatus.style.color='#ffd27a';
+}
+const healthCheck = async () => {
+  try{
+    const response=await fetch(API_BASE.replace(/\/$/,'')+'/api/health');
+    const data=await response.json();
+    if(systemStatus){
+      systemStatus.textContent=(response.ok&&data.ok&&data.aiBinding)?'● JARVIS ONLINE':'● GATEWAY ISSUE';
+      systemStatus.style.color=(response.ok&&data.ok&&data.aiBinding)?'#83e9c0':'#ffd27a';
+    }
+  }catch(error){
+    if(systemStatus){systemStatus.textContent='● OFFLINE · CHECK CONNECTION';systemStatus.style.color='#ffd27a'}
+  }
+};
+healthCheck();
+if(recognition){
+  recognition.onend=()=>{
+    $('#mainPanel').classList.remove('listening');
+    if(!continuousListening){
+      $('#mic').textContent='🎙 START VOICE';
+      $('#mic').setAttribute('aria-pressed','false');
+      $('#voiceState').textContent=voiceOutput?'● Voice replies ON':'● Ready';
+      if(!processingReply&&!assistantSpeaking) setJarvisMode('idle');
+      return;
+    }
+    if(!processingReply&&!assistantSpeaking) resumeListening();
+  };
+  const previousOnStart=recognition.onstart;
+  recognition.onstart=()=>{
+    if(previousOnStart) previousOnStart();
+    $('#mic').textContent='⏹ STOP VOICE';
+    $('#mic').setAttribute('aria-pressed','true');
+    setJarvisMode('listening');
+  };
+}
+const originalSpeak = speak;
+speak = function(text){
+  if(!voiceOutput){resumeListening();return}
+  if(!speechSynthesis){originalSpeak(text);return}
+  setJarvisMode('speaking');
+  originalSpeak(text);
+};
+if(speechSynthesis){
+  const oldSpeakToggle=document.querySelector('#speakToggle');
+  oldSpeakToggle.addEventListener('click',()=>{
+    setTimeout(()=>{
+      oldSpeakToggle.textContent=voiceOutput?'🔊 VOICE ON':'🔊 VOICE OFF';
+      oldSpeakToggle.setAttribute('aria-pressed',String(voiceOutput));
+    },0);
+  });
+}
+const oldMicButton=document.querySelector('#mic');
+oldMicButton.textContent='🎙 START VOICE';
+oldMicButton.addEventListener('click',()=>{
+  setTimeout(()=>{
+    oldMicButton.setAttribute('aria-pressed',String(continuousListening));
+    if(!continuousListening) oldMicButton.textContent='🎙 START VOICE';
+  },0);
+});
+
 </script></body></html>
