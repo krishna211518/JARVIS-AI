@@ -49,3 +49,10 @@ Open `index.html` in a modern browser. Microphone support generally requires HTT
 - The web layer accepts only six fixed native action IDs and fails closed unless the companion implements `getCapabilities()`, `requestPermission(action)`, and `execute(action, payload)`.
 - Locking requires a separate confirmation prompt. The native companion must independently enforce the same allowlist and permissions; frontend checks are not a security boundary.
 - No arbitrary shell commands, scripts, unrestricted app launches or background surveillance are exposed.
+
+
+## Native application projects
+- Android companion source: `native/android`. It bundles the assistant UI and provides allowlisted Android media volume, brightness and device-lock actions behind Android permissions.
+- Windows companion source: `native/windows`. It bundles the assistant UI in WebView2 and provides allowlisted Windows master volume, supported monitor brightness (WMI/DDC support varies by device), and workstation lock.
+- Both native shells expose the same `KRXDeviceBridge` contract and reject unknown action identifiers. Neither app accepts arbitrary shell commands.
+- These projects are source implementations only at this stage. Build, install and physical-device validation are still required before calling either package production-ready.
