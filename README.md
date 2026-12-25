@@ -42,3 +42,10 @@ Open `index.html` in a modern browser. Microphone support generally requires HTT
 1. Android companion: Capacitor native plugin with Android runtime permissions and only supported Android APIs.
 2. Windows companion: Tauri native commands with a strict allowlist and Windows capability checks.
 3. Build, sign, install and test each package on real hardware before advertising system-level controls as available.
+
+
+## Device-control safety contract (updated)
+- The UI exposes system volume, brightness and lock controls, but they remain unavailable in browser mode until a native companion is installed.
+- The web layer accepts only six fixed native action IDs and fails closed unless the companion implements `getCapabilities()`, `requestPermission(action)`, and `execute(action, payload)`.
+- Locking requires a separate confirmation prompt. The native companion must independently enforce the same allowlist and permissions; frontend checks are not a security boundary.
+- No arbitrary shell commands, scripts, unrestricted app launches or background surveillance are exposed.
