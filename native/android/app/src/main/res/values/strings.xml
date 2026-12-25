@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">KR-X JARVIS</string>
+    <string name="device_admin_description">Allows KR-X JARVIS to lock this device only when you explicitly request it.</string>
+</resources>

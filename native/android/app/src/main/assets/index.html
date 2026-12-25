@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><meta name="description" content="KR-X JARVIS — a cross-platform personal AI assistant for web, Android and Windows.">
+<title>KR-X JARVIS — Personal AI System</title>
+<style>
+:root{color-scheme:dark;--bg:#050b14;--panel:#0b1726;--line:rgba(92,190,255,.2);--cyan:#55d9ff;--blue:#328bff;--muted:#8aa6bd;--text:#eaf7ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 28%,#102b46 0,#071321 38%,#040912 78%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}
+button,input{font:inherit}.app{max-width:1180px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:4px 0 18px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 22px #32c9ff55;font-weight:800;letter-spacing:-2px}.brand h1{font-size:18px;letter-spacing:4px;margin:0}.brand small,.muted{color:var(--muted)}.status{font-size:12px;color:#83e9c0;letter-spacing:1.5px}.layout{display:grid;grid-template-columns:1fr 330px;gap:18px;margin-top:20px}.panel{background:linear-gradient(145deg,#0d1d2eeb,#081321ed);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 50px #0005}.main{padding:24px;min-height:680px;display:flex;flex-direction:column}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;text-transform:uppercase}.hero{text-align:center;padding:22px 0 10px}.hero h2{font-size:clamp(25px,4vw,38px);letter-spacing:3px;margin:8px 0}.hero p{color:var(--muted);margin:0}.core-wrap{height:235px;display:grid;place-items:center;position:relative}.core{width:164px;height:164px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#b9f5ff 0 3%,#3bc8ff 5%,#0a5b91 18%,#08243c 48%,#06111f 67%);border:1px solid #7eeaff;box-shadow:0 0 18px #36cfff,0 0 60px #1687c888,inset 0 0 25px #68e3ff77;animation:pulse 3.2s ease-in-out infinite}.core:before,.core:after{content:"";position:absolute;inset:-17px;border-radius:50%;border:1px solid #56d8ff88;transform:rotateX(65deg);box-shadow:0 0 15px #2bcaff55}.core:after{inset:-30px;transform:rotateY(68deg);border-color:#338fff77}.core span{font-size:13px;letter-spacing:3px;color:#eaffff;text-shadow:0 0 10px #fff}@keyframes pulse{50%{filter:brightness(1.35);box-shadow:0 0 28px #36cfff,0 0 85px #1687c8aa,inset 0 0 35px #68e3ff99}}.listening .core{animation:pulse .8s ease-in-out infinite}.chat{flex:1;min-height:180px;max-height:255px;overflow:auto;border-top:1px solid var(--line);padding:14px 4px}.msg{max-width:88%;padding:10px 13px;border:1px solid var(--line);border-radius:13px;margin:9px 0;white-space:pre-wrap}.bot{background:#10243a}.user{margin-left:auto;background:#103455;border-color:#277dbb}.who{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.5px;margin-bottom:3px}.composer{display:flex;gap:9px;margin-top:12px}.composer input{min-width:0;flex:1;background:#06101c;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);outline:none}.composer input:focus{border-color:var(--cyan)}.btn{border:1px solid #3a9bc7;background:linear-gradient(135deg,#123b5b,#0b2742);color:#e9faff;border-radius:12px;padding:11px 15px;cursor:pointer}.btn:hover{border-color:var(--cyan);box-shadow:0 0 16px #36cfff33}.btn.primary{background:linear-gradient(135deg,#087eae,#1455a0);font-weight:700}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.toolbar .btn{font-size:11px;padding:8px 11px}.side{padding:18px;display:flex;flex-direction:column;gap:14px}.tile{padding:15px;border:1px solid var(--line);border-radius:13px;background:#081523}.tile h3{margin:0 0 8px;font-size:12px;color:var(--cyan);letter-spacing:1.8px}.time{font-size:27px;letter-spacing:2px}.value{font-size:13px;color:#c8e5f5}.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick button{font-size:12px;padding:10px 7px}.footer{text-align:center;color:#64839c;font-size:11px;padding:18px 0 4px}.notice{font-size:11px;color:#7897ad;margin-top:10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.main{min-height:620px;padding:18px}.side{display:grid;grid-template-columns:1fr 1fr}.side .tile:last-child{grid-column:1/-1}}@media(max-width:480px){.app{padding:13px}.side{grid-template-columns:1fr}.side .tile:last-child{grid-column:auto}.top{align-items:flex-start}.status{text-align:right}.composer{flex-wrap:wrap}.composer input{flex-basis:100%}.core-wrap{height:205px}}
+
+/* HOLOGRAPHIC THREE-PANEL COMMAND DECK */
+.layout{grid-template-columns:235px minmax(0,1fr) 265px;gap:14px;align-items:stretch}
+.left{position:relative;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:13px}
+.left .tile{padding:13px;background:linear-gradient(145deg,#071b2b,#06111d);border-radius:10px}
+.left .tile h3{font-size:10px;letter-spacing:1.5px}
+.globe{height:115px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #3ebcf544;border-radius:8px;background:radial-gradient(ellipse at 50% 50%,#0e4d79 0,#08233b 42%,#061321 72%);box-shadow:inset 0 0 24px #1ba5e944}
+.globe:before{content:"";position:absolute;width:105px;height:105px;border-radius:50%;border:1px solid #64dfff88;background:repeating-linear-gradient(0deg,transparent 0 11px,#58cfff22 12px),repeating-linear-gradient(90deg,transparent 0 13px,#58cfff22 14px),radial-gradient(circle at 35% 40%,#6beaff66,#0b3c65 60%,#061321 72%);box-shadow:0 0 20px #29bfff66}
+.globe:after{content:"";position:absolute;width:130px;height:48px;border:1px solid #53d9ff88;border-radius:50%;transform:rotate(-24deg)}
+.globe span{position:relative;z-index:1;font-size:8px;letter-spacing:2px;color:#d9f9ff;text-shadow:0 0 8px #52dfff}
+.tiny-readout{font-size:8px;letter-spacing:1.2px;color:#79b8d4;margin-top:9px}
+.waveform{height:42px;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:4px 0}
+.waveform i{display:block;width:3px;height:var(--h,40%);border-radius:5px;background:linear-gradient(0deg,#1375bb,#74eaff);box-shadow:0 0 7px #38caff77;animation:wave 1.1s ease-in-out infinite alternate}
+.waveform i:nth-child(5n){--h:90%}.waveform i:nth-child(4n){--h:68%}.waveform i:nth-child(3n){--h:28%}.waveform i:nth-child(2n){--h:54%}
+@keyframes wave{to{transform:scaleY(.45);opacity:.55}}
+.command-tile{flex:1}
+.command{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid #3e9cc522;background:transparent;color:#c8eafa;padding:8px 4px;text-align:left;font-size:10px;letter-spacing:.6px;cursor:pointer}
+.command span{width:17px;color:#68ddff;font-size:15px;text-align:center}
+.command:hover{color:#fff;background:#123b5844;text-shadow:0 0 10px #5ddfff}
+.main{min-width:0;min-height:760px;padding:22px 24px}
+.hero h2{letter-spacing:7px;font-size:clamp(29px,3.7vw,48px)}
+.core-wrap{height:255px}
+.core{width:185px;height:185px}
+.side{gap:13px}
+.side .tile{border-radius:10px}
+.side .time{font-size:25px}
+.side .tile:nth-child(2) .value{padding:3px 0;border-bottom:1px solid #3b9bc522}
+.side .tile:nth-child(2) .value b{float:right}
+@media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr)}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .tile:last-child{grid-column:auto}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.left{display:grid;grid-template-columns:1fr 1fr}.command-tile{grid-column:1/-1}.main{grid-row:1;min-height:680px}.left{grid-row:2}.side{grid-row:3;grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.left,.side{grid-template-columns:1fr}.command-tile,.side .tile:last-child{grid-column:auto}.main{padding:15px}.hero h2{letter-spacing:4px}.core-wrap{height:220px}.core{width:155px;height:155px}}
+@media(prefers-reduced-motion:reduce){.waveform i{animation:none}}
+
+/* JARVIS UI UPGRADE — visual layer only */
+:root{--line:rgba(74,205,255,.22);--cyan:#6ce7ff;--muted:#8daec4;--text:#effaff}
+body{background-color:#030811;background-image:linear-gradient(rgba(72,164,211,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(72,164,211,.045) 1px,transparent 1px),radial-gradient(ellipse at 50% 8%,#12314d 0,#071321 42%,#02060d 100%);background-size:34px 34px,34px 34px,auto;background-attachment:fixed}
+.app{max-width:1380px;padding:24px 28px}
+.top{position:relative;border-bottom:1px solid rgba(91,215,255,.28);padding:8px 2px 20px}
+.top:after{content:"";position:absolute;bottom:-1px;left:0;width:170px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent);box-shadow:0 0 14px var(--cyan)}
+.brandmark{width:48px;height:48px;border-radius:15px 50% 50% 50%;background:linear-gradient(145deg,#123c58,#06111e);box-shadow:0 0 25px #32c9ff44,inset 0 0 14px #5cdbff22;font-size:21px}
+.brand h1{font-size:20px;letter-spacing:5px;text-shadow:0 0 18px #50dfff66}
+.status{font-weight:700;text-shadow:0 0 12px #83e9c088}
+.layout{grid-template-columns:minmax(0,1fr) 315px;gap:20px;margin-top:24px}
+.panel{background:linear-gradient(145deg,rgba(12,31,49,.94),rgba(4,13,24,.96));border:1px solid rgba(87,201,245,.24);border-radius:20px;box-shadow:0 18px 65px #0008,inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(16px)}
+.main{min-height:740px;padding:28px 30px;position:relative;overflow:hidden}
+.main:before,.side:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(71,204,255,.035),transparent 32%,transparent 72%,rgba(39,120,255,.035))}
+.hero{padding:18px 0 4px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 12px;border:1px solid #55d9ff33;border-radius:99px;background:#0b2940aa;letter-spacing:2.2px}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#6ce7ff;box-shadow:0 0 10px #6ce7ff}
+.hero h2{font-size:clamp(28px,4vw,44px);letter-spacing:5px;text-shadow:0 0 28px #48cfff38;margin:13px 0 5px}
+.hero p{font-size:14px;letter-spacing:.4px}
+.core-wrap{height:270px;perspective:900px}
+.core{width:178px;height:178px;background:radial-gradient(circle,#efffff 0 2%,#8bf1ff 4%,#26a9e5 10%,#0a426c 23%,#071b30 52%,#030b15 70%);box-shadow:0 0 22px #36cfff,0 0 75px #1687c877,inset 0 0 35px #68e3ff88}
+.core:before{inset:-23px;border:1px solid #67e5ff99;transform:rotateX(66deg) rotateZ(-18deg);box-shadow:0 0 22px #2bcaff44}
+.core:after{inset:-39px;transform:rotateY(68deg) rotateZ(22deg);border-color:#338fff99}
+.core span{font-size:12px;font-weight:800;letter-spacing:4px}
+.chat{max-height:300px;min-height:210px;border-top:1px solid #54c8f533;background:linear-gradient(180deg,#06111c66,transparent);padding:16px 8px}
+.msg{max-width:min(82%,720px);padding:13px 16px;border-radius:4px 15px 15px 15px;line-height:1.65;box-shadow:0 7px 20px #0002}
+.bot{background:linear-gradient(120deg,#102b41,#0a1c2d);border-color:#3aa6d044}
+.user{border-radius:15px 4px 15px 15px;background:linear-gradient(120deg,#10456b,#102b4c);border-color:#3bafff66}
+.who{font-weight:800;letter-spacing:2px}
+.composer{padding:8px;border:1px solid #55cfff33;border-radius:16px;background:#030b15aa;box-shadow:inset 0 0 20px #0005}
+.composer input{background:transparent;border:0;padding:12px 10px}
+.composer input:focus{border:0;box-shadow:none}
+.btn{border-radius:10px;border-color:#3b9bc766;background:linear-gradient(145deg,#12334d,#091a2b);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px);border-color:var(--cyan);box-shadow:0 0 18px #36cfff2e}
+.btn.primary{background:linear-gradient(135deg,#087eae,#1455a0);box-shadow:0 0 18px #087eae33}
+.toolbar{padding:0 3px}
+.side{position:relative;overflow:hidden;padding:17px}
+.tile{position:relative;background:linear-gradient(145deg,#0b2032dd,#071321ee);border-color:#4bbde633;border-radius:15px;padding:16px;box-shadow:inset 0 1px #ffffff08}
+.tile h3{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:2.2px}
+.tile h3:before{content:"";width:5px;height:5px;background:var(--cyan);box-shadow:0 0 8px var(--cyan);border-radius:50%}
+.time{font-size:30px;font-weight:600;letter-spacing:2px;text-shadow:0 0 18px #42cfff55;font-variant-numeric:tabular-nums}
+.value{line-height:1.9}
+.quick button{border-radius:9px;background:#0b2033}
+.footer{letter-spacing:1.5px;text-transform:uppercase}
+.notice{padding:9px 11px;border-left:2px solid #42bde766;background:#06142166;border-radius:0 8px 8px 0;line-height:1.6}
+@media(max-width:800px){.app{padding:16px}.layout{grid-template-columns:1fr}.main{min-height:680px;padding:20px}.side{grid-template-columns:1fr 1fr}.side .tile:last-child{grid-column:1/-1}}
+@media(max-width:480px){.app{padding:11px}.top{gap:8px}.brand h1{font-size:16px;letter-spacing:3px}.brand small{font-size:9px}.brandmark{width:40px;height:40px}.status{font-size:10px}.main{padding:16px;min-height:650px}.hero h2{letter-spacing:3px}.core-wrap{height:225px}.core{width:150px;height:150px}.core:after{inset:-31px}.msg{max-width:94%}.side{grid-template-columns:1fr}.side .tile:last-child{grid-column:auto}.composer{gap:6px}.composer .btn{padding:10px}.toolbar .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+
+/* FINAL OVERRIDES — keep the reference-inspired three-column HUD on top */
+.layout{display:grid!important;grid-template-columns:235px minmax(0,1fr) 265px!important;gap:14px!important;align-items:stretch}
+.left{position:relative;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:13px;min-width:0}
+.left .tile{padding:13px;background:linear-gradient(145deg,#071b2b,#06111d);border-radius:10px}
+.left .tile h3{font-size:10px;letter-spacing:1.5px}
+.globe{height:115px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #3ebcf544;border-radius:8px;background:radial-gradient(ellipse at 50% 50%,#0e4d79 0,#08233b 42%,#061321 72%);box-shadow:inset 0 0 24px #1ba5e944}
+.globe:before{content:"";position:absolute;width:105px;height:105px;border-radius:50%;border:1px solid #64dfff88;background:repeating-linear-gradient(0deg,transparent 0 11px,#58cfff22 12px),repeating-linear-gradient(90deg,transparent 0 13px,#58cfff22 14px),radial-gradient(circle at 35% 40%,#6beaff66,#0b3c65 60%,#061321 72%);box-shadow:0 0 20px #29bfff66}
+.globe:after{content:"";position:absolute;width:130px;height:48px;border:1px solid #53d9ff88;border-radius:50%;transform:rotate(-24deg)}
+.globe span{position:relative;z-index:1;font-size:8px;letter-spacing:2px;color:#d9f9ff;text-shadow:0 0 8px #52dfff}
+.waveform{height:42px;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:4px 0}
+.waveform i{display:block;width:3px;height:var(--h,40%);border-radius:5px;background:linear-gradient(0deg,#1375bb,#74eaff);box-shadow:0 0 7px #38caff77;animation:wave 1.1s ease-in-out infinite alternate}
+.waveform i:nth-child(5n){--h:90%}.waveform i:nth-child(4n){--h:68%}.waveform i:nth-child(3n){--h:28%}.waveform i:nth-child(2n){--h:54%}
+@keyframes wave{to{transform:scaleY(.45);opacity:.55}}
+.command-tile{flex:1}
+.command{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid #3e9cc522;background:transparent;color:#c8eafa;padding:8px 4px;text-align:left;font-size:10px;letter-spacing:.6px;cursor:pointer}
+.command span{width:17px;color:#68ddff;font-size:15px;text-align:center}
+.command:hover{color:#fff;background:#123b5844}
+.main{min-width:0;min-height:760px;padding:22px 24px}
+.hero h2{letter-spacing:7px;font-size:clamp(29px,3.7vw,48px)}
+.core-wrap{height:255px}.core{width:185px;height:185px}
+.side{gap:13px}.side .tile{border-radius:10px}.side .time{font-size:25px}
+@media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr)!important}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .tile:last-child{grid-column:auto}}
+@media(max-width:700px){.layout{grid-template-columns:1fr!important}.left{display:grid;grid-template-columns:1fr 1fr;grid-row:2}.command-tile{grid-column:1/-1}.main{grid-row:1;min-height:680px}.side{grid-row:3;grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.left,.side{grid-template-columns:1fr}.command-tile,.side .tile:last-child{grid-column:auto}.main{padding:15px}.hero h2{letter-spacing:4px}.core-wrap{height:220px}.core{width:155px;height:155px}.core:after{inset:-31px}}
+@media(prefers-reduced-motion:reduce){.waveform i{animation:none}}
+
+
+/* REFERENCE MATCH — central android hero and cinematic command deck */
+.layout{display:grid!important;grid-template-columns:220px minmax(430px,1fr) 235px!important;gap:12px!important}
+.app{max-width:1500px!important;padding:18px 22px!important}
+.main{min-height:calc(100vh - 145px)!important;padding:18px 22px 16px!important;display:flex;flex-direction:column;justify-content:flex-start}
+.hero{padding:7px 0 0!important}
+.hero .eyebrow{font-size:9px;letter-spacing:2.4px}
+.hero h2{font-size:clamp(20px,2.3vw,30px)!important;letter-spacing:6px!important;margin:7px 0 3px!important}
+.hero p{font-size:11px!important}
+.android-stage{height:clamp(300px,42vh,430px);min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;margin:0 auto;width:100%;background:radial-gradient(ellipse at 50% 57%,#0b548455 0,transparent 45%)}
+.android-stage:before{content:"";position:absolute;width:min(72%,440px);height:80%;border-radius:50%;border:1px solid #45cfff35;box-shadow:0 0 28px #1aaaff22,inset 0 0 25px #1aaaff15}
+.android-stage:after{content:"";position:absolute;bottom:12px;width:72%;height:1px;background:linear-gradient(90deg,transparent,#4edfff99,transparent);box-shadow:0 0 12px #4edfff}
+.android-art{position:relative;z-index:1;height:100%;max-height:390px;width:min(100%,510px);filter:drop-shadow(0 0 18px #149fe955)}
+.android-caption{position:absolute;z-index:2;bottom:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 28px 6px;background:linear-gradient(90deg,transparent,#061321ee 20%,#061321ee 80%,transparent);text-shadow:0 0 14px #38cfff}
+.android-caption strong{font-size:clamp(20px,2.6vw,31px);letter-spacing:9px;color:#effcff}
+.android-caption span{font-size:8px;letter-spacing:3px;color:#83dff7}
+.chat{min-height:95px!important;max-height:135px!important;flex:1;margin-top:8px;padding:9px 5px!important}
+.msg{font-size:12px!important;padding:9px 12px!important}
+.composer{margin-top:7px!important;border-radius:30px!important;padding:6px 8px!important;align-items:center}
+.composer input{font-size:13px!important;padding:11px 13px!important}
+.composer .btn{border-radius:25px!important}
+.toolbar{margin-top:6px!important}
+.notice{font-size:9px!important;margin-top:6px!important}
+.left,.side{padding:12px!important;gap:10px!important}
+.left .tile,.side .tile{padding:11px!important;border-radius:11px!important}
+.left .tile h3,.side .tile h3{font-size:9px!important;letter-spacing:1.5px!important}
+.globe{height:95px!important}
+.command{font-size:9px!important;padding:6px 3px!important}
+.time{font-size:23px!important}
+.value{font-size:11px!important}
+@media(max-width:1000px){.layout{grid-template-columns:190px minmax(0,1fr)!important}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .tile:last-child{grid-column:auto}}
+@media(max-width:700px){.layout{grid-template-columns:1fr!important}.main{grid-row:1;min-height:unset!important}.left{grid-row:2;display:grid;grid-template-columns:1fr 1fr}.command-tile{grid-column:1/-1}.side{grid-row:3;grid-template-columns:1fr 1fr}.android-stage{height:330px}.android-art{max-height:310px}}
+@media(max-width:430px){.app{padding:10px!important}.main{padding:13px!important}.left,.side{grid-template-columns:1fr}.command-tile,.side .tile:last-child{grid-column:auto}.android-stage{height:280px;min-height:270px}.android-art{max-height:265px}.hero h2{letter-spacing:3px!important}.composer{flex-wrap:wrap}.composer input{flex-basis:100%}}
+
+
+/* CINEMATIC HUD POLISH — final visual layer */
+:root{--cyan:#77eaff;--line:rgba(94,213,255,.24)}
+body{background-image:radial-gradient(ellipse at 50% 30%,#102c45 0,#06111e 48%,#02060c 100%),linear-gradient(120deg,#02060c,#071726)}
+.app{max-width:1600px!important;padding:20px 26px!important}
+.top{margin-bottom:2px}
+.layout{grid-template-columns:230px minmax(440px,1fr) 250px!important;gap:16px!important}
+.panel{border-radius:14px!important;border-color:#55cfff35!important;background:linear-gradient(155deg,rgba(10,27,43,.96),rgba(3,11,20,.97))!important;box-shadow:0 18px 55px #0009,inset 0 1px #b7efff0b!important}
+.left,.side{position:relative;overflow:hidden}
+.left:before,.side:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#59dfff0b,transparent 40%,#168aff08)}
+.left .tile,.side .tile{position:relative;border-radius:9px!important;border-color:#5bd8ff2a!important;background:linear-gradient(145deg,#0b2031,#06121f)!important}
+.left .tile h3,.side .tile h3{color:#91eaff!important}
+.globe{height:120px!important;background:radial-gradient(circle at 50% 50%,#17618a,#071c30 68%)!important}
+.waveform i{filter:drop-shadow(0 0 4px #55dfff)}
+.command{font-size:10px!important;padding:9px 5px!important;border-bottom-color:#6adfff20!important}
+.command:hover{padding-left:10px!important;background:#1b5a7830!important}
+.main{position:relative;isolation:isolate;border-color:#68dcff55!important;background:radial-gradient(ellipse at 50% 35%,#0d2c43 0,transparent 48%),linear-gradient(145deg,#0b1d2e,#040c16)!important}
+.main:after{content:"";position:absolute;inset:9px;z-index:-1;pointer-events:none;border:1px solid #6edfff17;clip-path:polygon(0 0,28px 0,28px 1px,calc(100% - 28px) 1px,calc(100% - 28px) 0,100% 0,100% 28px,calc(100% - 1px) 28px,calc(100% - 1px) calc(100% - 28px),100% calc(100% - 28px),100% 100%,calc(100% - 28px) 100%,calc(100% - 28px) calc(100% - 1px),28px calc(100% - 1px),28px 100%,0 100%,0 calc(100% - 28px),1px calc(100% - 28px),1px 28px,0 28px)}
+.hero{position:relative;z-index:2}
+.hero .eyebrow{background:#071a2a;border-color:#67dfff55;color:#9ceeff}
+.hero h2{font-size:clamp(25px,3vw,38px)!important;letter-spacing:8px!important;text-shadow:0 0 25px #3bcfff66!important}
+.android-stage{height:clamp(320px,45vh,455px)!important;min-height:320px!important;background:radial-gradient(ellipse at 50% 62%,#087bb344 0,transparent 52%)!important}
+.android-stage:before{width:min(78%,490px)!important;height:86%!important;border-color:#6ceaff3d!important;box-shadow:0 0 45px #14aaff20,inset 0 0 40px #20baff13!important}
+.android-stage:after{bottom:15px!important;width:78%!important}
+.android-art{max-height:420px!important;filter:drop-shadow(0 0 22px #17baff66)!important;animation:androidFloat 6s ease-in-out infinite}
+@keyframes androidFloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
+.android-caption{bottom:1px!important}
+.chat{background:linear-gradient(180deg,#020b1466,transparent)!important;border-top-color:#5ad9ff35!important}
+.composer{border-color:#6ceaff55!important;background:#030b15eF!important;box-shadow:0 0 22px #16aaff16,inset 0 0 16px #0008!important}
+.composer:focus-within{border-color:#78eaff!important;box-shadow:0 0 22px #16aaff30!important}
+.composer .btn.primary{box-shadow:0 0 18px #0aa8e955!important}
+.tile h3:before{box-shadow:0 0 10px #68eaff!important}
+.time{color:#e6faff!important}
+.quick .btn{min-height:38px!important}
+.footer{color:#648ba4!important}
+@media(max-width:1050px){.layout{grid-template-columns:205px minmax(0,1fr)!important}}
+@media(max-width:700px){.layout{grid-template-columns:1fr!important}.android-stage{height:350px!important}.android-art{max-height:330px!important}}
+@media(max-width:430px){.app{padding:10px!important}.layout{gap:12px!important}.android-stage{height:290px!important;min-height:280px!important}.android-art{max-height:275px!important}.hero h2{letter-spacing:4px!important}}
+@media(prefers-reduced-motion:reduce){.android-art{animation:none!important}}
+
+
+/* JARVIS REDESIGN — AURORA COMMAND STUDIO */
+:root{color-scheme:dark;--bg:#070b16;--panel:#10182a;--line:rgba(137,160,255,.16);--cyan:#8ce8ff;--blue:#718cff;--muted:#8795b4;--text:#f0f4ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif;background:#070b16;background-image:radial-gradient(ellipse at 52% 0%,#1a2850 0,transparent 42%),radial-gradient(ellipse at 100% 80%,#122b42 0,transparent 36%);background-attachment:fixed}
+.app{max-width:1540px!important;padding:24px 30px!important}
+.top{border:0!important;padding:4px 2px 22px!important;display:flex;align-items:center}
+.brand{gap:14px!important}
+.brandmark{width:46px!important;height:46px!important;border-radius:14px!important;border:1px solid #83e8ff55!important;background:linear-gradient(145deg,#183a58,#10152a)!important;color:#a9f1ff!important;box-shadow:0 0 28px #54cfff26!important;font-size:18px!important}
+.brand h1{font-size:18px!important;letter-spacing:5px!important;font-weight:750!important}
+.brand small{font-size:10px!important;letter-spacing:1.6px!important;text-transform:uppercase;color:#7184a7!important}
+.status{font-size:10px!important;letter-spacing:1.8px!important;color:#8df0c5!important}
+.layout{display:grid!important;grid-template-columns:225px minmax(0,1fr) 260px!important;gap:16px!important;margin-top:4px!important;align-items:stretch}
+.panel{border:1px solid #9ab5ff18!important;border-radius:20px!important;background:linear-gradient(160deg,rgba(18,27,47,.94),rgba(10,16,30,.97))!important;box-shadow:0 24px 70px #0005,inset 0 1px #ffffff08!important;backdrop-filter:blur(18px)}
+.left,.side{padding:15px!important;gap:12px!important;position:relative;overflow:hidden}
+.left:before,.side:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#8c9fff08,transparent 45%,#56dcff05)}
+.tile{position:relative!important;padding:15px!important;border:1px solid #9ab5ff15!important;border-radius:14px!important;background:linear-gradient(145deg,#17223a,#111a2c)!important;box-shadow:inset 0 1px #ffffff07!important}
+.tile h3{font-size:10px!important;letter-spacing:1.7px!important;color:#a9b9dc!important;font-weight:700!important;margin-bottom:10px!important}
+.tile h3:before{background:#82e8ff!important;box-shadow:0 0 10px #82e8ff!important}
+.globe{height:125px!important;border-radius:12px!important;border-color:#91b7ff24!important;background:radial-gradient(circle at 50% 45%,#315e91,#182746 48%,#111a2b 75%)!important;box-shadow:inset 0 0 35px #4c9bff22!important}
+.globe:before{border-color:#9adfff66!important;box-shadow:0 0 28px #58cfff44!important}
+.globe:after{border-color:#a6caff88!important}
+.globe span{font-size:8px!important;letter-spacing:2px!important}
+.tiny-readout{font-size:8px!important;color:#8098bd!important;letter-spacing:1.2px!important}
+.waveform{height:48px!important}
+.waveform i{background:linear-gradient(0deg,#687cff,#8ce8ff)!important;box-shadow:0 0 8px #79dfff55!important}
+.command{padding:10px 8px!important;border:0!important;border-radius:9px!important;color:#bdc9e2!important;font-size:10px!important;letter-spacing:.8px!important;transition:background .2s,color .2s,transform .2s}
+.command span{color:#8ce8ff!important}
+.command:hover{background:#243957!important;color:#fff!important;transform:translateX(3px)}
+.main{min-width:0!important;min-height:740px!important;padding:25px 30px 20px!important;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#1b3150 0,transparent 43%),linear-gradient(160deg,#121d32,#0b1323)!important}
+.main:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#7adfff06,transparent 38%,#9b8cff05)}
+.hero{position:relative;z-index:1;padding:12px 0 0!important}
+.eyebrow{display:inline-flex!important;padding:6px 11px!important;border-radius:99px!important;border:1px solid #8ce8ff25!important;background:#162b43!important;color:#9eeaff!important;font-size:9px!important;letter-spacing:2px!important}
+.hero h2{font-size:clamp(28px,3.4vw,42px)!important;letter-spacing:5px!important;font-weight:650!important;margin:14px 0 5px!important;color:#f2f6ff!important;text-shadow:0 0 30px #8b9dff2b!important}
+.hero p{font-size:13px!important;color:#9aaaca!important;letter-spacing:.2px}
+.android-stage{height:310px!important;min-height:280px!important;margin:6px auto 8px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 55%,#315e8c38 0,transparent 48%)!important}
+.android-stage:before{content:"";position:absolute!important;width:245px!important;height:245px!important;border-radius:50%!important;border:1px solid #92cfff45!important;box-shadow:0 0 0 14px #83caff08,0 0 0 34px #83caff06,0 0 55px #57caff25,inset 0 0 45px #65dfff12!important;animation:reactorSpin 24s linear infinite}
+.android-stage:after{content:"";position:absolute!important;width:310px!important;height:110px!important;bottom:38px!important;border:1px solid #8edfff50!important;border-radius:50%!important;transform:perspective(260px) rotateX(68deg)!important;box-shadow:0 0 24px #6bdcff26!important}
+.android-art{display:none!important}
+.android-stage .android-caption{position:relative!important;z-index:2!important;bottom:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;width:190px!important;height:190px!important;border-radius:50%!important;padding:0!important;background:radial-gradient(circle at 35% 30%,#b5f5ff 0,#62caff 4%,#226b9e 12%,#172e50 35%,#101a30 62%,#0a1222 72%)!important;border:1px solid #a3edff!important;box-shadow:0 0 22px #57dfffaa,0 0 70px #4b9dff55,inset 0 0 32px #a1efff77!important;animation:reactorFloat 4.5s ease-in-out infinite!important}
+.android-caption:before{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid #d5faff99;box-shadow:inset 0 0 18px #8ce8ff66}
+.android-caption strong{font-size:20px!important;letter-spacing:5px!important;color:#f4fdff!important;text-shadow:0 0 15px #8ce8ff!important}
+.android-caption span{position:absolute!important;top:calc(100% + 54px)!important;white-space:nowrap!important;font-size:8px!important;letter-spacing:3px!important;color:#a7c9e9!important}
+@keyframes reactorSpin{to{transform:rotate(360deg)}}
+@keyframes reactorFloat{0%,100%{transform:translateY(2px);filter:brightness(.96)}50%{transform:translateY(-6px);filter:brightness(1.16)}}
+.chat{position:relative;z-index:1;min-height:140px!important;max-height:240px!important;padding:15px 8px!important;border-top:1px solid #9ab5ff1b!important;background:linear-gradient(180deg,#0a142366,transparent)!important}
+.msg{border-radius:13px!important;padding:12px 15px!important;font-size:13px!important;line-height:1.6!important;box-shadow:0 8px 24px #0002!important}
+.bot{background:linear-gradient(130deg,#1a2a45,#142039)!important;border:1px solid #8faeff20!important}
+.user{background:linear-gradient(130deg,#164365,#1b3151)!important;border:1px solid #72dfff35!important}
+.who{font-size:9px!important;letter-spacing:1.8px!important;color:#8ce8ff!important}
+.composer{position:relative;z-index:1;display:flex!important;align-items:center!important;gap:8px!important;padding:7px!important;margin-top:10px!important;border:1px solid #91baff2a!important;border-radius:15px!important;background:#0a1324!important;box-shadow:0 8px 28px #0003!important}
+.composer input{background:transparent!important;border:0!important;padding:12px!important;color:#f1f6ff!important;font-size:13px!important}
+.composer input::placeholder{color:#7183a4!important}
+.composer input:focus{border:0!important;box-shadow:none!important}
+.btn{border:1px solid #8bb8e52a!important;border-radius:10px!important;background:linear-gradient(145deg,#1c2c47,#14213a)!important;color:#eaf5ff!important;padding:10px 13px!important;transition:all .18s ease!important}
+.btn:hover{transform:translateY(-1px)!important;border-color:#8ce8ff88!important;box-shadow:0 6px 20px #55cfff18!important}
+.btn.primary{background:linear-gradient(135deg,#2378a8,#4a67bd)!important;border-color:#8ce8ff55!important;box-shadow:0 5px 18px #438dcb35!important}
+.toolbar{position:relative;z-index:1;margin-top:9px!important}
+.toolbar .btn{font-size:10px!important}
+.notice{position:relative;z-index:1;margin-top:8px!important;padding:9px 12px!important;border-left:2px solid #7bcfff!important;border-radius:0 8px 8px 0!important;background:#101d31!important;color:#8297b8!important;font-size:10px!important}
+.time{font-size:27px!important;color:#f0f6ff!important;font-weight:650!important;letter-spacing:1px!important}
+.value{font-size:11px!important;color:#a9b8d3!important;line-height:2!important}
+.quick{gap:7px!important}
+.quick .btn{font-size:10px!important;padding:9px 6px!important}
+.footer{padding:18px 0 4px!important;color:#617695!important;font-size:9px!important;letter-spacing:2px!important}
+@media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr)!important}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .tile:last-child{grid-column:auto}}
+@media(max-width:700px){.app{padding:14px!important}.layout{grid-template-columns:1fr!important}.main{grid-row:1;min-height:unset!important;padding:20px 17px!important}.left{grid-row:2;display:grid;grid-template-columns:1fr 1fr}.command-tile{grid-column:1/-1}.side{grid-row:3;display:grid;grid-template-columns:1fr 1fr}.android-stage{height:280px!important}.android-stage:before{width:210px!important;height:210px!important}.android-caption{width:160px!important;height:160px!important}}
+@media(max-width:430px){.app{padding:10px!important}.top{padding-bottom:14px!important}.brand h1{font-size:15px!important;letter-spacing:3px!important}.brandmark{width:39px!important;height:39px!important}.status{font-size:8px!important}.left,.side{grid-template-columns:1fr}.command-tile,.side .tile:last-child{grid-column:auto}.main{padding:17px 13px!important}.hero h2{font-size:25px!important;letter-spacing:3px!important}.android-stage{height:245px!important;min-height:230px!important}.android-stage:before{width:180px!important;height:180px!important}.android-caption{width:140px!important;height:140px!important}.android-caption strong{font-size:16px!important}.android-caption span{top:calc(100% + 42px)!important}.composer{flex-wrap:wrap!important}.composer input{flex-basis:100%!important}.composer .btn{flex:1!important}.side{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){.android-stage:before,.android-caption{animation:none!important}}
+
+
+/* JARVIS — NEW EDITORIAL CONTROL ROOM (replaces the old blue hologram layout) */
+:root{
+  color-scheme:dark;
+  --bg:#0b0d0c;--panel:#141816;--line:rgba(190,255,105,.18);
+  --cyan:#c5f36a;--blue:#9cc84b;--muted:#929b8e;--text:#f1f4eb;
+}
+*{box-sizing:border-box}
+body{
+  background:#0b0d0c!important;
+  background-image:radial-gradient(ellipse at 12% 0%,#26321b 0,transparent 34%),linear-gradient(145deg,#0b0d0c,#101512 60%,#090b0a)!important;
+  color:var(--text)!important;
+}
+.app{max-width:1440px!important;padding:24px 30px!important}
+.top{border:0!important;border-bottom:1px solid #ffffff18!important;padding:8px 2px 22px!important}
+.top:after{display:none!important}
+.brandmark{
+  width:48px!important;height:48px!important;border-radius:14px!important;
+  background:#c5f36a!important;color:#11170b!important;border:0!important;
+  box-shadow:none!important;font-size:24px!important;font-weight:900!important;
+}
+.brand h1{font-size:19px!important;letter-spacing:4px!important;text-shadow:none!important}
+.brand small{font-size:10px!important;letter-spacing:2px!important}
+.status{color:#c5f36a!important;text-shadow:none!important;font-size:11px!important}
+.layout{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 310px!important;
+  grid-template-rows:auto minmax(600px,1fr)!important;gap:16px!important;
+  margin-top:18px!important;align-items:stretch!important;
+}
+.panel{
+  background:#141816!important;border:1px solid #ffffff13!important;border-radius:18px!important;
+  box-shadow:0 18px 55px #0005!important;backdrop-filter:none!important;
+}
+.left{
+  grid-column:1/-1!important;grid-row:1!important;display:grid!important;
+  grid-template-columns:minmax(190px,.85fr) minmax(190px,.85fr) minmax(360px,2fr)!important;
+  gap:12px!important;padding:12px!important;overflow:visible!important;
+}
+.left .tile{
+  min-width:0!important;padding:14px 16px!important;border-radius:12px!important;
+  background:#1a201b!important;border:1px solid #ffffff0d!important;box-shadow:none!important;
+}
+.tile h3{color:#c5f36a!important;font-size:10px!important;letter-spacing:1.8px!important}
+.tile h3:before{display:none!important}
+.globe{height:54px!important;border:0!important;border-radius:8px!important;
+  background:linear-gradient(90deg,#293522,#1b2419)!important;box-shadow:none!important}
+.globe:before{width:35px!important;height:35px!important;border:1px solid #c5f36a99!important;
+  background:radial-gradient(circle,#c5f36a55,#26321c 70%)!important;box-shadow:none!important}
+.globe:after{width:48px!important;height:18px!important;border-color:#c5f36a88!important}
+.globe span{font-size:8px!important;color:#e4f3ce!important}
+.tiny-readout{font-size:9px!important;color:#a9b69b!important;letter-spacing:1px!important}
+.waveform{height:52px!important;max-width:220px!important}
+.waveform i{background:#c5f36a!important;box-shadow:none!important;animation-duration:1.4s!important}
+.command-tile{display:flex!important;flex-direction:column!important;justify-content:center!important}
+.command-tile h3{margin-bottom:8px!important}
+.command-tile .command{
+  display:inline-flex!important;width:auto!important;min-height:34px!important;
+  padding:7px 12px!important;margin:3px 5px 0 0!important;border:1px solid #ffffff18!important;
+  border-radius:8px!important;background:#222a22!important;color:#e5eadf!important;
+  font-size:10px!important;letter-spacing:.5px!important;
+}
+.command span{color:#c5f36a!important}
+.command:hover{background:#303b2b!important;color:#fff!important;text-shadow:none!important}
+.main{
+  grid-column:1!important;grid-row:2!important;min-width:0!important;min-height:600px!important;
+  padding:30px!important;overflow:hidden!important;position:relative!important;
+}
+.main:before,.side:before{display:none!important}
+.hero{text-align:left!important;padding:5px 0 20px!important}
+.eyebrow{
+  display:inline-block!important;border:0!important;border-radius:4px!important;
+  padding:0!important;background:none!important;color:#c5f36a!important;
+  font-size:10px!important;letter-spacing:2.4px!important;
+}
+.eyebrow:before{display:none!important}
+.hero h2{
+  margin:12px 0 4px!important;font-size:clamp(34px,5vw,58px)!important;
+  line-height:1.02!important;letter-spacing:-2px!important;text-shadow:none!important;
+}
+.hero p{font-size:14px!important;color:#9da99a!important}
+.android-stage{display:none!important}
+.chat{
+  min-height:330px!important;max-height:calc(100vh - 390px)!important;
+  border:1px solid #ffffff12!important;border-radius:13px!important;
+  background:#101411!important;padding:18px!important;
+}
+.msg{max-width:82%!important;border-radius:12px!important;padding:13px 16px!important;
+  box-shadow:none!important;border:1px solid #ffffff10!important}
+.bot{background:#202820!important;border-color:#c5f36a22!important}
+.user{background:#343d2c!important;border-color:#c5f36a44!important}
+.who{color:#c5f36a!important;font-size:9px!important;letter-spacing:1.8px!important}
+.composer{
+  margin-top:14px!important;padding:8px!important;border:1px solid #ffffff1c!important;
+  border-radius:13px!important;background:#0e120f!important;box-shadow:none!important;
+}
+.composer input{background:transparent!important;color:#f1f4eb!important;padding:13px!important}
+.composer input:focus{border:0!important;box-shadow:none!important}
+.btn{
+  border:1px solid #ffffff20!important;border-radius:9px!important;
+  background:#242c24!important;color:#edf2e7!important;box-shadow:none!important;
+  transition:background .18s ease,border-color .18s ease!important;
+}
+.btn:hover{transform:none!important;background:#303b2d!important;border-color:#c5f36a77!important;box-shadow:none!important}
+.btn.primary{background:#c5f36a!important;color:#11170b!important;border-color:#c5f36a!important;box-shadow:none!important}
+.toolbar{margin-top:12px!important}
+.notice{background:#1a201b!important;border:0!important;border-left:2px solid #c5f36a!important;color:#aab4a4!important}
+.side{
+  grid-column:2!important;grid-row:2!important;display:flex!important;flex-direction:column!important;
+  padding:14px!important;gap:12px!important;position:relative!important;overflow:hidden!important;
+}
+.side .tile{
+  padding:17px!important;background:#1a201b!important;border:1px solid #ffffff0d!important;
+  border-radius:12px!important;box-shadow:none!important;
+}
+.side .time{font-size:34px!important;color:#f1f4eb!important;letter-spacing:-1px!important;text-shadow:none!important}
+.side .value{font-size:12px!important;color:#b5beb0!important;line-height:2!important}
+.side .value b{color:#c5f36a!important}
+.quick{gap:7px!important}
+.quick .btn{font-size:11px!important;padding:10px 8px!important}
+.footer{color:#697366!important;font-size:9px!important;letter-spacing:2px!important}
+@media(max-width:900px){
+ .app{padding:18px!important}
+ .layout{grid-template-columns:minmax(0,1fr) 270px!important}
+ .left{grid-template-columns:1fr 1fr!important}
+ .command-tile{grid-column:1/-1!important}
+ .main{padding:22px!important}
+}
+@media(max-width:680px){
+ .app{padding:12px!important}
+ .layout{display:flex!important;flex-direction:column!important}
+ .left{display:grid!important;grid-template-columns:1fr 1fr!important}
+ .command-tile{grid-column:1/-1!important}
+ .main{min-height:620px!important;padding:18px!important;order:2!important}
+ .side{order:3!important;display:grid!important;grid-template-columns:1fr 1fr!important}
+ .side .tile:last-child{grid-column:1/-1!important}
+ .chat{min-height:260px!important;max-height:380px!important}
+ .hero h2{font-size:38px!important}
+}
+@media(max-width:430px){
+ .left,.side{grid-template-columns:1fr!important}
+ .side .tile:last-child{grid-column:auto!important}
+ .composer{flex-wrap:wrap!important}
+ .composer input{flex-basis:100%!important}
+ .composer .btn{flex:1!important}
+ .hero h2{font-size:34px!important}
+}
+@media(prefers-reduced-motion:reduce){.waveform i{animation:none!important}}
+
+
+/* CLEAN FUTURISTIC PASS */
+:root{--cyan:#78ddff;--line:rgba(105,205,255,.16);--muted:#91a9bb;--text:#edf8ff}
+body{background:radial-gradient(ellipse at 50% 0%,#10283c 0,#07111d 42%,#03070d 100%);background-attachment:fixed}
+.app{max-width:1320px;padding:20px 24px}
+.top{padding:5px 2px 16px;border-color:rgba(120,221,255,.18)}
+.top:after{width:110px;opacity:.7}
+.brandmark{width:42px;height:42px;border-radius:13px;background:#0b1c2b;box-shadow:0 0 18px #36bdf522;font-size:19px}
+.brand h1{font-size:18px;letter-spacing:4px;text-shadow:none}
+.status{font-size:10px;letter-spacing:1.4px}
+.layout{grid-template-columns:minmax(0,1fr) 248px!important;gap:14px;margin-top:16px}
+.left{display:none!important}
+.panel{border:1px solid rgba(105,205,255,.15);border-radius:16px;background:linear-gradient(145deg,rgba(11,26,41,.97),rgba(5,13,23,.98));box-shadow:0 12px 42px #0005;backdrop-filter:blur(12px)}
+.main{min-height:calc(100vh - 125px)!important;padding:20px 24px!important;overflow:hidden}
+.main:before,.side:before{display:none}
+.hero{padding:5px 0 0}
+.hero .eyebrow{padding:5px 10px;font-size:9px;letter-spacing:1.8px;background:#0a2030;border-color:#78ddff22}
+.hero h2{font-size:clamp(23px,3vw,36px)!important;letter-spacing:4px!important;text-shadow:0 0 20px #48cfff25;margin:10px 0 4px!important}
+.hero p{font-size:12px;color:#8faabd}
+.android-stage{height:clamp(280px,40vh,390px);min-height:270px;background:radial-gradient(ellipse at 50% 58%,#0b54842e 0,transparent 48%);margin-top:4px}
+.android-stage:before{width:min(66%,390px);border-color:#45cfff20;box-shadow:0 0 22px #1aaaff12}
+.android-stage:after{bottom:9px;width:58%;opacity:.65}
+.android-art{max-height:100%;filter:saturate(.82)}
+.android-caption{margin-top:-8px;gap:3px}
+.android-caption strong{font-size:12px;letter-spacing:5px}
+.android-caption span{font-size:8px;letter-spacing:2px;color:#789db4}
+.chat{min-height:145px;max-height:220px;padding:12px 5px;border-top-color:#54c8f522;background:transparent}
+.msg{max-width:min(82%,680px);padding:11px 14px;border-radius:12px;box-shadow:none;font-size:13px}
+.bot{background:#0c2031;border-color:#3aa6d033}
+.user{background:#10334d;border-color:#3bafff44}
+.composer{gap:7px;padding:7px;border:1px solid #55cfff25;border-radius:13px;background:#040d17}
+.composer input{padding:11px 9px;font-size:13px}
+.btn{padding:10px 13px;border-radius:9px;border-color:#3b9bc744;background:#0b2031;transition:border-color .15s,background .15s}
+.btn:hover{transform:none;box-shadow:none;background:#102b40;border-color:#78ddff88}
+.btn.primary{background:#12618b;border-color:#238db8;box-shadow:none}
+.toolbar{margin-top:8px}
+.toolbar .btn{font-size:10px;padding:7px 10px}
+.notice,.footer{display:none!important}
+.side{padding:12px;gap:10px}
+.tile{padding:13px;background:#081725;border-color:#4bbde622;border-radius:11px;box-shadow:none}
+.tile h3{font-size:10px;letter-spacing:1.7px}
+.tile h3:before{width:4px;height:4px;box-shadow:0 0 6px var(--cyan)}
+.time{font-size:25px;text-shadow:none}
+.value{font-size:12px;line-height:1.8}
+.quick{gap:6px}
+.quick button{font-size:11px;padding:8px 6px;background:#0a1c2b}
+.side .tile:last-child{display:none}
+.waveform i{animation:none}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 220px!important}}
+@media(max-width:700px){.app{padding:12px}.layout{grid-template-columns:1fr!important;gap:10px}.main{grid-row:1;min-height:0!important;padding:15px!important}.side{grid-row:2;display:grid;grid-template-columns:1fr 1fr}.side .tile:last-child{display:none}.android-stage{height:290px;min-height:250px}.chat{min-height:130px;max-height:190px}.composer{flex-wrap:wrap}.composer input{flex-basis:100%}.composer .btn{flex:1}.top{align-items:center}.brand h1{font-size:16px}.status{font-size:9px}}
+@media(max-width:420px){.side{grid-template-columns:1fr}.hero h2{letter-spacing:3px!important}.android-stage{height:260px}.android-art{width:100%}.msg{max-width:95%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+/* JARVIS 2.0 — cinematic core + live interaction states */
+.top{min-height:62px}
+.status{transition:color .2s,text-shadow .2s}
+.main{isolation:isolate}
+.android-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.android-stage:before{content:"";position:absolute;width:min(76%,480px);aspect-ratio:1;border:1px solid #58dfff25;border-radius:50%;box-shadow:0 0 45px #1abaff12,inset 0 0 45px #1abaff0c;animation:coreOrbit 18s linear infinite}
+.android-stage:after{content:"";position:absolute;width:68%;height:1px;bottom:17px;background:linear-gradient(90deg,transparent,#5bdfff88,transparent);box-shadow:0 0 15px #45cfff55}
+.android-art{position:relative;z-index:1;transform-origin:50% 70%;animation:androidFloat 5s ease-in-out infinite;filter:drop-shadow(0 0 18px #1baaff24)}
+.android-caption{position:relative;z-index:2}
+.android-caption strong{text-shadow:0 0 16px #4bdfff66}
+@keyframes coreOrbit{to{transform:rotate(360deg)}}
+@keyframes androidFloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
+#mainPanel.listening .android-art{filter:drop-shadow(0 0 28px #31d9ff77);animation:androidFloat 2s ease-in-out infinite}
+#mainPanel.listening .android-stage:before{border-color:#62e7ff88;box-shadow:0 0 60px #1abaff35,inset 0 0 60px #1abaff20}
+#mainPanel.thinking .android-stage:before{border-style:dashed;animation-duration:5s;border-color:#4c9fff88}
+#mainPanel.speaking .android-art{filter:drop-shadow(0 0 32px #5ceaff88)}
+#voiceModeHint{font-size:10px;letter-spacing:1.3px;color:#7faac1;text-align:center;margin:5px 0 0}
+#mic[aria-pressed="true"]{border-color:#6ce7ff;background:#0c4561;box-shadow:0 0 18px #36cfff33}
+#speakToggle[aria-pressed="true"]{border-color:#70dcb4;color:#b8ffe0}
+#chat{scroll-behavior:smooth}
+.msg{animation:messageIn .22s ease-out}
+@keyframes messageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.android-stage{margin-top:0}.android-stage:before{width:min(82%,330px)}}
+@media(prefers-reduced-motion:reduce){.android-stage:before,.android-art,.msg{animation:none!important}}
+
+
+/* JARVIS NEXT-GEN COMMAND LAYER */
+:root{--cyan:#65efff;--blue:#398cff;--line:rgba(101,239,255,.25);--muted:#91a9bf;--text:#f1fbff}
+body{background-image:linear-gradient(rgba(101,239,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(101,239,255,.035) 1px,transparent 1px),radial-gradient(ellipse at 50% 10%,#102d45 0,#050d18 48%,#02050b 100%);background-size:32px 32px,32px 32px,auto;background-attachment:fixed}
+.panel{border-color:rgba(101,239,255,.26);box-shadow:0 18px 65px #0009,inset 0 1px rgba(255,255,255,.04)}
+.brandmark{background:linear-gradient(145deg,#123b58,#06111e);border-radius:15px 50% 50% 50%;box-shadow:0 0 25px #32c9ff55,inset 0 0 14px #5cdbff22}
+.main{position:relative}
+.main:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;background:linear-gradient(90deg,transparent 49.8%,#54dfff12 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#54dfff10 50%,transparent 50.2%);background-size:72px 72px}
+.main>*{position:relative;z-index:1}
+.core{filter:drop-shadow(0 0 14px #28dfff66)}
+.core:before,.core:after{animation:jarvisOrbit 14s linear infinite}
+.core:after{animation-direction:reverse;animation-duration:19s}
+@keyframes jarvisOrbit{to{transform:rotateX(66deg) rotateZ(342deg)}}
+.btn:focus-visible,.composer input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#voiceState,#aiState,#memoryState{font-size:11px}
+.jarvis-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;pointer-events:none;z-index:99;padding:11px 16px;border:1px solid #65efff66;border-radius:12px;background:#061625f2;color:#e9fbff;box-shadow:0 8px 35px #0009;transition:.22s;font-size:13px;max-width:90vw;text-align:center}
+.jarvis-toast.show{opacity:1;transform:translate(-50%,0)}
+.jarvis-tool-card{margin:10px 0;padding:12px 14px;border:1px solid #65efff44;border-radius:12px;background:linear-gradient(120deg,#0c2940,#071523);color:#dff8ff;font-size:13px}
+.jarvis-tool-card strong{display:block;color:#65efff;font-size:10px;letter-spacing:1.6px;margin-bottom:5px}
+@media(max-width:700px){.app{padding:10px}.main{min-height:650px}.android-art{max-width:100%;height:auto}.jarvis-toast{bottom:12px}}
+
+
+/* KR-X JARVIS identity + accessible mode control */
+.krx-mode-toggle{border:1px solid #59dfff66;background:linear-gradient(135deg,#102d45,#091625);color:#dffaff;border-radius:999px;padding:8px 13px;font:700 10px/1.2 inherit;letter-spacing:1.3px;cursor:pointer;box-shadow:0 0 18px #39cfff18}
+.krx-mode-toggle:hover,.krx-mode-toggle:focus-visible{outline:2px solid #78eaff;outline-offset:3px}
+body.danger-mode{--cyan:#ff626f;--blue:#d83d55;--line:rgba(255,85,105,.28);--muted:#c49aa4;background-image:linear-gradient(rgba(255,70,90,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,70,90,.035) 1px,transparent 1px),radial-gradient(ellipse at 50% 8%,#4b1727 0,#160b16 45%,#05050a 100%)}
+body.danger-mode .panel{border-color:#ff647455;box-shadow:0 18px 65px #0009,inset 0 1px #ffb0b008}
+body.danger-mode .core{background:radial-gradient(circle,#fff1f1 0 2%,#ff9aa5 4%,#ec405d 10%,#7a1732 25%,#210b1a 55%,#09050b 72%);border-color:#ff8290;box-shadow:0 0 22px #ff405d,0 0 75px #e51b4b77,inset 0 0 35px #ff9aa588}
+body.danger-mode .core:before,body.danger-mode .core:after{border-color:#ff788899;box-shadow:0 0 22px #ff315744}
+body.danger-mode .eyebrow,body.danger-mode .tile h3,body.danger-mode .who{color:#ff9aa5}
+body.danger-mode .btn.primary{background:linear-gradient(135deg,#a51f3b,#64152c);border-color:#ff6474}
+@media(max-width:560px){.krx-mode-toggle{padding:7px 9px;font-size:9px}.brand h1{letter-spacing:2px!important}}
+
+
+/* KR-X JARVIS — command-studio redesign */
+:root{--cyan:#83eaff;--blue:#7c91ff;--muted:#94a6c7;--line:rgba(139,171,255,.18);--text:#f3f6ff}
+body{background:#070b16;background-image:radial-gradient(ellipse at 50% -10%,#26345e 0,transparent 42%),radial-gradient(ellipse at 100% 70%,#102c40 0,transparent 34%),linear-gradient(135deg,#070b16,#090f1c 55%,#060a13);background-attachment:fixed}
+.app{max-width:1600px!important;padding:22px 30px!important}
+.top{border:0!important;padding:5px 3px 19px!important;margin-bottom:14px;border-bottom:1px solid #8daeff20!important}
+.top:after{display:none}
+.brandmark{border-radius:14px!important;background:linear-gradient(145deg,#243a67,#101a31)!important;border-color:#8ce8ff66!important;color:#baf5ff!important;box-shadow:0 0 26px #6c9cff24!important}
+.brand h1{letter-spacing:4px!important}
+.brand small{letter-spacing:1.5px;text-transform:uppercase}
+.krx-mode-toggle{margin-top:9px}
+.overview-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 15px}
+.overview-card{min-width:0;display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid #9bb6ff20;border-radius:13px;background:linear-gradient(145deg,#151f37dd,#0c1425ee);box-shadow:0 10px 28px #0003,inset 0 1px #fff08}
+.overview-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #8ce8ff35;border-radius:10px;background:#16314b;color:#9ceeff;font-size:17px}
+.overview-card div{min-width:0;display:flex;flex-direction:column;gap:2px}
+.overview-card small{font-size:9px;letter-spacing:1.6px;color:#8497bc}
+.overview-card strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;letter-spacing:.7px;color:#e4edff}
+.overview-dot{width:6px;height:6px;margin-left:auto;flex:0 0 6px;border-radius:50%;background:#7de6c0;box-shadow:0 0 10px #7de6c0}
+.layout{grid-template-columns:225px minmax(0,1fr) 260px!important;gap:15px!important;margin-top:0!important}
+.panel{border:1px solid #9bb6ff20!important;border-radius:17px!important;background:linear-gradient(155deg,rgba(19,29,51,.96),rgba(9,15,29,.98))!important;box-shadow:0 20px 58px #0006,inset 0 1px #fff09!important;backdrop-filter:blur(18px)}
+.left,.side{padding:14px!important;gap:12px!important}
+.left .tile,.side .tile{padding:14px!important;border:1px solid #91aaff1c!important;border-radius:13px!important;background:linear-gradient(145deg,#131f36,#0b1425)!important}
+.left .tile h3,.side .tile h3{font-size:10px!important;letter-spacing:1.7px!important;color:#a9dfff!important}
+.globe{height:112px!important;border-radius:11px!important;background:radial-gradient(circle at 50% 48%,#1b5b83,#10233d 65%,#0a1425)!important}
+.command{padding:9px 5px!important;font-size:10px!important;border-bottom-color:#a4baff18!important}
+.command:hover{padding-left:10px!important;background:#24476a44!important}
+.main{min-width:0;min-height:730px!important;padding:22px 25px!important;border-color:#83dfff3a!important;background:radial-gradient(ellipse at 50% 36%,#193d5a66,transparent 49%),linear-gradient(155deg,#111d32,#080f1e)!important}
+.hero{padding:8px 0 0!important}
+.hero .eyebrow{font-size:9px!important;letter-spacing:2px!important;border-radius:7px!important;background:#162b43!important;border-color:#8ce8ff3c!important}
+.hero h2{font-size:clamp(26px,3vw,39px)!important;letter-spacing:6px!important;color:#f3f7ff!important;text-shadow:0 0 28px #8ce8ff2c!important}
+.hero p{font-size:12px!important;color:#9baecc!important}
+.android-stage{height:clamp(310px,42vh,420px)!important;min-height:300px!important;background:radial-gradient(ellipse at 50% 55%,#167ab044,transparent 53%)!important}
+.android-stage:before{border-color:#7bdfff38!important;box-shadow:0 0 45px #168bca20,inset 0 0 35px #168bca17!important}
+.android-art{filter:drop-shadow(0 0 23px #2caeff65)!important}
+.android-caption{background:linear-gradient(90deg,transparent,#0a1424ee 20%,#0a1424ee 80%,transparent)!important}
+.chat{border-top-color:#91baff26!important;background:linear-gradient(180deg,#07101eaa,transparent)!important}
+.msg{border-radius:12px!important;font-size:12px!important;line-height:1.6!important}
+.bot{background:linear-gradient(130deg,#152b43,#101d31)!important;border-color:#79cfff30!important}
+.user{background:linear-gradient(130deg,#193d63,#142947)!important;border-color:#7eb7ff55!important}
+.composer{border:1px solid #86cfff42!important;border-radius:14px!important;background:#080f1deF!important;padding:7px!important}
+.composer input{padding:11px 13px!important}
+.btn{border-radius:10px!important;border-color:#8bb8ff3b!important;background:linear-gradient(145deg,#1a2b47,#101a2d)!important}
+.btn.primary{background:linear-gradient(135deg,#187ca9,#435fc1)!important;border-color:#7deaff88!important}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 22px #5a9cff20!important}
+.tile .time{font-size:27px!important;color:#f1f6ff!important}
+.tile .value{font-size:11px!important;line-height:2!important;color:#c0cde4!important}
+.quick{gap:7px!important}
+.quick .btn{min-height:37px!important;font-size:10px!important}
+.footer{padding-top:17px!important;letter-spacing:1.4px!important;color:#7184a6!important}
+.notice{border-left-color:#75dfff77!important;background:#0b192a!important;border-radius:0 8px 8px 0!important}
+@media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr)!important}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .tile:last-child{grid-column:auto}}
+@media(max-width:760px){.app{padding:15px!important}.overview-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr!important}.main{grid-row:1;min-height:unset!important}.left{grid-row:2;display:grid;grid-template-columns:1fr 1fr}.command-tile{grid-column:1/-1}.side{grid-row:3;grid-template-columns:1fr 1fr}.android-stage{height:330px!important}}
+@media(max-width:470px){.app{padding:10px!important}.overview-strip{gap:7px}.overview-card{padding:9px 8px;gap:7px}.overview-icon{width:28px;height:28px;flex-basis:28px}.overview-card strong{font-size:8px}.left,.side{grid-template-columns:1fr}.command-tile,.side .tile:last-child{grid-column:auto}.main{padding:14px!important}.hero h2{letter-spacing:3px!important}.android-stage{height:280px!important;min-height:270px!important}.android-art{max-height:270px!important}.composer{flex-wrap:wrap}.composer input{flex-basis:100%}.composer .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.android-art{animation:none!important}.btn{transition:none!important}}
+
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="brandmark">KX</div><div><h1>KR-X JARVIS</h1><small>CROSS-PLATFORM INTELLIGENCE</small></div></div><div><div class="status">● SYSTEM ONLINE</div><small class="muted" id="date">INITIALIZING...</small></div></header>
+<section class="overview-strip" aria-label="System overview">
+  <div class="overview-card"><span class="overview-icon">◈</span><div><small>AI ENGINE</small><strong id="aiStateMini">CHECKING GATEWAY</strong></div><i class="overview-dot"></i></div>
+  <div class="overview-card"><span class="overview-icon">⌁</span><div><small>VOICE INPUT</small><strong id="voiceStateMini">INITIALIZING</strong></div><i class="overview-dot"></i></div>
+  <div class="overview-card"><span class="overview-icon">▤</span><div><small>LOCAL MEMORY</small><strong id="memoryStateMini">DISABLED</strong></div><i class="overview-dot"></i></div>
+  <div class="overview-card"><span class="overview-icon">⌘</span><div><small>WORKSPACE</small><strong>PERSONAL COMMAND DECK</strong></div><i class="overview-dot"></i></div>
+</section>
+<div class="layout"><aside class="panel left"><section class="tile globe-tile"><h3>GLOBAL INFORMATION ACCESS</h3><div class="globe"><span>WORLD NETWORK</span></div><div class="tiny-readout">● SATELLITE LINK ACTIVE</div></section><section class="tile wave-tile"><h3>VOICE INPUT</h3><div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tiny-readout">AUDIO CHANNEL · STANDBY</div></section><section class="tile command-tile"><h3>COMMANDS</h3><button class="command" data-cmd="Open YouTube"><span>▣</span> OPEN YOUTUBE</button><button class="command" data-cmd="Search for cybersecurity news"><span>⌕</span> SEARCH WEB</button><button class="command" data-cmd="System status"><span>▤</span> SYSTEM DIAGNOSTICS</button><button class="command" data-cmd="Open Spotify"><span>♫</span> OPEN SPOTIFY</button><button class="command" data-cmd="Search for latest technology"><span>◈</span> TECH SEARCH</button><button class="command" data-cmd="Show notes"><span>▧</span> SHOW NOTES</button><button class="command" data-cmd="Set timer for 1 minute"><span>⚙</span> SET TIMER</button></section></aside><main class="panel main" id="mainPanel"><div class="hero"><div class="eyebrow">HOLOGRAPHIC COMMAND INTERFACE · SYSTEM 02</div><h2>SYSTEMS READY.</h2><p>Neural interface active. Awaiting your command.</p></div>
+<div class="android-stage" aria-label="JARVIS holographic android visual">
+<svg class="android-art" viewBox="0 0 560 470" role="img" aria-label="Futuristic chrome AI android with glowing blue eyes and chest reactor">
+<defs>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2fdff"/><stop offset=".18" stop-color="#52758a"/><stop offset=".38" stop-color="#071521"/><stop offset=".58" stop-color="#a8d6e8"/><stop offset=".76" stop-color="#142c40"/><stop offset="1" stop-color="#020812"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#d5f7ff"/><stop offset=".22" stop-color="#496a7c"/><stop offset=".52" stop-color="#081522"/><stop offset=".78" stop-color="#31556b"/><stop offset="1" stop-color="#020811"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e5ffff"/><stop offset=".3" stop-color="#55eaff"/><stop offset="1" stop-color="#0878d5"/></linearGradient>
+ <radialGradient id="reactor"><stop stop-color="#fff"/><stop offset=".18" stop-color="#a6f7ff"/><stop offset=".42" stop-color="#27bfff"/><stop offset=".72" stop-color="#07518d"/><stop offset="1" stop-color="#061629"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<ellipse cx="280" cy="432" rx="195" ry="18" fill="#18aaff" opacity=".22" filter="url(#soft)"/>
+<circle cx="280" cy="185" r="166" fill="none" stroke="#36caff" stroke-width="2" opacity=".26"/>
+<circle cx="280" cy="185" r="151" fill="none" stroke="#65eaff" stroke-width="1.5" stroke-dasharray="5 9" opacity=".65"/>
+<path d="M280 8 C180 8 110 80 110 180" fill="none" stroke="#48dfff" stroke-width="3" opacity=".65" filter="url(#glow)"/>
+<path d="M450 180 C450 80 380 8 280 8" fill="none" stroke="#48dfff" stroke-width="3" opacity=".65" filter="url(#glow)"/>
+<!-- shoulders and armored torso -->
+<path d="M104 438 Q110 337 174 300 L224 282 L336 282 L386 300 Q450 337 456 438 Z" fill="url(#metal)" stroke="#6edfff" stroke-width="2"/>
+<path d="M147 430 Q157 350 216 325 L232 306 L328 306 L344 325 Q403 350 413 430" fill="#071725" stroke="#2b9cc9" stroke-width="2"/>
+<path d="M174 318 L220 298 L244 345 L212 405 L152 420" fill="#17364a" stroke="#75eaff" stroke-width="2"/>
+<path d="M386 318 L340 298 L316 345 L348 405 L408 420" fill="#17364a" stroke="#75eaff" stroke-width="2"/>
+<path d="M220 293 L240 320 L280 337 L320 320 L340 293" fill="none" stroke="#9deeff" stroke-width="4" opacity=".75"/>
+<!-- neck -->
+<path d="M235 244 L235 300 L280 326 L325 300 L325 244 Z" fill="url(#face)" stroke="#67dfff" stroke-width="2"/>
+<!-- helmet silhouette -->
+<path d="M181 139 Q182 42 280 32 Q378 42 379 139 L363 230 Q350 267 310 286 L280 300 L250 286 Q210 267 197 230 Z" fill="url(#metal)" stroke="#9beeff" stroke-width="3"/>
+<path d="M198 136 Q205 60 280 52 Q355 60 362 136 L346 220 Q332 254 280 275 Q228 254 214 220 Z" fill="url(#face)" stroke="#315c75" stroke-width="2"/>
+<!-- crown plates -->
+<path d="M222 72 Q280 43 338 72 L322 105 L280 94 L238 105 Z" fill="#9bc7d8" opacity=".7" stroke="#d7fbff"/>
+<path d="M280 42 L280 96" stroke="#e4fbff" stroke-width="3" opacity=".65"/>
+<circle cx="280" cy="79" r="15" fill="#0b4a73" stroke="#8df3ff" stroke-width="3" filter="url(#glow)"/><circle cx="280" cy="79" r="6" fill="#dfffff"/>
+<!-- cheek plates -->
+<path d="M203 150 L228 166 L223 224 L204 211 L195 171 Z" fill="#b2d8e7" stroke="#4dcfff" stroke-width="2"/>
+<path d="M357 150 L332 166 L337 224 L356 211 L365 171 Z" fill="#b2d8e7" stroke="#4dcfff" stroke-width="2"/>
+<!-- eyes -->
+<path d="M214 151 Q244 131 267 151 L255 169 Q235 164 218 175 Z" fill="url(#blue)" filter="url(#glow)"/>
+<path d="M346 151 Q316 131 293 151 L305 169 Q325 164 342 175 Z" fill="url(#blue)" filter="url(#glow)"/>
+<path d="M280 111 L280 206" stroke="#5b9cb7" stroke-width="2" opacity=".55"/>
+<!-- nose and jaw -->
+<path d="M280 165 L266 206 L280 219 L294 206 Z" fill="#0a1a28" stroke="#79cde4" stroke-width="1.5"/>
+<path d="M228 208 L248 225 L280 234 L312 225 L332 208 L324 249 L280 272 L236 249 Z" fill="#102638" stroke="#80d9ed" stroke-width="2"/>
+<path d="M253 238 L280 245 L307 238" fill="none" stroke="#4edfff" stroke-width="3"/>
+<path d="M260 254 L280 260 L300 254" fill="none" stroke="#9beeff" stroke-width="2"/>
+<!-- chest reactor -->
+<circle cx="280" cy="350" r="48" fill="#1abaff" opacity=".25" filter="url(#soft)"/>
+<circle cx="280" cy="350" r="36" fill="#071d30" stroke="#7beaff" stroke-width="4"/>
+<circle cx="280" cy="350" r="26" fill="url(#reactor)" stroke="#c9fbff" stroke-width="2" filter="url(#glow)"/>
+<circle cx="280" cy="350" r="11" fill="#eaffff" filter="url(#glow)"/>
+<path d="M280 308 V320 M280 380 V392 M238 350 H250 M310 350 H322 M250 320 L258 328 M302 372 L310 380 M310 320 L302 328 M258 372 L250 380" stroke="#aaf5ff" stroke-width="4" stroke-linecap="round"/>
+<path d="M112 378 L164 354 L192 369 M448 378 L396 354 L368 369" fill="none" stroke="#6beaff" stroke-width="3" opacity=".7"/>
+</svg>
+<div class="android-caption"><strong>J A R V I S</strong><span>YOUR AI ASSISTANT</span></div>
+</div>
+<div class="chat" id="chat" aria-live="polite"><div class="msg bot"><span class="who">KR-X JARVIS</span>Good day. KR-X JARVIS interface is online. I am checking the secure AI gateway connection.</div></div>
+<form class="composer" id="form"><input id="prompt" autocomplete="off" placeholder="Ask JARVIS something..." aria-label="Message JARVIS"><button class="btn primary" type="submit">SEND ↗</button><button class="btn" type="button" id="mic" title="Speak to JARVIS">🎙 SPEAK</button><button class="btn" type="button" id="speakToggle" aria-pressed="false" title="Turn spoken replies on or off">🔊 VOICE OFF</button></form><div class="toolbar"><button class="btn" type="button" id="memoryToggle" aria-pressed="false">🧠 MEMORY OFF</button><button class="btn" type="button" id="newChat">＋ NEW CHAT</button></div>
+<div class="notice">Tap SPEAK and allow microphone access to talk. VOICE ON enables spoken replies. MEMORY stores up to 30 chat messages only in this browser; it is optional and can be cleared with NEW CHAT.</div></main>
+<aside class="panel side"><section class="tile"><h3>LOCAL TIME</h3><div class="time" id="clock">--:--:--</div><div class="value" id="day">Loading date...</div></section><section class="tile"><h3>CORE STATUS</h3><div class="value">Interface <b style="color:#83e9c0">● Active</b></div><div class="value">AI connection <b id="aiState" style="color:#ffd27a">● Checking backend…</b></div><div class="value">Voice module <b id="voiceState">● Checking</b></div><div class="value">Local memory <b id="memoryState">● Off</b></div></section><section class="tile"><h3>QUICK COMMANDS</h3><div class="quick"><button class="btn" data-cmd="help">Capabilities</button><button class="btn" data-cmd="What time is it?">Time</button><button class="btn" data-cmd="System status">System status</button><button class="btn" data-cmd="Introduce yourself">Who are you?</button></div></section><section class="tile"><h3>BUILD ROADMAP</h3><div class="value">01 · Interface <b style="color:#83e9c0">Ready</b></div><div class="value">02 · AI gateway <b style="color:#83e9c0">Ready to deploy</b></div><div class="value">03 · Voice & memory</div><div class="value">04 · Android / Windows bridge</div></section></aside></div>
+<footer class="footer">JARVIS-AI · Built step by step · Keep API keys private</footer></div>
+<script>
+const $=s=>document.querySelector(s), chat=$('#chat');
+function add(text,kind='bot'){const d=document.createElement('div');d.className='msg '+kind;const w=document.createElement('span');w.className='who';w.textContent=kind==='bot'?'KR-X JARVIS':'YOU';d.append(w,document.createTextNode(text));chat.append(d);chat.scrollTop=chat.scrollHeight}
+const API_BASE = "https://jarvis-ai-gateway.krishna21151811.workers.dev"; // Secure Cloudflare Workers AI gateway.
+const aiState = document.getElementById('aiState');
+(async function checkBackend(){
+  if(!API_BASE){aiState.textContent='● Backend not configured';return}
+  try{
+    const r=await fetch(API_BASE.replace(/\/$/,'')+'/api/health');
+    const data=await r.json();
+    aiState.textContent=(r.ok && data.ok && data.aiBinding)?'● Connected':'● Backend issue';
+    aiState.style.color=(r.ok && data.ok && data.aiBinding)?'#83e9c0':'#ffd27a';
+  }catch(e){
+    aiState.textContent='● Connection unavailable';
+    aiState.style.color='#ffd27a';
+  }
+})();
+const history = [];
+const MEMORY_KEY = 'jarvis_local_chat_memory_v1';
+let memoryEnabled = localStorage.getItem('jarvis_memory_enabled') === 'true';
+function saveMemory(){
+  if(!memoryEnabled) return;
+  try{ localStorage.setItem(MEMORY_KEY, JSON.stringify(history.slice(-30))); }catch(error){ $('#memoryState').textContent='● Storage unavailable'; }
+}
+function restoreMemory(){
+  if(!memoryEnabled) return;
+  try{
+    const saved = JSON.parse(localStorage.getItem(MEMORY_KEY) || '[]');
+    if(!Array.isArray(saved)) return;
+    saved.slice(-30).forEach(item=>{
+      if(!item || !['user','assistant'].includes(item.role) || typeof item.content!=='string') return;
+      history.push(item);
+      add(item.content, item.role==='user'?'user':'bot');
+    });
+  }catch(error){ localStorage.removeItem(MEMORY_KEY); }
+}
+function updateMemoryUI(){
+  $('#memoryToggle').textContent = memoryEnabled ? '🧠 MEMORY ON' : '🧠 MEMORY OFF';
+  $('#memoryToggle').setAttribute('aria-pressed',String(memoryEnabled));
+  $('#memoryState').textContent = memoryEnabled ? '● On (this browser)' : '● Off';
+}
+$('#memoryToggle').addEventListener('click',()=>{
+  memoryEnabled = !memoryEnabled;
+  localStorage.setItem('jarvis_memory_enabled',String(memoryEnabled));
+  if(memoryEnabled){ saveMemory(); }
+  else { localStorage.removeItem(MEMORY_KEY); }
+  updateMemoryUI();
+});
+$('#newChat').addEventListener('click',()=>{
+  history.length=0;
+  localStorage.removeItem(MEMORY_KEY);
+  chat.innerHTML='';
+  add('New session started. How may I assist?');
+  if(memoryEnabled) saveMemory();
+});
+updateMemoryUI();
+restoreMemory();
+const speechSynthesis = window.speechSynthesis;
+let voiceOutput = false;
+let availableVoices = speechSynthesis ? speechSynthesis.getVoices() : [];
+if(speechSynthesis){
+  speechSynthesis.onvoiceschanged = () => { availableVoices = speechSynthesis.getVoices(); };
+}
+let continuousListening = false;
+let assistantSpeaking = false;
+let restartTimer = null;
+function pauseListeningForSpeech(){
+  assistantSpeaking = true;
+  clearTimeout(restartTimer);
+  if(recognition){ try{ recognition.stop(); }catch(error){} }
+}
+function resumeListening(){
+  if(!continuousListening || !recognition || assistantSpeaking) return;
+  clearTimeout(restartTimer);
+  restartTimer = setTimeout(()=>{
+    if(!continuousListening || !recognition || assistantSpeaking) return;
+    if(window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)){
+      resumeListening();
+      return;
+    }
+    try{ recognition.start(); }catch(error){}
+  }, 900);
+}
+function speak(text){
+  if(!voiceOutput) return;
+  if(!speechSynthesis || !('SpeechSynthesisUtterance' in window)){
+    $('#voiceState').textContent = '● Opera speech not supported';
+    return;
+  }
+  try{
+    speechSynthesis.cancel();
+    speechSynthesis.resume();
+    const utterance = new SpeechSynthesisUtterance(String(text));
+    const voices = availableVoices.length ? availableVoices : speechSynthesis.getVoices();
+    // Prefer a masculine-sounding English voice for the JARVIS-style assistant.
+    // Browser voice names vary; use a language-matched fallback if no likely match exists.
+    const masculineHint = /male|man|david|mark|daniel|james|guy|alex|fred|aaron|george|thomas|rishi|andrew|oliver/i;
+    const englishVoices = voices.filter(v => /^en(-|_)?/i.test(v.lang));
+    const voice = englishVoices.find(v => masculineHint.test(v.name))
+      || voices.find(v => /^en(-|_)?in/i.test(v.lang) && masculineHint.test(v.name))
+      || englishVoices[0]
+      || voices.find(v => /^hi(-|_)?in/i.test(v.lang))
+      || voices[0]
+      || null;
+    if(voice){
+      utterance.voice = voice;
+      utterance.lang = voice.lang || 'en-IN';
+    }else{
+      utterance.lang = 'en-IN';
+    }
+    utterance.rate = 0.92;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    utterance.onstart = () => { pauseListeningForSpeech(); $('#voiceState').textContent = '● Speaking — mic paused'; };
+    utterance.onend = () => { assistantSpeaking = false; $('#voiceState').textContent = '● Voice replies ON'; resumeListening(); };
+    utterance.onpause = () => { if(!speechSynthesis.speaking){ assistantSpeaking = false; resumeListening(); } };
+    utterance.onerror = (event) => {
+      assistantSpeaking = false;
+      $('#voiceState').textContent = '● Speech error: ' + (event.error || 'check browser audio');
+      resumeListening();
+    };
+    speechSynthesis.speak(utterance);
+    setTimeout(() => {
+      if(voiceOutput && speechSynthesis.pending && !speechSynthesis.speaking){
+        speechSynthesis.resume();
+      }
+    }, 700);
+  }catch(error){
+    $('#voiceState').textContent = '● Speech error: browser blocked audio';
+  }
+}
+$('#speakToggle').addEventListener('click',()=>{
+  voiceOutput = !voiceOutput;
+  $('#speakToggle').textContent = voiceOutput ? '🔊 VOICE ON' : '🔊 VOICE OFF';
+  $('#speakToggle').setAttribute('aria-pressed',String(voiceOutput));
+  if(voiceOutput){
+    $('#voiceState').textContent = '● Testing speaker…';
+    speak('JARVIS voice system is active. Hello Krishna.');
+  }else{
+    if(speechSynthesis) speechSynthesis.cancel();
+    $('#voiceState').textContent = SR ? '● Input available' : '● Output off';
+  }
+});
+function reply(q){const s=q.toLowerCase();if(s.includes('time'))return 'The local time is '+new Date().toLocaleTimeString()+'.';if(s.includes('date'))return 'Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})+'.';if(s.includes('who are you')||s.includes('introduce'))return 'I am JARVIS — your personal assistant project. The secure AI gateway is prepared; it will answer freely after the backend is deployed and configured.';if(s.includes('status'))return 'Interface: online. AI backend: '+(API_BASE?'configured endpoint':'not deployed yet')+'. Voice input: '+(recognition?'available in this browser':'not detected')+'.';if(s.includes('capabilities')||s.includes('what can you do'))return 'This prototype has chat, live clock, quick commands and browser voice input. A secure AI gateway is prepared; memory and device integrations are separate future steps.';if(s.includes('hello')||s.includes('hi'))return 'Hello! I am ready. What shall we work on?';return 'Demo mode is active. Deploy the secure backend and set API_BASE to enable real AI replies.'}
+let processingReply = false;
+async function sendMessage(q){
+  if(!q || !q.trim()) return;
+  processingReply = true;
+  $('#mainPanel').classList.add('thinking');
+  add(q,'user');
+  history.push({role:'user',content:q});
+  saveMemory();
+  if(!API_BASE){
+    setTimeout(()=>{
+      add(reply(q));
+      processingReply=false;
+      $('#mainPanel').classList.remove('thinking');
+      resumeListening();
+    },180);
+    return;
+  }
+  const pending=document.createElement('div');
+  pending.className='msg bot';
+  pending.textContent='JARVIS is processing your request…';
+  chat.append(pending);
+  chat.scrollTop=chat.scrollHeight;
+  try{
+    const r=await fetch(API_BASE.replace(/\/$/,'')+'/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:history.slice(-12)})
+    });
+    const data=await r.json();
+    if(!r.ok) throw new Error(data.error||'Backend request failed');
+    const answer=data.reply||'I did not receive a response.';
+    history.push({role:'assistant',content:answer});
+    saveMemory();
+    pending.remove();
+    add(answer);
+    processingReply=false;
+    $('#mainPanel').classList.remove('thinking');
+    if(voiceOutput) speak(answer);
+    else resumeListening();
+  }catch(err){
+    pending.remove();
+    add('Connection issue: '+err.message+'. Please check the AI gateway connection.');
+    processingReply=false;
+    $('#mainPanel').classList.remove('thinking');
+    resumeListening();
+  }
+} 
+$('#form').addEventListener('submit',e=>{e.preventDefault();const v=$('#prompt').value.trim();if(!v)return;$('#prompt').value='';sendMessage(v)});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.cmd)));
+function tick(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString();$('#day').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});$('#date').textContent=d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}).toUpperCase()}tick();setInterval(tick,1000);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recognition=null;if(SR){recognition=new SR();recognition.lang='hi-IN';recognition.interimResults=false;recognition.continuous=false;recognition.onstart=()=>{$('#voiceState').textContent='● Listening';$('#mic').textContent='⏹ STOP LISTENING';$('#mainPanel').classList.add('listening')};recognition.onend=()=>{$('#mainPanel').classList.remove('listening');if(!continuousListening){$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent=voiceOutput?'● Voice replies ON':'● Ready'}};recognition.onresult=e=>{
+  // Ignore any recognition result captured while JARVIS is speaking (speaker echo).
+  if(assistantSpeaking || (speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending))) return;
+  const spoken=e.results[e.results.length-1][0].transcript.trim();
+  if(!spoken) return;
+  $('#prompt').value=spoken;
+  $('#form').requestSubmit();
+};recognition.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){continuousListening=false;$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent='● Microphone permission needed'}else if(e.error!=='no-speech')$('#voiceState').textContent='● Mic: '+e.error}}else $('#voiceState').textContent='● Unsupported';
+$('#mic').addEventListener('click',()=>{if(!recognition){add('Voice input is not supported in this Opera version. Try updating Opera or using a supported browser.');return}if(continuousListening){continuousListening=false;clearTimeout(restartTimer);try{recognition.stop()}catch(e){}$('#mic').textContent='🎙 SPEAK';$('#voiceState').textContent='● Listening stopped';return}continuousListening=true;try{recognition.start()}catch(e){continuousListening=false;$('#voiceState').textContent='● Could not start microphone'}});if(SR)$('#voiceState').textContent='● Input + output ready';else if(speechSynthesis)$('#voiceState').textContent='● Output available';
+
+/* Runtime state polish and reliable hands-free listening loop */
+const systemStatus = document.querySelector('.status');
+const heroSubtitle = document.querySelector('.hero p');
+const originalHeroSubtitle = heroSubtitle ? heroSubtitle.textContent : '';
+function setJarvisMode(mode){
+  const panel=$('#mainPanel');
+  panel.classList.remove('listening','thinking','speaking');
+  if(mode==='listening'){
+    panel.classList.add('listening');
+    if(heroSubtitle) heroSubtitle.textContent='Listening. I am ready for your command.';
+  }else if(mode==='thinking'){
+    panel.classList.add('thinking');
+    if(heroSubtitle) heroSubtitle.textContent='Processing your request through the secure AI gateway.';
+  }else if(mode==='speaking'){
+    panel.classList.add('speaking');
+    if(heroSubtitle) heroSubtitle.textContent='Response ready. JARVIS is speaking.';
+  }else if(heroSubtitle){
+    heroSubtitle.textContent=originalHeroSubtitle;
+  }
+}
+const backendHealthText = aiState.textContent;
+if(systemStatus){
+  systemStatus.textContent='● INITIALIZING SYSTEM';
+  systemStatus.style.color='#ffd27a';
+}
+const healthCheck = async () => {
+  try{
+    const response=await fetch(API_BASE.replace(/\/$/,'')+'/api/health');
+    const data=await response.json();
+    if(systemStatus){
+      systemStatus.textContent=(response.ok&&data.ok&&data.aiBinding)?'● JARVIS ONLINE':'● GATEWAY ISSUE';
+      systemStatus.style.color=(response.ok&&data.ok&&data.aiBinding)?'#83e9c0':'#ffd27a';
+    }
+  }catch(error){
+    if(systemStatus){systemStatus.textContent='● OFFLINE · CHECK CONNECTION';systemStatus.style.color='#ffd27a'}
+  }
+};
+healthCheck();
+if(recognition){
+  recognition.onend=()=>{
+    $('#mainPanel').classList.remove('listening');
+    if(!continuousListening){
+      $('#mic').textContent='🎙 START VOICE';
+      $('#mic').setAttribute('aria-pressed','false');
+      $('#voiceState').textContent=voiceOutput?'● Voice replies ON':'● Ready';
+      if(!processingReply&&!assistantSpeaking) setJarvisMode('idle');
+      return;
+    }
+    if(!processingReply&&!assistantSpeaking) resumeListening();
+  };
+  const previousOnStart=recognition.onstart;
+  recognition.onstart=()=>{
+    if(previousOnStart) previousOnStart();
+    $('#mic').textContent='⏹ STOP VOICE';
+    $('#mic').setAttribute('aria-pressed','true');
+    setJarvisMode('listening');
+  };
+}
+const originalSpeak = speak;
+speak = function(text){
+  if(!voiceOutput){resumeListening();return}
+  if(!speechSynthesis){originalSpeak(text);return}
+  setJarvisMode('speaking');
+  originalSpeak(text);
+};
+if(speechSynthesis){
+  const oldSpeakToggle=document.querySelector('#speakToggle');
+  oldSpeakToggle.addEventListener('click',()=>{
+    setTimeout(()=>{
+      oldSpeakToggle.textContent=voiceOutput?'🔊 VOICE ON':'🔊 VOICE OFF';
+      oldSpeakToggle.setAttribute('aria-pressed',String(voiceOutput));
+    },0);
+  });
+}
+const oldMicButton=document.querySelector('#mic');
+oldMicButton.textContent='🎙 START VOICE';
+oldMicButton.addEventListener('click',()=>{
+  setTimeout(()=>{
+    oldMicButton.setAttribute('aria-pressed',String(continuousListening));
+    if(!continuousListening) oldMicButton.textContent='🎙 START VOICE';
+  },0);
+});
+
+
+/* JARVIS NEXT-GEN LOCAL SKILLS — safe browser-side actions */
+(()=>{
+  const $ = q => document.querySelector(q);
+  const NOTES_KEY='jarvis_notes_v1';
+  let activeTimer=null;
+  let toastTimer=null;
+  function toast(message){
+    let el=$('#jarvisToast');
+    if(!el){el=document.createElement('div');el.id='jarvisToast';el.className='jarvis-toast';document.body.appendChild(el)}
+    el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>el.classList.remove('show'),2800);
+  }
+  function notes(){try{return JSON.parse(localStorage.getItem(NOTES_KEY)||'[]')}catch(e){return []}}
+  function saveNotes(items){try{localStorage.setItem(NOTES_KEY,JSON.stringify(items.slice(-50)));return true}catch(e){return false}}
+  function openSite(name){
+    const sites={google:'https://www.google.com',youtube:'https://www.youtube.com',wikipedia:'https://www.wikipedia.org',github:'https://github.com',chatgpt:'https://chatgpt.com',spotify:'https://open.spotify.com',vercel:'https://vercel.com',cloudflare:'https://dash.cloudflare.com'};
+    const key=name.toLowerCase().replace(/\s+/g,'').replace(/\.com$/,'');
+    const url=sites[key]||(/^https:\/\/[a-z0-9.-]+(?:\/[^\s]*)?$/i.test(name)?name:null);
+    if(!url)return {handled:true,text:'I can open Google, YouTube, Wikipedia, GitHub, Spotify, Vercel or Cloudflare. For another site, provide its full HTTPS address.'};
+    const win=window.open(url,'_blank','noopener,noreferrer');
+    return {handled:true,text:win?'Opening '+name+'.':'Your browser blocked the new tab. Allow pop-ups for this site and try again.'};
+  }
+  function localSkill(raw){
+    const q=raw.trim(), l=q.toLowerCase();
+    if(/^(help|commands|what can you do|show commands)(\??)?$/.test(l)){
+      return {handled:true,text:'My active skills: open a website, search the web, tell time/date, save and show notes, set/stop a timer, and report browser/device status. For general questions, I use the connected AI model.'};
+    }
+    if(/^(time|what time is it|current time)(\??)?$/.test(l)){
+      return {handled:true,text:'Local time: '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})+'.'};
+    }
+    if(/^(date|what is the date|today's date|what day is it)(\??)?$/.test(l)){
+      return {handled:true,text:'Today is '+new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.'};
+    }
+    if(/^(system status|status report|run diagnostics|diagnostics)$/.test(l)){
+      const report=['JARVIS interface: online','Network: '+(navigator.onLine?'connected':'offline'),'Browser: '+navigator.userAgent.match(/(Edg|OPR|Opera|Chrome|Firefox|Safari)\/?[\d.]*/)?.[0]||'unknown','Display: '+screen.width+' × '+screen.height,'Microphone API: '+((window.SpeechRecognition||window.webkitSpeechRecognition)?'available':'not detected'),'Speech output: '+(window.speechSynthesis?'available':'not detected'),'AI gateway: connected status shown in the right panel'].join('\n');
+      return {handled:true,text:report};
+    }
+    const openMatch=l.match(/^(?:open|launch|go to)\s+(.+)$/);
+    if(openMatch)return openSite(openMatch[1].trim().replace(/^https?:\/\//,'').replace(/\/$/,''));
+    const searchMatch=l.match(/^(?:search(?: the web)? for|google|look up)\s+(.+)$/);
+    if(searchMatch){
+      const term=searchMatch[1].trim();
+      const win=window.open('https://www.google.com/search?q='+encodeURIComponent(term),'_blank','noopener,noreferrer');
+      return {handled:true,text:win?'Searching the web for: '+term+'.':'Pop-up blocked. Allow pop-ups and try again.'};
+    }
+    const noteMatch=q.match(/^(?:remember|save note|note)\s*[:,-]?\s+(.+)$/i);
+    if(noteMatch){
+      const items=notes();items.push({text:noteMatch[1].trim(),at:new Date().toISOString()});
+      return {handled:true,text:saveNotes(items)?'Note saved on this device: “'+noteMatch[1].trim()+'”.':'I could not save the note. Check browser storage settings.'};
+    }
+    if(/^(show|read|list) notes$/.test(l)){
+      const items=notes();
+      return {handled:true,text:items.length?'Your saved notes:\n'+items.map((n,i)=>(i+1)+'. '+n.text).join('\n'):'You have no saved notes yet. Say “remember …” to save one.'};
+    }
+    if(/^(clear|delete) notes$/.test(l)){
+      if(!confirm('Clear all JARVIS notes saved in this browser?'))return {handled:true,text:'Okay, I kept your notes.'};
+      localStorage.removeItem(NOTES_KEY);return {handled:true,text:'All local notes cleared.'};
+    }
+    const timerMatch=l.match(/^(?:set )?timer(?: for)?\s+(\d+)\s*(seconds?|secs?|minutes?|mins?)$/);
+    if(timerMatch){
+      const n=Math.min(Number(timerMatch[1]),120)* (timerMatch[2].startsWith('m')?60:1);
+      if(!n)return {handled:true,text:'Please choose a timer longer than zero seconds.'};
+      clearTimeout(activeTimer);
+      activeTimer=setTimeout(()=>{
+        if(window.speechSynthesis&&window.__jarvisVoiceOutput){const u=new SpeechSynthesisUtterance('Your JARVIS timer is complete.');speechSynthesis.speak(u)}
+        toast('⏱ JARVIS TIMER COMPLETE');
+        if('Notification' in window&&Notification.permission==='granted')new Notification('JARVIS',{body:'Your timer is complete.'});
+      },n*1000);
+      return {handled:true,text:'Timer set for '+timerMatch[1]+' '+timerMatch[2]+'. Keep this page open for the alert.'};
+    }
+    if(/^(stop|cancel) timer$/.test(l)){clearTimeout(activeTimer);activeTimer=null;return {handled:true,text:'Timer cancelled.'}}
+    return {handled:false};
+  }
+  const originalSend=window.sendMessage;
+  // Function declarations in the original script are global bindings; preserve its AI fallback.
+  if(typeof originalSend==='function'){
+    window.sendMessage=async function(q){
+      const result=localSkill(String(q||''));
+      if(result.handled){
+        if(typeof add==='function')add(String(q),'user');
+        if(typeof add==='function')add(result.text,'bot');
+        if(typeof history!=='undefined'){history.push({role:'user',content:String(q)});history.push({role:'assistant',content:result.text});if(typeof saveMemory==='function')saveMemory()}
+        return;
+      }
+      return originalSend(q);
+    };
+  }
+  window.__jarvisVoiceOutput=false;
+  const voiceButton=$('#speakToggle');
+  if(voiceButton)voiceButton.addEventListener('click',()=>{setTimeout(()=>{window.__jarvisVoiceOutput=voiceButton.getAttribute('aria-pressed')==='true'},0)});
+  const oldSubtitle=$('.hero p');
+  if(oldSubtitle)oldSubtitle.textContent='Your command center is ready. Ask a question or use a browser skill.';
+  const leftTitle=document.querySelector('.globe-tile h3');
+  if(leftTitle)leftTitle.textContent='NETWORK INTERFACE';
+  const globeText=document.querySelector('.globe span');
+  if(globeText)globeText.textContent='JARVIS CORE';
+  const globeStatus=document.querySelector('.globe-tile .tiny-readout');
+  if(globeStatus)globeStatus.textContent='● BROWSER LINK · READY';
+  const waveStatus=document.querySelector('.wave-tile .tiny-readout');
+  if(waveStatus)waveStatus.textContent='VOICE CHANNEL · STANDBY';
+  const commands=document.querySelector('.command-tile h3');
+  if(commands)commands.textContent='ACTIVE SKILLS';
+  const footer=document.querySelector('.footer');
+  if(footer)footer.textContent='KR-X JARVIS · BROWSER SKILLS + CLOUD AI · DEVICE CONTROL REQUIRES EXPLICIT INTEGRATION';
+  const notice=document.querySelector('.notice');
+  if(notice)notice.textContent='Try: “help”, “open YouTube”, “search for space news”, “remember my project idea”, “show notes”, or “set timer for 2 minutes”.';
+  if('Notification' in window&&Notification.permission==='default'){
+    // Ask only after a direct timer command; no permission prompt on page load.
+    document.addEventListener('click',()=>{}, {once:true});
+  }
+})();
+
+
+/* KR-X JARVIS: user-controlled visual alert theme. This is display-only. */
+(()=>{
+  const header=document.querySelector('.top');
+  if(!header || document.querySelector('#krxModeToggle')) return;
+  const button=document.createElement('button');
+  button.id='krxModeToggle';button.type='button';button.className='krx-mode-toggle';
+  button.textContent='◉ NORMAL MODE';button.setAttribute('aria-pressed','false');
+  button.setAttribute('aria-label','Toggle visual alert theme');
+  button.addEventListener('click',()=>{
+    const active=document.body.classList.toggle('danger-mode');
+    button.textContent=active?'◉ DANGER MODE':'◉ NORMAL MODE';
+    button.setAttribute('aria-pressed',String(active));
+  });
+  const status=header.querySelector('.status');
+  if(status && status.parentElement) status.parentElement.appendChild(button);
+  else header.appendChild(button);
+})();
+
+
+/* Keep the compact overview strip synchronized with real module state. */
+(()=>{
+ const pairs=[['aiState','aiStateMini'],['voiceState','voiceStateMini'],['memoryState','memoryStateMini']];
+ const syncOne=(source,target)=>{
+  const a=document.getElementById(source),b=document.getElementById(target);
+  if(!a||!b)return;
+  const update=()=>{b.textContent=a.textContent.replace(/^●\s*/,'').toUpperCase();};
+  update();new MutationObserver(update).observe(a,{childList:true,subtree:true,characterData:true});
+ };
+ pairs.forEach(([a,b])=>syncOne(a,b));
+})();
+
+
+
+/* KR-X JARVIS — polished local-device control console. */
+(()=> {
+ const $=(q,root=document)=>root.querySelector(q),side=$('.side');
+ if(!side||$('#krxDevicePanel'))return;
+ const panel=document.createElement('section');panel.id='krxDevicePanel';panel.className='tile krx-device-panel';
+ panel.innerHTML='<div class="krx-device-head"><div><span class="krx-kicker">LOCAL DEVICE</span><h3>DEVICE CONTROL</h3></div><span class="krx-device-indicator"><i></i><b id="krxDeviceState">BROWSER MODE</b></span></div><div class="krx-device-summary"><div class="krx-device-glyph">⌘</div><div><strong id="krxDevicePlatform">Detecting device…</strong><small id="krxDeviceCapability">Page-level controls available</small></div></div><div class="krx-device-section"><span class="krx-section-label">MEDIA CONTROLS</span><div class="krx-device-actions"><button type="button" data-device="media-play"><span>▶</span> Play / Pause</button><button type="button" data-device="media-mute"><span>◖</span> Mute / Unmute</button><button type="button" data-device="media-down"><span>−</span> Volume down</button><button type="button" data-device="media-up"><span>＋</span> Volume up</button></div></div><div class="krx-device-section"><span class="krx-section-label">DISPLAY</span><button class="krx-wide-action" type="button" data-device="fullscreen"><span>⛶</span> Toggle assistant fullscreen <b>↗</b></button></div><div class="krx-device-section"><span class="krx-section-label">SYSTEM CONTROLS · NATIVE APP REQUIRED</span><div class="krx-device-actions"><button type="button" data-device="system.volume.up"><span>＋</span> System volume up</button><button type="button" data-device="system.volume.down"><span>−</span> System volume down</button><button type="button" data-device="system.brightness.up"><span>☼</span> Brightness up</button><button type="button" data-device="system.brightness.down"><span>☼</span> Brightness down</button></div><button class="krx-wide-action" type="button" data-device="system.lock"><span>⌑</span> Lock this device <b>!</b></button></div><div class="krx-device-feedback" id="krxDeviceFoot"><i></i><span>Ready · Browser permissions only</span></div><p class="krx-device-note">System settings and installed-app control require a separately installed native companion. JARVIS will never report an action as complete without device confirmation.</p>';
+ side.prepend(panel);
+ const css=document.createElement('style');css.textContent='.krx-device-panel{grid-column:1/-1!important;padding:15px!important;border:1px solid rgba(91,215,255,.27)!important;background:linear-gradient(145deg,rgba(10,35,54,.98),rgba(4,15,27,.98))!important;box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 35px #0004!important}.krx-device-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.krx-device-head h3{margin:3px 0 0!important;font-size:11px!important;letter-spacing:2px!important}.krx-kicker,.krx-section-label{font-size:8px;letter-spacing:1.8px;color:#6dcce8}.krx-device-indicator{display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid #55d9ff33;border-radius:20px;color:#8edcf2;font-size:8px}.krx-device-indicator i,.krx-device-feedback i{width:6px;height:6px;display:inline-block;border-radius:50%;background:#61dcb0;box-shadow:0 0 8px #61dcb0}.krx-device-summary{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #55d9ff20}.krx-device-glyph{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;border:1px solid #55d9ff44;background:linear-gradient(145deg,#123b58,#071522);color:#8beaff;font-size:19px}.krx-device-summary strong,.krx-device-summary small{display:block}.krx-device-summary strong{font-size:11px;color:#e8f9ff}.krx-device-summary small{font-size:9px;color:#87a9bf;margin-top:3px}.krx-device-section{margin-top:12px}.krx-section-label{display:block;margin-bottom:7px}.krx-device-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.krx-device-actions button,.krx-wide-action{min-width:0;border:1px solid #4bbde633;border-radius:8px;background:linear-gradient(145deg,#0b2539,#071725);color:#d8f3ff;padding:9px 7px;text-align:left;font:inherit;font-size:9px;cursor:pointer;transition:border-color .16s,background .16s}.krx-device-actions button span,.krx-wide-action span{color:#6ce7ff;margin-right:5px;font-size:12px}.krx-device-actions button:hover,.krx-wide-action:hover{border-color:#6ce7ff;background:#10334b}.krx-device-actions button:disabled{opacity:.5;cursor:wait}.krx-wide-action{width:100%;display:flex;align-items:center}.krx-wide-action b{margin-left:auto;color:#6ce7ff}.krx-device-feedback{display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px;border-radius:7px;background:#06131f;border:1px solid #55d9ff1c;color:#9bc4d8;font-size:9px;line-height:1.4}.krx-device-feedback i{flex:none;background:#63cfff;box-shadow:0 0 8px #63cfff}.krx-device-note{margin:8px 0 0;color:#7798ad;font-size:8px;line-height:1.55}@media(max-width:700px){.krx-device-panel{grid-column:1/-1!important}}';document.head.appendChild(css);
+ const ua=navigator.userAgent||'',platform=/Android/i.test(ua)?'Android device':/Windows/i.test(ua)?'Windows device':/Mac/i.test(ua)?'macOS device':/iPhone|iPad/i.test(ua)?'iOS device':'Web browser';
+ $('#krxDevicePlatform').textContent=platform;
+ const bridge=window.KRXDeviceBridge,nativeReady=!!(bridge&&typeof bridge.execute==='function');
+ $('#krxDeviceState').textContent=nativeReady?'NATIVE LINK':'BROWSER MODE';
+ $('#krxDeviceCapability').textContent=nativeReady?'Native companion detected':'Page-level controls only';
+ const feedback=message=>{$('#krxDeviceFoot span').textContent=message};
+ function mediaElements(){return [...document.querySelectorAll('audio,video')].filter(x=>!x.paused||x.readyState>0)}
+ async function nativeAction(action,payload={}){
+  const allowed=new Set(['system.volume.up','system.volume.down','system.volume.mute','system.brightness.up','system.brightness.down','system.lock']);
+  if(!allowed.has(action))return{ok:false,message:'Blocked: action is not on the device-control allowlist.'};
+  const b=window.KRXDeviceBridge;
+  if(!b||typeof b.execute!=='function'||typeof b.getCapabilities!=='function'||typeof b.requestPermission!=='function')return{ok:false,message:'Native companion is not installed or incomplete. System-level control is unavailable in this browser.'};
+  if(action==='system.lock'&&!window.confirm('Lock this device now? You may need your device PIN or password to unlock it.'))return{ok:false,message:'Cancelled. Device was not locked.'};
+  try{
+   let caps=await b.getCapabilities();
+   if(typeof caps==='string'){try{caps=JSON.parse(caps)}catch(_){caps=[]}}
+   if(!Array.isArray(caps)||!caps.includes(action))return{ok:false,message:'This device does not advertise support for that control.'};
+   if(await b.requestPermission(action)!==true)return{ok:false,message:'Permission was not granted. No device action was performed.'};
+   let result=await b.execute(action,payload);
+   if(typeof result==='string'){try{result=JSON.parse(result)}catch(_){result=null}}
+   return result&&result.ok===true?{ok:true,message:result.message||'Device confirmed the action.'}:{ok:false,message:result?.message||'Device did not confirm the action.'};
+  }catch(error){return{ok:false,message:'Device bridge error: '+(error?.message||'action failed')};}
+ }
+ async function perform(action){
+  if(action.startsWith('system.'))return(await nativeAction(action)).message;
+  if(action==='media-play'){const list=mediaElements(),target=list.find(x=>!x.paused)||document.querySelector('video,audio');if(!target)return'No media element found on this page.';try{if(target.paused)await target.play();else target.pause();return target.paused?'Page media paused.':'Page media playing.'}catch(e){return'Playback was blocked by the browser. Start media from its page first.'}}
+  if(action==='media-mute'){const list=mediaElements();if(!list.length)return'No page media element found.';list.forEach(x=>x.muted=!x.muted);return list[0].muted?'Page media muted.':'Page media unmuted.'}
+  if(action==='media-down'||action==='media-up'){const list=mediaElements();if(!list.length)return'No page media element found.';list.forEach(x=>x.volume=Math.max(0,Math.min(1,x.volume+(action==='media-up'?.1:-.1))));return'Page media volume is '+Math.round(list[0].volume*100)+'%. System volume is unchanged.'}
+  if(action==='fullscreen'){if(!document.fullscreenElement){await document.documentElement.requestFullscreen();return'Assistant page entered fullscreen.'}await document.exitFullscreen();return'Assistant page exited fullscreen.'}
+  return(await nativeAction(action)).message;
+ }
+ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-device]');if(!b)return;b.disabled=true;feedback('Working…');try{feedback(await perform(b.dataset.device))}catch(err){feedback('Unavailable: '+(err?.message||'unknown error'))}finally{b.disabled=false}});
+ const commandMap={'volume up':'system.volume.up','system volume up':'system.volume.up','volume down':'system.volume.down','system volume down':'system.volume.down','mute system':'system.volume.mute','system mute':'system.volume.mute','increase brightness':'system.brightness.up','decrease brightness':'system.brightness.down','lock device':'system.lock','lock screen':'system.lock'};
+ const previousSend=window.sendMessage;
+ if(typeof previousSend==='function')window.sendMessage=async function(raw){
+  const q=String(raw||'').trim(),l=q.toLowerCase();let action=commandMap[l]||null;
+  if(!action&&/^(play|pause|resume) (music|media|video)$/.test(l))action='media-play';
+  if(!action&&/^(mute|unmute) (music|media|video)$/.test(l))action='media-mute';
+  if(!action&&/^(increase|decrease) (media )?volume$/.test(l))action=/decrease/.test(l)?'media-down':'media-up';
+  if(!action)return previousSend(q);
+  if(typeof add==='function')add(q,'user');
+  const message=commandMap[l]?(await nativeAction(action)).message:await perform(action);
+  if(typeof add==='function')add(message,'bot');
+  if(typeof history!=='undefined'){history.push({role:'user',content:q});history.push({role:'assistant',content:message});if(typeof saveMemory==='function')saveMemory()}
+  feedback(message);
+ };
+ window.KRXDeviceControl={platform,nativeReady,run:perform};
+})();
+</script></body></html>
