@@ -2,9 +2,9 @@ name: Android companion build
 on:
   push:
     branches: [feature/kr-x-jarvis-foundation]
-    paths: ["native/android/**", "index.html"]
+    paths: ["native/android/**", "index.html", ".github/workflows/android-build.yml"]
   pull_request:
-    paths: ["native/android/**", "index.html"]
+    paths: ["native/android/**", "index.html", ".github/workflows/android-build.yml"]
   workflow_dispatch:
 jobs:
   build:
@@ -15,13 +15,14 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
       - name: Install Android SDK
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
         run: gradle -p native/android assembleDebug
       - uses: actions/upload-artifact@v4
