@@ -25,3 +25,6 @@ No release signing key or production APK is included.
 - Source has not yet been compiled or tested on physical hardware in this environment.
 - Microphone behavior inside Android WebView still needs a separate permission and device test.
 - Windows native companion is a separate pending implementation.
+
+
+The repository includes an Android GitHub Actions build workflow. Check its latest run before relying on a generated APK; CI status can differ from source-level review.
