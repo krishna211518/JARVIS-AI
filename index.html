@@ -1100,10 +1100,12 @@ oldMicButton.addEventListener('click',()=>{
   if(!b||typeof b.execute!=='function'||typeof b.getCapabilities!=='function'||typeof b.requestPermission!=='function')return{ok:false,message:'Native companion is not installed or incomplete. System-level control is unavailable in this browser.'};
   if(action==='system.lock'&&!window.confirm('Lock this device now? You may need your device PIN or password to unlock it.'))return{ok:false,message:'Cancelled. Device was not locked.'};
   try{
-   const caps=await b.getCapabilities();
+   let caps=await b.getCapabilities();
+   if(typeof caps==='string'){try{caps=JSON.parse(caps)}catch(_){caps=[]}}
    if(!Array.isArray(caps)||!caps.includes(action))return{ok:false,message:'This device does not advertise support for that control.'};
    if(await b.requestPermission(action)!==true)return{ok:false,message:'Permission was not granted. No device action was performed.'};
-   const result=await b.execute(action,payload);
+   let result=await b.execute(action,payload);
+   if(typeof result==='string'){try{result=JSON.parse(result)}catch(_){result=null}}
    return result&&result.ok===true?{ok:true,message:result.message||'Device confirmed the action.'}:{ok:false,message:result?.message||'Device did not confirm the action.'};
   }catch(error){return{ok:false,message:'Device bridge error: '+(error?.message||'action failed')};}
  }
