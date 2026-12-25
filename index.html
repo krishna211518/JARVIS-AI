@@ -1077,51 +1077,51 @@ oldMicButton.addEventListener('click',()=>{
 })();
 
 
-/* KR-X JARVIS — permission-gated per-device control foundation. */
+
+/* KR-X JARVIS — polished local-device control console. */
 (()=> {
- const $=(q,root=document)=>root.querySelector(q), side=$('.side');
+ const $=(q,root=document)=>root.querySelector(q),side=$('.side');
  if(!side||$('#krxDevicePanel'))return;
  const panel=document.createElement('section');panel.id='krxDevicePanel';panel.className='tile krx-device-panel';
- panel.innerHTML='<h3>THIS DEVICE · CONTROL</h3><div class="krx-device-meta"><span id="krxDevicePlatform">Detecting platform…</span><b id="krxDeviceState">BROWSER MODE</b></div><div class="krx-device-actions"><button type="button" data-device="media-play">▶ / ⏸ Media</button><button type="button" data-device="media-mute">◖ Mute media</button><button type="button" data-device="media-down">− Media volume</button><button type="button" data-device="media-up">＋ Media volume</button><button type="button" data-device="fullscreen">⛶ Fullscreen</button></div><div class="krx-device-foot" id="krxDeviceFoot">Browser-safe controls only. Native system controls need an installed platform integration and your permission.</div>';
+ panel.innerHTML='<div class="krx-device-head"><div><span class="krx-kicker">LOCAL DEVICE</span><h3>DEVICE CONTROL</h3></div><span class="krx-device-indicator"><i></i><b id="krxDeviceState">BROWSER MODE</b></span></div><div class="krx-device-summary"><div class="krx-device-glyph">⌘</div><div><strong id="krxDevicePlatform">Detecting device…</strong><small id="krxDeviceCapability">Page-level controls available</small></div></div><div class="krx-device-section"><span class="krx-section-label">MEDIA CONTROLS</span><div class="krx-device-actions"><button type="button" data-device="media-play"><span>▶</span> Play / Pause</button><button type="button" data-device="media-mute"><span>◖</span> Mute / Unmute</button><button type="button" data-device="media-down"><span>−</span> Volume down</button><button type="button" data-device="media-up"><span>＋</span> Volume up</button></div></div><div class="krx-device-section"><span class="krx-section-label">DISPLAY</span><button class="krx-wide-action" type="button" data-device="fullscreen"><span>⛶</span> Toggle assistant fullscreen <b>↗</b></button></div><div class="krx-device-feedback" id="krxDeviceFoot"><i></i><span>Ready · Browser permissions only</span></div><p class="krx-device-note">System settings and installed-app control require a separately installed native companion. JARVIS will never report an action as complete without device confirmation.</p>';
  side.prepend(panel);
- const style=document.createElement('style');style.textContent='.krx-device-panel{grid-column:1/-1!important}.krx-device-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#9fc5d9;font-size:10px;margin:8px 0}.krx-device-meta b{color:#6ce7ff;font-size:9px;letter-spacing:1px}.krx-device-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.krx-device-actions button{border:1px solid #4bbde644;border-radius:8px;background:#081c2c;color:#dff8ff;padding:9px 6px;font:inherit;font-size:10px;cursor:pointer}.krx-device-actions button:hover{border-color:#6ce7ff;box-shadow:0 0 12px #36cfff22}.krx-device-foot{font-size:9px;color:#8daec4;line-height:1.5;margin-top:9px}@media(max-width:700px){.krx-device-panel{grid-column:1/-1!important}}';document.head.appendChild(style);
- const ua=navigator.userAgent||'',platform=/Android/i.test(ua)?'Android device':/Windows/i.test(ua)?'Windows device':/Mac/i.test(ua)?'macOS device':/iPhone|iPad/i.test(ua)?'iOS device':'Web device';
+ const css=document.createElement('style');css.textContent='.krx-device-panel{grid-column:1/-1!important;padding:15px!important;border:1px solid rgba(91,215,255,.27)!important;background:linear-gradient(145deg,rgba(10,35,54,.98),rgba(4,15,27,.98))!important;box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 35px #0004!important}.krx-device-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.krx-device-head h3{margin:3px 0 0!important;font-size:11px!important;letter-spacing:2px!important}.krx-kicker,.krx-section-label{font-size:8px;letter-spacing:1.8px;color:#6dcce8}.krx-device-indicator{display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid #55d9ff33;border-radius:20px;color:#8edcf2;font-size:8px}.krx-device-indicator i,.krx-device-feedback i{width:6px;height:6px;display:inline-block;border-radius:50%;background:#61dcb0;box-shadow:0 0 8px #61dcb0}.krx-device-summary{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #55d9ff20}.krx-device-glyph{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;border:1px solid #55d9ff44;background:linear-gradient(145deg,#123b58,#071522);color:#8beaff;font-size:19px}.krx-device-summary strong,.krx-device-summary small{display:block}.krx-device-summary strong{font-size:11px;color:#e8f9ff}.krx-device-summary small{font-size:9px;color:#87a9bf;margin-top:3px}.krx-device-section{margin-top:12px}.krx-section-label{display:block;margin-bottom:7px}.krx-device-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.krx-device-actions button,.krx-wide-action{min-width:0;border:1px solid #4bbde633;border-radius:8px;background:linear-gradient(145deg,#0b2539,#071725);color:#d8f3ff;padding:9px 7px;text-align:left;font:inherit;font-size:9px;cursor:pointer;transition:border-color .16s,background .16s}.krx-device-actions button span,.krx-wide-action span{color:#6ce7ff;margin-right:5px;font-size:12px}.krx-device-actions button:hover,.krx-wide-action:hover{border-color:#6ce7ff;background:#10334b}.krx-device-actions button:disabled{opacity:.5;cursor:wait}.krx-wide-action{width:100%;display:flex;align-items:center}.krx-wide-action b{margin-left:auto;color:#6ce7ff}.krx-device-feedback{display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px;border-radius:7px;background:#06131f;border:1px solid #55d9ff1c;color:#9bc4d8;font-size:9px;line-height:1.4}.krx-device-feedback i{flex:none;background:#63cfff;box-shadow:0 0 8px #63cfff}.krx-device-note{margin:8px 0 0;color:#7798ad;font-size:8px;line-height:1.55}@media(max-width:700px){.krx-device-panel{grid-column:1/-1!important}}';document.head.appendChild(css);
+ const ua=navigator.userAgent||'',platform=/Android/i.test(ua)?'Android device':/Windows/i.test(ua)?'Windows device':/Mac/i.test(ua)?'macOS device':/iPhone|iPad/i.test(ua)?'iOS device':'Web browser';
  $('#krxDevicePlatform').textContent=platform;
  const bridge=window.KRXDeviceBridge,nativeReady=!!(bridge&&typeof bridge.execute==='function');
- $('#krxDeviceState').textContent=nativeReady?'NATIVE AGENT':'BROWSER MODE';
- if(nativeReady)$('#krxDeviceFoot').textContent='Native integration detected. Each action is still permission-checked.';
+ $('#krxDeviceState').textContent=nativeReady?'NATIVE LINK':'BROWSER MODE';
+ $('#krxDeviceCapability').textContent=nativeReady?'Native companion detected':'Page-level controls only';
+ const feedback=message=>{$('#krxDeviceFoot span').textContent=message};
  function mediaElements(){return [...document.querySelectorAll('audio,video')].filter(x=>!x.paused||x.readyState>0)}
- async function runNative(action,payload={}){
+ async function nativeAction(action,payload={}){
   const b=window.KRXDeviceBridge;
-  if(!b||typeof b.execute!=='function')return{ok:false,message:'Native device agent is not installed. This browser can only control media on this page.'};
-  if(typeof b.getCapabilities==='function'){const caps=await b.getCapabilities();if(!Array.isArray(caps)||!caps.includes(action))return{ok:false,message:'This device integration does not expose that action.'}}
-  if(typeof b.requestPermission==='function'&&!await b.requestPermission(action))return{ok:false,message:'Permission was not granted; no action was performed.'};
+  if(!b||typeof b.execute!=='function')return{ok:false,message:'Native companion is not installed. System-level control is unavailable in this browser.'};
+  if(typeof b.getCapabilities==='function'){const caps=await b.getCapabilities();if(!Array.isArray(caps)||!caps.includes(action))return{ok:false,message:'This device does not support that control.'}}
+  if(typeof b.requestPermission==='function'&&!await b.requestPermission(action))return{ok:false,message:'Permission denied. No device action was performed.'};
   const result=await b.execute(action,payload);
-  return result&&result.ok===true?{ok:true,message:result.message||'Action completed.'}:{ok:false,message:result?.message||'The device did not confirm the action.'};
+  return result&&result.ok===true?{ok:true,message:result.message||'Device confirmed the action.'}:{ok:false,message:result?.message||'Device did not confirm the action.'};
  }
  async function perform(action){
-  if(action==='media-play'){const list=mediaElements(),target=list.find(x=>!x.paused)||document.querySelector('video,audio');if(!target)return'No audio/video is available in this page.';try{if(target.paused)await target.play();else target.pause();return target.paused?'Media paused.':'Media playing.'}catch(e){return'Browser blocked playback. Start it from the page first.'}}
-  if(action==='media-mute'){const list=mediaElements();if(!list.length)return'No page media element is available.';list.forEach(x=>x.muted=!x.muted);return list[0].muted?'Page media muted.':'Page media unmuted.'}
-  if(action==='media-down'||action==='media-up'){const list=mediaElements();if(!list.length)return'No page media element is available.';list.forEach(x=>x.volume=Math.max(0,Math.min(1,x.volume+(action==='media-up'?.1:-.1))));return'Page media volume: '+Math.round(list[0].volume*100)+'%. System volume is unchanged.'}
-  if(action==='fullscreen'){if(!document.fullscreenElement){await document.documentElement.requestFullscreen();return'Page entered fullscreen.'}await document.exitFullscreen();return'Page exited fullscreen.'}
-  return(await runNative(action)).message;
+  if(action==='media-play'){const list=mediaElements(),target=list.find(x=>!x.paused)||document.querySelector('video,audio');if(!target)return'No media element found on this page.';try{if(target.paused)await target.play();else target.pause();return target.paused?'Page media paused.':'Page media playing.'}catch(e){return'Playback was blocked by the browser. Start media from its page first.'}}
+  if(action==='media-mute'){const list=mediaElements();if(!list.length)return'No page media element found.';list.forEach(x=>x.muted=!x.muted);return list[0].muted?'Page media muted.':'Page media unmuted.'}
+  if(action==='media-down'||action==='media-up'){const list=mediaElements();if(!list.length)return'No page media element found.';list.forEach(x=>x.volume=Math.max(0,Math.min(1,x.volume+(action==='media-up'?.1:-.1))));return'Page media volume is '+Math.round(list[0].volume*100)+'%. System volume is unchanged.'}
+  if(action==='fullscreen'){if(!document.fullscreenElement){await document.documentElement.requestFullscreen();return'Assistant page entered fullscreen.'}await document.exitFullscreen();return'Assistant page exited fullscreen.'}
+  return(await nativeAction(action)).message;
  }
- panel.addEventListener('click',async e=>{const b=e.target.closest('[data-device]');if(!b)return;b.disabled=true;try{$('#krxDeviceFoot').textContent=await perform(b.dataset.device)}catch(err){$('#krxDeviceFoot').textContent='Action unavailable: '+(err?.message||'unknown error')}finally{b.disabled=false}});
- const commands={'volume up':'system.volume.up','system volume up':'system.volume.up','volume down':'system.volume.down','system volume down':'system.volume.down','mute system':'system.volume.mute','system mute':'system.volume.mute','increase brightness':'system.brightness.up','decrease brightness':'system.brightness.down','lock device':'system.lock','lock screen':'system.lock'};
- const oldSend=window.sendMessage;
- if(typeof oldSend==='function')window.sendMessage=async function(raw){
-  const q=String(raw||'').trim(),l=q.toLowerCase(),nativeAction=commands[l];
-  let action=null;
-  if(nativeAction)action=nativeAction;
-  else if(/^(play|pause|resume) (music|media|video)$/.test(l))action='media-play';
-  else if(/^(mute|unmute) (music|media|video)$/.test(l))action='media-mute';
-  else if(/^(increase|decrease) (media )?volume$/.test(l))action=/decrease/.test(l)?'media-down':'media-up';
-  if(!action)return oldSend(q);
+ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-device]');if(!b)return;b.disabled=true;feedback('Working…');try{feedback(await perform(b.dataset.device))}catch(err){feedback('Unavailable: '+(err?.message||'unknown error'))}finally{b.disabled=false}});
+ const commandMap={'volume up':'system.volume.up','system volume up':'system.volume.up','volume down':'system.volume.down','system volume down':'system.volume.down','mute system':'system.volume.mute','system mute':'system.volume.mute','increase brightness':'system.brightness.up','decrease brightness':'system.brightness.down','lock device':'system.lock','lock screen':'system.lock'};
+ const previousSend=window.sendMessage;
+ if(typeof previousSend==='function')window.sendMessage=async function(raw){
+  const q=String(raw||'').trim(),l=q.toLowerCase();let action=commandMap[l]||null;
+  if(!action&&/^(play|pause|resume) (music|media|video)$/.test(l))action='media-play';
+  if(!action&&/^(mute|unmute) (music|media|video)$/.test(l))action='media-mute';
+  if(!action&&/^(increase|decrease) (media )?volume$/.test(l))action=/decrease/.test(l)?'media-down':'media-up';
+  if(!action)return previousSend(q);
   if(typeof add==='function')add(q,'user');
-  const message=nativeAction?(await runNative(action)).message:await perform(action);
+  const message=commandMap[l]?(await nativeAction(action)).message:await perform(action);
   if(typeof add==='function')add(message,'bot');
   if(typeof history!=='undefined'){history.push({role:'user',content:q});history.push({role:'assistant',content:message});if(typeof saveMemory==='function')saveMemory()}
-  $('#krxDeviceFoot').textContent=message;
+  feedback(message);
  };
  window.KRXDeviceControl={platform,nativeReady,run:perform};
 })();
