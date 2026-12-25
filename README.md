@@ -16,8 +16,8 @@ The repository contains a configured Worker endpoint in the frontend. A successf
 ## Platform plan
 1. Web/PWA: stabilize responsive layout, chat, voice input/output and installability.
 2. Shared assistant layer: keep chat, settings and command contracts platform-neutral.
-3. Android: package the web experience with Capacitor; request microphone and other permissions only when needed.
-4. Windows: package with Tauri; add native integrations behind explicit permissions and confirmations.
+3. Android: native Kotlin Activity + local WebView wrapper; device actions use Android system APIs and explicit Android permissions.
+4. Windows: .NET 8 WinForms + WebView2 wrapper; device actions use Windows Core Audio, WMI where supported, and workstation APIs.
 5. QA: test real devices, browser compatibility, offline/error states and privacy controls.
 
 ## Safety and privacy
