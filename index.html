@@ -1070,7 +1070,7 @@ oldMicButton.addEventListener('click',()=>{
  const syncOne=(source,target)=>{
   const a=document.getElementById(source),b=document.getElementById(target);
   if(!a||!b)return;
-  const update=()=>{b.textContent=a.textContent.replace(/^●\\s*/,'').toUpperCase();};
+  const update=()=>{b.textContent=a.textContent.replace(/^●\s*/,'').toUpperCase();};
   update();new MutationObserver(update).observe(a,{childList:true,subtree:true,characterData:true});
  };
  pairs.forEach(([a,b])=>syncOne(a,b));
