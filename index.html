@@ -521,10 +521,71 @@ body.danger-mode .eyebrow,body.danger-mode .tile h3,body.danger-mode .who{color:
 body.danger-mode .btn.primary{background:linear-gradient(135deg,#a51f3b,#64152c);border-color:#ff6474}
 @media(max-width:560px){.krx-mode-toggle{padding:7px 9px;font-size:9px}.brand h1{letter-spacing:2px!important}}
 
+
+/* KR-X JARVIS — command-studio redesign */
+:root{--cyan:#83eaff;--blue:#7c91ff;--muted:#94a6c7;--line:rgba(139,171,255,.18);--text:#f3f6ff}
+body{background:#070b16;background-image:radial-gradient(ellipse at 50% -10%,#26345e 0,transparent 42%),radial-gradient(ellipse at 100% 70%,#102c40 0,transparent 34%),linear-gradient(135deg,#070b16,#090f1c 55%,#060a13);background-attachment:fixed}
+.app{max-width:1600px!important;padding:22px 30px!important}
+.top{border:0!important;padding:5px 3px 19px!important;margin-bottom:14px;border-bottom:1px solid #8daeff20!important}
+.top:after{display:none}
+.brandmark{border-radius:14px!important;background:linear-gradient(145deg,#243a67,#101a31)!important;border-color:#8ce8ff66!important;color:#baf5ff!important;box-shadow:0 0 26px #6c9cff24!important}
+.brand h1{letter-spacing:4px!important}
+.brand small{letter-spacing:1.5px;text-transform:uppercase}
+.krx-mode-toggle{margin-top:9px}
+.overview-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 15px}
+.overview-card{min-width:0;display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid #9bb6ff20;border-radius:13px;background:linear-gradient(145deg,#151f37dd,#0c1425ee);box-shadow:0 10px 28px #0003,inset 0 1px #fff08}
+.overview-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #8ce8ff35;border-radius:10px;background:#16314b;color:#9ceeff;font-size:17px}
+.overview-card div{min-width:0;display:flex;flex-direction:column;gap:2px}
+.overview-card small{font-size:9px;letter-spacing:1.6px;color:#8497bc}
+.overview-card strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;letter-spacing:.7px;color:#e4edff}
+.overview-dot{width:6px;height:6px;margin-left:auto;flex:0 0 6px;border-radius:50%;background:#7de6c0;box-shadow:0 0 10px #7de6c0}
+.layout{grid-template-columns:225px minmax(0,1fr) 260px!important;gap:15px!important;margin-top:0!important}
+.panel{border:1px solid #9bb6ff20!important;border-radius:17px!important;background:linear-gradient(155deg,rgba(19,29,51,.96),rgba(9,15,29,.98))!important;box-shadow:0 20px 58px #0006,inset 0 1px #fff09!important;backdrop-filter:blur(18px)}
+.left,.side{padding:14px!important;gap:12px!important}
+.left .tile,.side .tile{padding:14px!important;border:1px solid #91aaff1c!important;border-radius:13px!important;background:linear-gradient(145deg,#131f36,#0b1425)!important}
+.left .tile h3,.side .tile h3{font-size:10px!important;letter-spacing:1.7px!important;color:#a9dfff!important}
+.globe{height:112px!important;border-radius:11px!important;background:radial-gradient(circle at 50% 48%,#1b5b83,#10233d 65%,#0a1425)!important}
+.command{padding:9px 5px!important;font-size:10px!important;border-bottom-color:#a4baff18!important}
+.command:hover{padding-left:10px!important;background:#24476a44!important}
+.main{min-width:0;min-height:730px!important;padding:22px 25px!important;border-color:#83dfff3a!important;background:radial-gradient(ellipse at 50% 36%,#193d5a66,transparent 49%),linear-gradient(155deg,#111d32,#080f1e)!important}
+.hero{padding:8px 0 0!important}
+.hero .eyebrow{font-size:9px!important;letter-spacing:2px!important;border-radius:7px!important;background:#162b43!important;border-color:#8ce8ff3c!important}
+.hero h2{font-size:clamp(26px,3vw,39px)!important;letter-spacing:6px!important;color:#f3f7ff!important;text-shadow:0 0 28px #8ce8ff2c!important}
+.hero p{font-size:12px!important;color:#9baecc!important}
+.android-stage{height:clamp(310px,42vh,420px)!important;min-height:300px!important;background:radial-gradient(ellipse at 50% 55%,#167ab044,transparent 53%)!important}
+.android-stage:before{border-color:#7bdfff38!important;box-shadow:0 0 45px #168bca20,inset 0 0 35px #168bca17!important}
+.android-art{filter:drop-shadow(0 0 23px #2caeff65)!important}
+.android-caption{background:linear-gradient(90deg,transparent,#0a1424ee 20%,#0a1424ee 80%,transparent)!important}
+.chat{border-top-color:#91baff26!important;background:linear-gradient(180deg,#07101eaa,transparent)!important}
+.msg{border-radius:12px!important;font-size:12px!important;line-height:1.6!important}
+.bot{background:linear-gradient(130deg,#152b43,#101d31)!important;border-color:#79cfff30!important}
+.user{background:linear-gradient(130deg,#193d63,#142947)!important;border-color:#7eb7ff55!important}
+.composer{border:1px solid #86cfff42!important;border-radius:14px!important;background:#080f1deF!important;padding:7px!important}
+.composer input{padding:11px 13px!important}
+.btn{border-radius:10px!important;border-color:#8bb8ff3b!important;background:linear-gradient(145deg,#1a2b47,#101a2d)!important}
+.btn.primary{background:linear-gradient(135deg,#187ca9,#435fc1)!important;border-color:#7deaff88!important}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 22px #5a9cff20!important}
+.tile .time{font-size:27px!important;color:#f1f6ff!important}
+.tile .value{font-size:11px!important;line-height:2!important;color:#c0cde4!important}
+.quick{gap:7px!important}
+.quick .btn{min-height:37px!important;font-size:10px!important}
+.footer{padding-top:17px!important;letter-spacing:1.4px!important;color:#7184a6!important}
+.notice{border-left-color:#75dfff77!important;background:#0b192a!important;border-radius:0 8px 8px 0!important}
+@media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr)!important}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .tile:last-child{grid-column:auto}}
+@media(max-width:760px){.app{padding:15px!important}.overview-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr!important}.main{grid-row:1;min-height:unset!important}.left{grid-row:2;display:grid;grid-template-columns:1fr 1fr}.command-tile{grid-column:1/-1}.side{grid-row:3;grid-template-columns:1fr 1fr}.android-stage{height:330px!important}}
+@media(max-width:470px){.app{padding:10px!important}.overview-strip{gap:7px}.overview-card{padding:9px 8px;gap:7px}.overview-icon{width:28px;height:28px;flex-basis:28px}.overview-card strong{font-size:8px}.left,.side{grid-template-columns:1fr}.command-tile,.side .tile:last-child{grid-column:auto}.main{padding:14px!important}.hero h2{letter-spacing:3px!important}.android-stage{height:280px!important;min-height:270px!important}.android-art{max-height:270px!important}.composer{flex-wrap:wrap}.composer input{flex-basis:100%}.composer .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.android-art{animation:none!important}.btn{transition:none!important}}
+
 </style>
 </head>
 <body><div class="app">
 <header class="top"><div class="brand"><div class="brandmark">KX</div><div><h1>KR-X JARVIS</h1><small>CROSS-PLATFORM INTELLIGENCE</small></div></div><div><div class="status">● SYSTEM ONLINE</div><small class="muted" id="date">INITIALIZING...</small></div></header>
+<section class="overview-strip" aria-label="System overview">
+  <div class="overview-card"><span class="overview-icon">◈</span><div><small>AI ENGINE</small><strong id="aiStateMini">CHECKING GATEWAY</strong></div><i class="overview-dot"></i></div>
+  <div class="overview-card"><span class="overview-icon">⌁</span><div><small>VOICE INPUT</small><strong id="voiceStateMini">INITIALIZING</strong></div><i class="overview-dot"></i></div>
+  <div class="overview-card"><span class="overview-icon">▤</span><div><small>LOCAL MEMORY</small><strong id="memoryStateMini">DISABLED</strong></div><i class="overview-dot"></i></div>
+  <div class="overview-card"><span class="overview-icon">⌘</span><div><small>WORKSPACE</small><strong>PERSONAL COMMAND DECK</strong></div><i class="overview-dot"></i></div>
+</section>
 <div class="layout"><aside class="panel left"><section class="tile globe-tile"><h3>GLOBAL INFORMATION ACCESS</h3><div class="globe"><span>WORLD NETWORK</span></div><div class="tiny-readout">● SATELLITE LINK ACTIVE</div></section><section class="tile wave-tile"><h3>VOICE INPUT</h3><div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tiny-readout">AUDIO CHANNEL · STANDBY</div></section><section class="tile command-tile"><h3>COMMANDS</h3><button class="command" data-cmd="Open YouTube"><span>▣</span> OPEN YOUTUBE</button><button class="command" data-cmd="Search for cybersecurity news"><span>⌕</span> SEARCH WEB</button><button class="command" data-cmd="System status"><span>▤</span> SYSTEM DIAGNOSTICS</button><button class="command" data-cmd="Open Spotify"><span>♫</span> OPEN SPOTIFY</button><button class="command" data-cmd="Search for latest technology"><span>◈</span> TECH SEARCH</button><button class="command" data-cmd="Show notes"><span>▧</span> SHOW NOTES</button><button class="command" data-cmd="Set timer for 1 minute"><span>⚙</span> SET TIMER</button></section></aside><main class="panel main" id="mainPanel"><div class="hero"><div class="eyebrow">HOLOGRAPHIC COMMAND INTERFACE · SYSTEM 02</div><h2>SYSTEMS READY.</h2><p>Neural interface active. Awaiting your command.</p></div>
 <div class="android-stage" aria-label="JARVIS holographic android visual">
 <svg class="android-art" viewBox="0 0 560 470" role="img" aria-label="Futuristic chrome AI android with glowing blue eyes and chest reactor">
@@ -578,14 +639,14 @@ body.danger-mode .btn.primary{background:linear-gradient(135deg,#a51f3b,#64152c)
 </svg>
 <div class="android-caption"><strong>J A R V I S</strong><span>YOUR AI ASSISTANT</span></div>
 </div>
-<div class="chat" id="chat" aria-live="polite"><div class="msg bot"><span class="who">JARVIS</span>Good day. JARVIS interface is online. I am checking the secure AI gateway connection.</div></div>
+<div class="chat" id="chat" aria-live="polite"><div class="msg bot"><span class="who">KR-X JARVIS</span>Good day. KR-X JARVIS interface is online. I am checking the secure AI gateway connection.</div></div>
 <form class="composer" id="form"><input id="prompt" autocomplete="off" placeholder="Ask JARVIS something..." aria-label="Message JARVIS"><button class="btn primary" type="submit">SEND ↗</button><button class="btn" type="button" id="mic" title="Speak to JARVIS">🎙 SPEAK</button><button class="btn" type="button" id="speakToggle" aria-pressed="false" title="Turn spoken replies on or off">🔊 VOICE OFF</button></form><div class="toolbar"><button class="btn" type="button" id="memoryToggle" aria-pressed="false">🧠 MEMORY OFF</button><button class="btn" type="button" id="newChat">＋ NEW CHAT</button></div>
 <div class="notice">Tap SPEAK and allow microphone access to talk. VOICE ON enables spoken replies. MEMORY stores up to 30 chat messages only in this browser; it is optional and can be cleared with NEW CHAT.</div></main>
 <aside class="panel side"><section class="tile"><h3>LOCAL TIME</h3><div class="time" id="clock">--:--:--</div><div class="value" id="day">Loading date...</div></section><section class="tile"><h3>CORE STATUS</h3><div class="value">Interface <b style="color:#83e9c0">● Active</b></div><div class="value">AI connection <b id="aiState" style="color:#ffd27a">● Checking backend…</b></div><div class="value">Voice module <b id="voiceState">● Checking</b></div><div class="value">Local memory <b id="memoryState">● Off</b></div></section><section class="tile"><h3>QUICK COMMANDS</h3><div class="quick"><button class="btn" data-cmd="help">Capabilities</button><button class="btn" data-cmd="What time is it?">Time</button><button class="btn" data-cmd="System status">System status</button><button class="btn" data-cmd="Introduce yourself">Who are you?</button></div></section><section class="tile"><h3>BUILD ROADMAP</h3><div class="value">01 · Interface <b style="color:#83e9c0">Ready</b></div><div class="value">02 · AI gateway <b style="color:#83e9c0">Ready to deploy</b></div><div class="value">03 · Voice & memory</div><div class="value">04 · Android / Windows bridge</div></section></aside></div>
 <footer class="footer">JARVIS-AI · Built step by step · Keep API keys private</footer></div>
 <script>
 const $=s=>document.querySelector(s), chat=$('#chat');
-function add(text,kind='bot'){const d=document.createElement('div');d.className='msg '+kind;const w=document.createElement('span');w.className='who';w.textContent=kind==='bot'?'JARVIS':'YOU';d.append(w,document.createTextNode(text));chat.append(d);chat.scrollTop=chat.scrollHeight}
+function add(text,kind='bot'){const d=document.createElement('div');d.className='msg '+kind;const w=document.createElement('span');w.className='who';w.textContent=kind==='bot'?'KR-X JARVIS':'YOU';d.append(w,document.createTextNode(text));chat.append(d);chat.scrollTop=chat.scrollHeight}
 const API_BASE = "https://jarvis-ai-gateway.krishna21151811.workers.dev"; // Secure Cloudflare Workers AI gateway.
 const aiState = document.getElementById('aiState');
 (async function checkBackend(){
@@ -962,7 +1023,7 @@ oldMicButton.addEventListener('click',()=>{
   const voiceButton=$('#speakToggle');
   if(voiceButton)voiceButton.addEventListener('click',()=>{setTimeout(()=>{window.__jarvisVoiceOutput=voiceButton.getAttribute('aria-pressed')==='true'},0)});
   const oldSubtitle=$('.hero p');
-  if(oldSubtitle)oldSubtitle.textContent='AI core ready. Say “help” to explore my active skills.';
+  if(oldSubtitle)oldSubtitle.textContent='Your command center is ready. Ask a question or use a browser skill.';
   const leftTitle=document.querySelector('.globe-tile h3');
   if(leftTitle)leftTitle.textContent='NETWORK INTERFACE';
   const globeText=document.querySelector('.globe span');
@@ -974,7 +1035,7 @@ oldMicButton.addEventListener('click',()=>{
   const commands=document.querySelector('.command-tile h3');
   if(commands)commands.textContent='ACTIVE SKILLS';
   const footer=document.querySelector('.footer');
-  if(footer)footer.textContent='JARVIS AI · BROWSER SKILLS + CLOUD AI · DEVICE CONTROL REQUIRES EXPLICIT INTEGRATION';
+  if(footer)footer.textContent='KR-X JARVIS · BROWSER SKILLS + CLOUD AI · DEVICE CONTROL REQUIRES EXPLICIT INTEGRATION';
   const notice=document.querySelector('.notice');
   if(notice)notice.textContent='Try: “help”, “open YouTube”, “search for space news”, “remember my project idea”, “show notes”, or “set timer for 2 minutes”.';
   if('Notification' in window&&Notification.permission==='default'){
@@ -1000,6 +1061,19 @@ oldMicButton.addEventListener('click',()=>{
   const status=header.querySelector('.status');
   if(status && status.parentElement) status.parentElement.appendChild(button);
   else header.appendChild(button);
+})();
+
+
+/* Keep the compact overview strip synchronized with real module state. */
+(()=>{
+ const pairs=[['aiState','aiStateMini'],['voiceState','voiceStateMini'],['memoryState','memoryStateMini']];
+ const syncOne=(source,target)=>{
+  const a=document.getElementById(source),b=document.getElementById(target);
+  if(!a||!b)return;
+  const update=()=>{b.textContent=a.textContent.replace(/^●\\s*/,'').toUpperCase();};
+  update();new MutationObserver(update).observe(a,{childList:true,subtree:true,characterData:true});
+ };
+ pairs.forEach(([a,b])=>syncOne(a,b));
 })();
 
 </script></body></html>
