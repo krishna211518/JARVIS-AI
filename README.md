@@ -28,3 +28,17 @@ The repository contains a configured Worker endpoint in the frontend. A successf
 
 ## Run locally
 Open `index.html` in a modern browser. Microphone support generally requires HTTPS or localhost and browser permission.
+
+
+## Per-device control foundation
+- The interface detects the current browser platform and exposes a **This Device · Control** panel.
+- Web-safe actions control only media elements embedded in the current page and the page's fullscreen state. They do not change operating-system volume, brightness, Bluetooth, installed apps, or lock state.
+- Native Windows/Android control is intentionally capability-based. A separately installed, signed companion must expose `window.KRXDeviceBridge` with `getCapabilities()`, `requestPermission(action)`, and `execute(action, payload)`. The UI checks the advertised capability and permission before dispatching an action.
+- Native action identifiers currently recognized by the command router: `system.volume.up`, `system.volume.down`, `system.volume.mute`, `system.brightness.up`, `system.brightness.down`, and `system.lock`. These are **contracts only** until a platform companion implements and tests them; the browser does not pretend they succeeded.
+- Example local commands: “play media”, “pause media”, “mute media”, “increase media volume”, “volume up”, “increase brightness”, and “lock screen”. Native commands return an unavailable message unless a compatible companion is installed.
+- Never expose an unrestricted shell/command execution endpoint. Each native action must be allowlisted, permission-checked, logged locally, and require confirmation for consequential operations.
+
+## Remaining platform implementation
+1. Android companion: Capacitor native plugin with Android runtime permissions and only supported Android APIs.
+2. Windows companion: Tauri native commands with a strict allowlist and Windows capability checks.
+3. Build, sign, install and test each package on real hardware before advertising system-level controls as available.
