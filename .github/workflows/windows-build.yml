@@ -1,0 +1,22 @@
+name: Windows companion build
+on:
+  push:
+    branches: [feature/kr-x-jarvis-foundation]
+    paths: ["native/windows/**", "index.html"]
+  pull_request:
+    paths: ["native/windows/**", "index.html"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build Windows companion
+        run: dotnet build native/windows/KRX.JARVIS.Windows.csproj --configuration Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: krx-jarvis-windows-build
+          path: native/windows/bin/Release/net8.0-windows/

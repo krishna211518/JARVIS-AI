@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f"><meta name="description" content="JARVIS — your personal futuristic AI assistant interface.">
-<title>J.A.R.V.I.S. — Personal AI</title>
+<meta name="theme-color" content="#07111f"><meta name="description" content="KR-X JARVIS — a cross-platform personal AI assistant for web, Android and Windows.">
+<title>KR-X JARVIS — Personal AI System</title>
 <style>
 :root{color-scheme:dark;--bg:#050b14;--panel:#0b1726;--line:rgba(92,190,255,.2);--cyan:#55d9ff;--blue:#328bff;--muted:#8aa6bd;--text:#eaf7ff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 28%,#102b46 0,#071321 38%,#040912 78%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}
@@ -509,10 +509,83 @@ body{background-image:linear-gradient(rgba(101,239,255,.035) 1px,transparent 1px
 .jarvis-tool-card strong{display:block;color:#65efff;font-size:10px;letter-spacing:1.6px;margin-bottom:5px}
 @media(max-width:700px){.app{padding:10px}.main{min-height:650px}.android-art{max-width:100%;height:auto}.jarvis-toast{bottom:12px}}
 
+
+/* KR-X JARVIS identity + accessible mode control */
+.krx-mode-toggle{border:1px solid #59dfff66;background:linear-gradient(135deg,#102d45,#091625);color:#dffaff;border-radius:999px;padding:8px 13px;font:700 10px/1.2 inherit;letter-spacing:1.3px;cursor:pointer;box-shadow:0 0 18px #39cfff18}
+.krx-mode-toggle:hover,.krx-mode-toggle:focus-visible{outline:2px solid #78eaff;outline-offset:3px}
+body.danger-mode{--cyan:#ff626f;--blue:#d83d55;--line:rgba(255,85,105,.28);--muted:#c49aa4;background-image:linear-gradient(rgba(255,70,90,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,70,90,.035) 1px,transparent 1px),radial-gradient(ellipse at 50% 8%,#4b1727 0,#160b16 45%,#05050a 100%)}
+body.danger-mode .panel{border-color:#ff647455;box-shadow:0 18px 65px #0009,inset 0 1px #ffb0b008}
+body.danger-mode .core{background:radial-gradient(circle,#fff1f1 0 2%,#ff9aa5 4%,#ec405d 10%,#7a1732 25%,#210b1a 55%,#09050b 72%);border-color:#ff8290;box-shadow:0 0 22px #ff405d,0 0 75px #e51b4b77,inset 0 0 35px #ff9aa588}
+body.danger-mode .core:before,body.danger-mode .core:after{border-color:#ff788899;box-shadow:0 0 22px #ff315744}
+body.danger-mode .eyebrow,body.danger-mode .tile h3,body.danger-mode .who{color:#ff9aa5}
+body.danger-mode .btn.primary{background:linear-gradient(135deg,#a51f3b,#64152c);border-color:#ff6474}
+@media(max-width:560px){.krx-mode-toggle{padding:7px 9px;font-size:9px}.brand h1{letter-spacing:2px!important}}
+
+
+/* KR-X JARVIS — command-studio redesign */
+:root{--cyan:#83eaff;--blue:#7c91ff;--muted:#94a6c7;--line:rgba(139,171,255,.18);--text:#f3f6ff}
+body{background:#070b16;background-image:radial-gradient(ellipse at 50% -10%,#26345e 0,transparent 42%),radial-gradient(ellipse at 100% 70%,#102c40 0,transparent 34%),linear-gradient(135deg,#070b16,#090f1c 55%,#060a13);background-attachment:fixed}
+.app{max-width:1600px!important;padding:22px 30px!important}
+.top{border:0!important;padding:5px 3px 19px!important;margin-bottom:14px;border-bottom:1px solid #8daeff20!important}
+.top:after{display:none}
+.brandmark{border-radius:14px!important;background:linear-gradient(145deg,#243a67,#101a31)!important;border-color:#8ce8ff66!important;color:#baf5ff!important;box-shadow:0 0 26px #6c9cff24!important}
+.brand h1{letter-spacing:4px!important}
+.brand small{letter-spacing:1.5px;text-transform:uppercase}
+.krx-mode-toggle{margin-top:9px}
+.overview-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 15px}
+.overview-card{min-width:0;display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid #9bb6ff20;border-radius:13px;background:linear-gradient(145deg,#151f37dd,#0c1425ee);box-shadow:0 10px 28px #0003,inset 0 1px #fff08}
+.overview-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #8ce8ff35;border-radius:10px;background:#16314b;color:#9ceeff;font-size:17px}
+.overview-card div{min-width:0;display:flex;flex-direction:column;gap:2px}
+.overview-card small{font-size:9px;letter-spacing:1.6px;color:#8497bc}
+.overview-card strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;letter-spacing:.7px;color:#e4edff}
+.overview-dot{width:6px;height:6px;margin-left:auto;flex:0 0 6px;border-radius:50%;background:#7de6c0;box-shadow:0 0 10px #7de6c0}
+.layout{grid-template-columns:225px minmax(0,1fr) 260px!important;gap:15px!important;margin-top:0!important}
+.panel{border:1px solid #9bb6ff20!important;border-radius:17px!important;background:linear-gradient(155deg,rgba(19,29,51,.96),rgba(9,15,29,.98))!important;box-shadow:0 20px 58px #0006,inset 0 1px #fff09!important;backdrop-filter:blur(18px)}
+.left,.side{padding:14px!important;gap:12px!important}
+.left .tile,.side .tile{padding:14px!important;border:1px solid #91aaff1c!important;border-radius:13px!important;background:linear-gradient(145deg,#131f36,#0b1425)!important}
+.left .tile h3,.side .tile h3{font-size:10px!important;letter-spacing:1.7px!important;color:#a9dfff!important}
+.globe{height:112px!important;border-radius:11px!important;background:radial-gradient(circle at 50% 48%,#1b5b83,#10233d 65%,#0a1425)!important}
+.command{padding:9px 5px!important;font-size:10px!important;border-bottom-color:#a4baff18!important}
+.command:hover{padding-left:10px!important;background:#24476a44!important}
+.main{min-width:0;min-height:730px!important;padding:22px 25px!important;border-color:#83dfff3a!important;background:radial-gradient(ellipse at 50% 36%,#193d5a66,transparent 49%),linear-gradient(155deg,#111d32,#080f1e)!important}
+.hero{padding:8px 0 0!important}
+.hero .eyebrow{font-size:9px!important;letter-spacing:2px!important;border-radius:7px!important;background:#162b43!important;border-color:#8ce8ff3c!important}
+.hero h2{font-size:clamp(26px,3vw,39px)!important;letter-spacing:6px!important;color:#f3f7ff!important;text-shadow:0 0 28px #8ce8ff2c!important}
+.hero p{font-size:12px!important;color:#9baecc!important}
+.android-stage{height:clamp(310px,42vh,420px)!important;min-height:300px!important;background:radial-gradient(ellipse at 50% 55%,#167ab044,transparent 53%)!important}
+.android-stage:before{border-color:#7bdfff38!important;box-shadow:0 0 45px #168bca20,inset 0 0 35px #168bca17!important}
+.android-art{filter:drop-shadow(0 0 23px #2caeff65)!important}
+.android-caption{background:linear-gradient(90deg,transparent,#0a1424ee 20%,#0a1424ee 80%,transparent)!important}
+.chat{border-top-color:#91baff26!important;background:linear-gradient(180deg,#07101eaa,transparent)!important}
+.msg{border-radius:12px!important;font-size:12px!important;line-height:1.6!important}
+.bot{background:linear-gradient(130deg,#152b43,#101d31)!important;border-color:#79cfff30!important}
+.user{background:linear-gradient(130deg,#193d63,#142947)!important;border-color:#7eb7ff55!important}
+.composer{border:1px solid #86cfff42!important;border-radius:14px!important;background:#080f1deF!important;padding:7px!important}
+.composer input{padding:11px 13px!important}
+.btn{border-radius:10px!important;border-color:#8bb8ff3b!important;background:linear-gradient(145deg,#1a2b47,#101a2d)!important}
+.btn.primary{background:linear-gradient(135deg,#187ca9,#435fc1)!important;border-color:#7deaff88!important}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 22px #5a9cff20!important}
+.tile .time{font-size:27px!important;color:#f1f6ff!important}
+.tile .value{font-size:11px!important;line-height:2!important;color:#c0cde4!important}
+.quick{gap:7px!important}
+.quick .btn{min-height:37px!important;font-size:10px!important}
+.footer{padding-top:17px!important;letter-spacing:1.4px!important;color:#7184a6!important}
+.notice{border-left-color:#75dfff77!important;background:#0b192a!important;border-radius:0 8px 8px 0!important}
+@media(max-width:1050px){.layout{grid-template-columns:200px minmax(0,1fr)!important}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side .tile:last-child{grid-column:auto}}
+@media(max-width:760px){.app{padding:15px!important}.overview-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr!important}.main{grid-row:1;min-height:unset!important}.left{grid-row:2;display:grid;grid-template-columns:1fr 1fr}.command-tile{grid-column:1/-1}.side{grid-row:3;grid-template-columns:1fr 1fr}.android-stage{height:330px!important}}
+@media(max-width:470px){.app{padding:10px!important}.overview-strip{gap:7px}.overview-card{padding:9px 8px;gap:7px}.overview-icon{width:28px;height:28px;flex-basis:28px}.overview-card strong{font-size:8px}.left,.side{grid-template-columns:1fr}.command-tile,.side .tile:last-child{grid-column:auto}.main{padding:14px!important}.hero h2{letter-spacing:3px!important}.android-stage{height:280px!important;min-height:270px!important}.android-art{max-height:270px!important}.composer{flex-wrap:wrap}.composer input{flex-basis:100%}.composer .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.android-art{animation:none!important}.btn{transition:none!important}}
+
 </style>
 </head>
 <body><div class="app">
-<header class="top"><div class="brand"><div class="brandmark">J</div><div><h1>J.A.R.V.I.S.</h1><small>PERSONAL INTELLIGENCE SYSTEM</small></div></div><div><div class="status">● SYSTEM ONLINE</div><small class="muted" id="date">INITIALIZING...</small></div></header>
+<header class="top"><div class="brand"><div class="brandmark">KX</div><div><h1>KR-X JARVIS</h1><small>CROSS-PLATFORM INTELLIGENCE</small></div></div><div><div class="status">● SYSTEM ONLINE</div><small class="muted" id="date">INITIALIZING...</small></div></header>
+<section class="overview-strip" aria-label="System overview">
+  <div class="overview-card"><span class="overview-icon">◈</span><div><small>AI ENGINE</small><strong id="aiStateMini">CHECKING GATEWAY</strong></div><i class="overview-dot"></i></div>
+  <div class="overview-card"><span class="overview-icon">⌁</span><div><small>VOICE INPUT</small><strong id="voiceStateMini">INITIALIZING</strong></div><i class="overview-dot"></i></div>
+  <div class="overview-card"><span class="overview-icon">▤</span><div><small>LOCAL MEMORY</small><strong id="memoryStateMini">DISABLED</strong></div><i class="overview-dot"></i></div>
+  <div class="overview-card"><span class="overview-icon">⌘</span><div><small>WORKSPACE</small><strong>PERSONAL COMMAND DECK</strong></div><i class="overview-dot"></i></div>
+</section>
 <div class="layout"><aside class="panel left"><section class="tile globe-tile"><h3>GLOBAL INFORMATION ACCESS</h3><div class="globe"><span>WORLD NETWORK</span></div><div class="tiny-readout">● SATELLITE LINK ACTIVE</div></section><section class="tile wave-tile"><h3>VOICE INPUT</h3><div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tiny-readout">AUDIO CHANNEL · STANDBY</div></section><section class="tile command-tile"><h3>COMMANDS</h3><button class="command" data-cmd="Open YouTube"><span>▣</span> OPEN YOUTUBE</button><button class="command" data-cmd="Search for cybersecurity news"><span>⌕</span> SEARCH WEB</button><button class="command" data-cmd="System status"><span>▤</span> SYSTEM DIAGNOSTICS</button><button class="command" data-cmd="Open Spotify"><span>♫</span> OPEN SPOTIFY</button><button class="command" data-cmd="Search for latest technology"><span>◈</span> TECH SEARCH</button><button class="command" data-cmd="Show notes"><span>▧</span> SHOW NOTES</button><button class="command" data-cmd="Set timer for 1 minute"><span>⚙</span> SET TIMER</button></section></aside><main class="panel main" id="mainPanel"><div class="hero"><div class="eyebrow">HOLOGRAPHIC COMMAND INTERFACE · SYSTEM 02</div><h2>SYSTEMS READY.</h2><p>Neural interface active. Awaiting your command.</p></div>
 <div class="android-stage" aria-label="JARVIS holographic android visual">
 <svg class="android-art" viewBox="0 0 560 470" role="img" aria-label="Futuristic chrome AI android with glowing blue eyes and chest reactor">
@@ -566,14 +639,14 @@ body{background-image:linear-gradient(rgba(101,239,255,.035) 1px,transparent 1px
 </svg>
 <div class="android-caption"><strong>J A R V I S</strong><span>YOUR AI ASSISTANT</span></div>
 </div>
-<div class="chat" id="chat" aria-live="polite"><div class="msg bot"><span class="who">JARVIS</span>Good day. JARVIS interface is online. I am checking the secure AI gateway connection.</div></div>
+<div class="chat" id="chat" aria-live="polite"><div class="msg bot"><span class="who">KR-X JARVIS</span>Good day. KR-X JARVIS interface is online. I am checking the secure AI gateway connection.</div></div>
 <form class="composer" id="form"><input id="prompt" autocomplete="off" placeholder="Ask JARVIS something..." aria-label="Message JARVIS"><button class="btn primary" type="submit">SEND ↗</button><button class="btn" type="button" id="mic" title="Speak to JARVIS">🎙 SPEAK</button><button class="btn" type="button" id="speakToggle" aria-pressed="false" title="Turn spoken replies on or off">🔊 VOICE OFF</button></form><div class="toolbar"><button class="btn" type="button" id="memoryToggle" aria-pressed="false">🧠 MEMORY OFF</button><button class="btn" type="button" id="newChat">＋ NEW CHAT</button></div>
 <div class="notice">Tap SPEAK and allow microphone access to talk. VOICE ON enables spoken replies. MEMORY stores up to 30 chat messages only in this browser; it is optional and can be cleared with NEW CHAT.</div></main>
 <aside class="panel side"><section class="tile"><h3>LOCAL TIME</h3><div class="time" id="clock">--:--:--</div><div class="value" id="day">Loading date...</div></section><section class="tile"><h3>CORE STATUS</h3><div class="value">Interface <b style="color:#83e9c0">● Active</b></div><div class="value">AI connection <b id="aiState" style="color:#ffd27a">● Checking backend…</b></div><div class="value">Voice module <b id="voiceState">● Checking</b></div><div class="value">Local memory <b id="memoryState">● Off</b></div></section><section class="tile"><h3>QUICK COMMANDS</h3><div class="quick"><button class="btn" data-cmd="help">Capabilities</button><button class="btn" data-cmd="What time is it?">Time</button><button class="btn" data-cmd="System status">System status</button><button class="btn" data-cmd="Introduce yourself">Who are you?</button></div></section><section class="tile"><h3>BUILD ROADMAP</h3><div class="value">01 · Interface <b style="color:#83e9c0">Ready</b></div><div class="value">02 · AI gateway <b style="color:#83e9c0">Ready to deploy</b></div><div class="value">03 · Voice & memory</div><div class="value">04 · Android / Windows bridge</div></section></aside></div>
 <footer class="footer">JARVIS-AI · Built step by step · Keep API keys private</footer></div>
 <script>
 const $=s=>document.querySelector(s), chat=$('#chat');
-function add(text,kind='bot'){const d=document.createElement('div');d.className='msg '+kind;const w=document.createElement('span');w.className='who';w.textContent=kind==='bot'?'JARVIS':'YOU';d.append(w,document.createTextNode(text));chat.append(d);chat.scrollTop=chat.scrollHeight}
+function add(text,kind='bot'){const d=document.createElement('div');d.className='msg '+kind;const w=document.createElement('span');w.className='who';w.textContent=kind==='bot'?'KR-X JARVIS':'YOU';d.append(w,document.createTextNode(text));chat.append(d);chat.scrollTop=chat.scrollHeight}
 const API_BASE = "https://jarvis-ai-gateway.krishna21151811.workers.dev"; // Secure Cloudflare Workers AI gateway.
 const aiState = document.getElementById('aiState');
 (async function checkBackend(){
@@ -950,7 +1023,7 @@ oldMicButton.addEventListener('click',()=>{
   const voiceButton=$('#speakToggle');
   if(voiceButton)voiceButton.addEventListener('click',()=>{setTimeout(()=>{window.__jarvisVoiceOutput=voiceButton.getAttribute('aria-pressed')==='true'},0)});
   const oldSubtitle=$('.hero p');
-  if(oldSubtitle)oldSubtitle.textContent='AI core ready. Say “help” to explore my active skills.';
+  if(oldSubtitle)oldSubtitle.textContent='Your command center is ready. Ask a question or use a browser skill.';
   const leftTitle=document.querySelector('.globe-tile h3');
   if(leftTitle)leftTitle.textContent='NETWORK INTERFACE';
   const globeText=document.querySelector('.globe span');
@@ -962,7 +1035,7 @@ oldMicButton.addEventListener('click',()=>{
   const commands=document.querySelector('.command-tile h3');
   if(commands)commands.textContent='ACTIVE SKILLS';
   const footer=document.querySelector('.footer');
-  if(footer)footer.textContent='JARVIS AI · BROWSER SKILLS + CLOUD AI · DEVICE CONTROL REQUIRES EXPLICIT INTEGRATION';
+  if(footer)footer.textContent='KR-X JARVIS · BROWSER SKILLS + CLOUD AI · DEVICE CONTROL REQUIRES EXPLICIT INTEGRATION';
   const notice=document.querySelector('.notice');
   if(notice)notice.textContent='Try: “help”, “open YouTube”, “search for space news”, “remember my project idea”, “show notes”, or “set timer for 2 minutes”.';
   if('Notification' in window&&Notification.permission==='default'){
@@ -971,4 +1044,94 @@ oldMicButton.addEventListener('click',()=>{
   }
 })();
 
+
+/* KR-X JARVIS: user-controlled visual alert theme. This is display-only. */
+(()=>{
+  const header=document.querySelector('.top');
+  if(!header || document.querySelector('#krxModeToggle')) return;
+  const button=document.createElement('button');
+  button.id='krxModeToggle';button.type='button';button.className='krx-mode-toggle';
+  button.textContent='◉ NORMAL MODE';button.setAttribute('aria-pressed','false');
+  button.setAttribute('aria-label','Toggle visual alert theme');
+  button.addEventListener('click',()=>{
+    const active=document.body.classList.toggle('danger-mode');
+    button.textContent=active?'◉ DANGER MODE':'◉ NORMAL MODE';
+    button.setAttribute('aria-pressed',String(active));
+  });
+  const status=header.querySelector('.status');
+  if(status && status.parentElement) status.parentElement.appendChild(button);
+  else header.appendChild(button);
+})();
+
+
+/* Keep the compact overview strip synchronized with real module state. */
+(()=>{
+ const pairs=[['aiState','aiStateMini'],['voiceState','voiceStateMini'],['memoryState','memoryStateMini']];
+ const syncOne=(source,target)=>{
+  const a=document.getElementById(source),b=document.getElementById(target);
+  if(!a||!b)return;
+  const update=()=>{b.textContent=a.textContent.replace(/^●\s*/,'').toUpperCase();};
+  update();new MutationObserver(update).observe(a,{childList:true,subtree:true,characterData:true});
+ };
+ pairs.forEach(([a,b])=>syncOne(a,b));
+})();
+
+
+
+/* KR-X JARVIS — polished local-device control console. */
+(()=> {
+ const $=(q,root=document)=>root.querySelector(q),side=$('.side');
+ if(!side||$('#krxDevicePanel'))return;
+ const panel=document.createElement('section');panel.id='krxDevicePanel';panel.className='tile krx-device-panel';
+ panel.innerHTML='<div class="krx-device-head"><div><span class="krx-kicker">LOCAL DEVICE</span><h3>DEVICE CONTROL</h3></div><span class="krx-device-indicator"><i></i><b id="krxDeviceState">BROWSER MODE</b></span></div><div class="krx-device-summary"><div class="krx-device-glyph">⌘</div><div><strong id="krxDevicePlatform">Detecting device…</strong><small id="krxDeviceCapability">Page-level controls available</small></div></div><div class="krx-device-section"><span class="krx-section-label">MEDIA CONTROLS</span><div class="krx-device-actions"><button type="button" data-device="media-play"><span>▶</span> Play / Pause</button><button type="button" data-device="media-mute"><span>◖</span> Mute / Unmute</button><button type="button" data-device="media-down"><span>−</span> Volume down</button><button type="button" data-device="media-up"><span>＋</span> Volume up</button></div></div><div class="krx-device-section"><span class="krx-section-label">DISPLAY</span><button class="krx-wide-action" type="button" data-device="fullscreen"><span>⛶</span> Toggle assistant fullscreen <b>↗</b></button></div><div class="krx-device-section"><span class="krx-section-label">SYSTEM CONTROLS · NATIVE APP REQUIRED</span><div class="krx-device-actions"><button type="button" data-device="system.volume.up"><span>＋</span> System volume up</button><button type="button" data-device="system.volume.down"><span>−</span> System volume down</button><button type="button" data-device="system.brightness.up"><span>☼</span> Brightness up</button><button type="button" data-device="system.brightness.down"><span>☼</span> Brightness down</button></div><button class="krx-wide-action" type="button" data-device="system.lock"><span>⌑</span> Lock this device <b>!</b></button></div><div class="krx-device-feedback" id="krxDeviceFoot"><i></i><span>Ready · Browser permissions only</span></div><p class="krx-device-note">System settings and installed-app control require a separately installed native companion. JARVIS will never report an action as complete without device confirmation.</p>';
+ side.prepend(panel);
+ const css=document.createElement('style');css.textContent='.krx-device-panel{grid-column:1/-1!important;padding:15px!important;border:1px solid rgba(91,215,255,.27)!important;background:linear-gradient(145deg,rgba(10,35,54,.98),rgba(4,15,27,.98))!important;box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 35px #0004!important}.krx-device-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.krx-device-head h3{margin:3px 0 0!important;font-size:11px!important;letter-spacing:2px!important}.krx-kicker,.krx-section-label{font-size:8px;letter-spacing:1.8px;color:#6dcce8}.krx-device-indicator{display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid #55d9ff33;border-radius:20px;color:#8edcf2;font-size:8px}.krx-device-indicator i,.krx-device-feedback i{width:6px;height:6px;display:inline-block;border-radius:50%;background:#61dcb0;box-shadow:0 0 8px #61dcb0}.krx-device-summary{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #55d9ff20}.krx-device-glyph{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;border:1px solid #55d9ff44;background:linear-gradient(145deg,#123b58,#071522);color:#8beaff;font-size:19px}.krx-device-summary strong,.krx-device-summary small{display:block}.krx-device-summary strong{font-size:11px;color:#e8f9ff}.krx-device-summary small{font-size:9px;color:#87a9bf;margin-top:3px}.krx-device-section{margin-top:12px}.krx-section-label{display:block;margin-bottom:7px}.krx-device-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.krx-device-actions button,.krx-wide-action{min-width:0;border:1px solid #4bbde633;border-radius:8px;background:linear-gradient(145deg,#0b2539,#071725);color:#d8f3ff;padding:9px 7px;text-align:left;font:inherit;font-size:9px;cursor:pointer;transition:border-color .16s,background .16s}.krx-device-actions button span,.krx-wide-action span{color:#6ce7ff;margin-right:5px;font-size:12px}.krx-device-actions button:hover,.krx-wide-action:hover{border-color:#6ce7ff;background:#10334b}.krx-device-actions button:disabled{opacity:.5;cursor:wait}.krx-wide-action{width:100%;display:flex;align-items:center}.krx-wide-action b{margin-left:auto;color:#6ce7ff}.krx-device-feedback{display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px;border-radius:7px;background:#06131f;border:1px solid #55d9ff1c;color:#9bc4d8;font-size:9px;line-height:1.4}.krx-device-feedback i{flex:none;background:#63cfff;box-shadow:0 0 8px #63cfff}.krx-device-note{margin:8px 0 0;color:#7798ad;font-size:8px;line-height:1.55}@media(max-width:700px){.krx-device-panel{grid-column:1/-1!important}}';document.head.appendChild(css);
+ const ua=navigator.userAgent||'',platform=/Android/i.test(ua)?'Android device':/Windows/i.test(ua)?'Windows device':/Mac/i.test(ua)?'macOS device':/iPhone|iPad/i.test(ua)?'iOS device':'Web browser';
+ $('#krxDevicePlatform').textContent=platform;
+ const bridge=window.KRXDeviceBridge,nativeReady=!!(bridge&&typeof bridge.execute==='function');
+ $('#krxDeviceState').textContent=nativeReady?'NATIVE LINK':'BROWSER MODE';
+ $('#krxDeviceCapability').textContent=nativeReady?'Native companion detected':'Page-level controls only';
+ const feedback=message=>{$('#krxDeviceFoot span').textContent=message};
+ function mediaElements(){return [...document.querySelectorAll('audio,video')].filter(x=>!x.paused||x.readyState>0)}
+ async function nativeAction(action,payload={}){
+  const allowed=new Set(['system.volume.up','system.volume.down','system.volume.mute','system.brightness.up','system.brightness.down','system.lock']);
+  if(!allowed.has(action))return{ok:false,message:'Blocked: action is not on the device-control allowlist.'};
+  const b=window.KRXDeviceBridge;
+  if(!b||typeof b.execute!=='function'||typeof b.getCapabilities!=='function'||typeof b.requestPermission!=='function')return{ok:false,message:'Native companion is not installed or incomplete. System-level control is unavailable in this browser.'};
+  if(action==='system.lock'&&!window.confirm('Lock this device now? You may need your device PIN or password to unlock it.'))return{ok:false,message:'Cancelled. Device was not locked.'};
+  try{
+   let caps=await b.getCapabilities();
+   if(typeof caps==='string'){try{caps=JSON.parse(caps)}catch(_){caps=[]}}
+   if(!Array.isArray(caps)||!caps.includes(action))return{ok:false,message:'This device does not advertise support for that control.'};
+   if(await b.requestPermission(action)!==true)return{ok:false,message:'Permission was not granted. No device action was performed.'};
+   let result=await b.execute(action,payload);
+   if(typeof result==='string'){try{result=JSON.parse(result)}catch(_){result=null}}
+   return result&&result.ok===true?{ok:true,message:result.message||'Device confirmed the action.'}:{ok:false,message:result?.message||'Device did not confirm the action.'};
+  }catch(error){return{ok:false,message:'Device bridge error: '+(error?.message||'action failed')};}
+ }
+ async function perform(action){
+  if(action.startsWith('system.'))return(await nativeAction(action)).message;
+  if(action==='media-play'){const list=mediaElements(),target=list.find(x=>!x.paused)||document.querySelector('video,audio');if(!target)return'No media element found on this page.';try{if(target.paused)await target.play();else target.pause();return target.paused?'Page media paused.':'Page media playing.'}catch(e){return'Playback was blocked by the browser. Start media from its page first.'}}
+  if(action==='media-mute'){const list=mediaElements();if(!list.length)return'No page media element found.';list.forEach(x=>x.muted=!x.muted);return list[0].muted?'Page media muted.':'Page media unmuted.'}
+  if(action==='media-down'||action==='media-up'){const list=mediaElements();if(!list.length)return'No page media element found.';list.forEach(x=>x.volume=Math.max(0,Math.min(1,x.volume+(action==='media-up'?.1:-.1))));return'Page media volume is '+Math.round(list[0].volume*100)+'%. System volume is unchanged.'}
+  if(action==='fullscreen'){if(!document.fullscreenElement){await document.documentElement.requestFullscreen();return'Assistant page entered fullscreen.'}await document.exitFullscreen();return'Assistant page exited fullscreen.'}
+  return(await nativeAction(action)).message;
+ }
+ panel.addEventListener('click',async e=>{const b=e.target.closest('[data-device]');if(!b)return;b.disabled=true;feedback('Working…');try{feedback(await perform(b.dataset.device))}catch(err){feedback('Unavailable: '+(err?.message||'unknown error'))}finally{b.disabled=false}});
+ const commandMap={'volume up':'system.volume.up','system volume up':'system.volume.up','volume down':'system.volume.down','system volume down':'system.volume.down','mute system':'system.volume.mute','system mute':'system.volume.mute','increase brightness':'system.brightness.up','decrease brightness':'system.brightness.down','lock device':'system.lock','lock screen':'system.lock'};
+ const previousSend=window.sendMessage;
+ if(typeof previousSend==='function')window.sendMessage=async function(raw){
+  const q=String(raw||'').trim(),l=q.toLowerCase();let action=commandMap[l]||null;
+  if(!action&&/^(play|pause|resume) (music|media|video)$/.test(l))action='media-play';
+  if(!action&&/^(mute|unmute) (music|media|video)$/.test(l))action='media-mute';
+  if(!action&&/^(increase|decrease) (media )?volume$/.test(l))action=/decrease/.test(l)?'media-down':'media-up';
+  if(!action)return previousSend(q);
+  if(typeof add==='function')add(q,'user');
+  const message=commandMap[l]?(await nativeAction(action)).message:await perform(action);
+  if(typeof add==='function')add(message,'bot');
+  if(typeof history!=='undefined'){history.push({role:'user',content:q});history.push({role:'assistant',content:message});if(typeof saveMemory==='function')saveMemory()}
+  feedback(message);
+ };
+ window.KRXDeviceControl={platform,nativeReady,run:perform};
+})();
 </script></body></html>
