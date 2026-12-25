@@ -1,6 +1,6 @@
 # KR-X JARVIS — Windows companion
 
-A Windows desktop shell for the existing assistant UI. It uses WebView2 with a local virtual-host mapping and exposes only a fixed native bridge.
+A Windows desktop shell for the existing assistant UI. It uses WebView2 with a virtual-host mapping on the existing GitHub Pages origin so the configured Cloudflare Worker CORS allowlist remains compatible and exposes only a fixed native bridge.
 
 ## Implemented in source
 - Master audio volume up/down and mute through NAudio/Core Audio.

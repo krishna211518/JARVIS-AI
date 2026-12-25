@@ -35,13 +35,22 @@ class MainActivity : Activity() {
         webView.settings.allowUniversalAccessFromFileURLs = false
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
-                return url == null || !url.startsWith("file:///android_asset/")
+                val uri = url?.let { Uri.parse(it) } ?: return true
+                return uri.scheme != "https" || uri.host != "krishna211518.github.io"
             }
         }
         webView.webChromeClient = WebChromeClient()
         webView.addJavascriptInterface(AndroidDeviceBridge(this), "KRXDeviceBridge")
         setContentView(webView)
-        webView.loadUrl("file:///android_asset/index.html")
+        val html = assets.open("index.html").bufferedReader().use { it.readText() }
+        // Use the approved GitHub Pages origin so the existing Cloudflare Worker CORS policy applies.
+        webView.loadDataWithBaseURL(
+            "https://krishna211518.github.io/JARVIS-AI/",
+            html,
+            "text/html",
+            "UTF-8",
+            null
+        )
     }
 
     inner class AndroidDeviceBridge(private val context: Context) {

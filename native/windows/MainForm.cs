@@ -41,15 +41,15 @@ public sealed class MainForm : Form
                   });
                 })();");
             var assets = Path.Combine(AppContext.BaseDirectory, "Assets");
-            core.SetVirtualHostNameToFolderMapping("appassets.krx.local", assets, CoreWebView2HostResourceAccessKind.DenyCors);
+            core.SetVirtualHostNameToFolderMapping("krishna211518.github.io", assets, CoreWebView2HostResourceAccessKind.DenyCors);
             core.NavigationStarting += (_, args) =>
             {
                 if (!Uri.TryCreate(args.Uri, UriKind.Absolute, out var uri) ||
-                    !string.Equals(uri.Host, "appassets.krx.local", StringComparison.OrdinalIgnoreCase) ||
+                    !string.Equals(uri.Host, "krishna211518.github.io", StringComparison.OrdinalIgnoreCase) ||
                     uri.Scheme != Uri.UriSchemeHttps)
                     args.Cancel = true;
             };
-            browser.Source = new Uri("https://appassets.krx.local/index.html");
+            browser.Source = new Uri("https://krishna211518.github.io/index.html");
         }
         catch (Exception ex)
         {
