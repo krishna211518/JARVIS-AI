@@ -7,7 +7,8 @@ A mobile-friendly, futuristic personal assistant interface for Web, Android and 
 - Product identity updated to **KR-X JARVIS**.
 - Added a user-controlled Normal / Danger visual theme toggle (display-only; it does not trigger emergency or security actions).
 - Existing secure Cloudflare Worker gateway source and health endpoint are retained.
-- Responsive web interface remains the first delivery target.
+- Added a redesigned responsive three-column command studio with a live system overview strip, central holographic assistant stage, active browser skills, chat composer, and status panels.
+- Existing chat, browser voice, local notes, timer, memory controls and gateway health checks remain wired into the interface.
 
 ## Current deployment status
 The repository contains a configured Worker endpoint in the frontend. A successful live AI response still depends on the deployed Worker, its Workers AI binding, account availability and a passing `/api/health` check. Do not treat the UI status alone as proof that model requests work.
